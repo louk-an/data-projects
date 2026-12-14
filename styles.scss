@@ -91,7 +91,7 @@ main.content { line-height: 1.6; }
 main.content p, main.content li { max-width: 68ch; }
 .meta { margin-bottom: 24px; }
 .lead { font-size: 1.12rem; color: $ink; max-width: 68ch; }
-main h2 { border-top: 1px solid $rule; border-bottom: 0; padding-top: 24px; margin-top: 64px; font-size: 1.6rem; }
+main h2 { border-top: 1px solid $rule; border-bottom: 0; padding-top: 24px; margin-top: 40px; font-size: 1.6rem; }
 main h3 { font-size: 1.2rem; margin-top: 40px; }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 24px; border-top: 1px solid $rule; border-bottom: 1px solid $rule; padding: 16px 0; margin: 24px 0; }
@@ -139,3 +139,9 @@ blockquote.pull, .pull { border: 0; padding: 0; margin: 40px 0; font-family: "IB
 .viz-frame { margin: 24px auto 8px; overflow: hidden; max-width: 100%; }
 .viz-scale { transform-origin: top left; }
 tableau-viz { display: block; }
+
+// Meta row under the title: Data · Methods · Tools · Code
+.meta-row { font-size: .9rem; color: $muted; border-top: 1px solid $rule; border-bottom: 1px solid $rule; padding: 8px 0; margin: 0 0 24px; }
+.meta-row p { margin: 0; max-width: none; }
+.meta-row .label { margin-right: 4px; }
+.quarto-title .subtitle { color: $muted; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 1.05rem; }

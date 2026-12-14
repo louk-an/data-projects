@@ -4,7 +4,7 @@
     "href": "cases/08-supply-chain/index.html",
     "title": "Cash tied up in the supply chain during the chip shortage",
     "section": "",
-    "text": "Python · SEC XBRL · Financial statement analysis · Monte Carlo"
+    "text": "Data SEC XBRL filings · Methods Financial statement analysis, Monte Carlo · Tools Python · Code"
   },
   {
     "objectID": "cases/08-supply-chain/index.html#the-data-in-brief",
@@ -46,7 +46,7 @@
     "href": "cases/08-supply-chain/index.html#whats-new-here",
     "title": "Cash tied up in the supply chain during the chip shortage",
     "section": "What’s new here",
-    "text": "What’s new here\nMost public comparisons of these companies look at margins. This case looks at how much cash is tied up in their operations before, during and after the shortage, and who in the chain carried it.\n\nLimitations\n\n\nI first planned ABB, Autoliv, Ericsson, Nokia and Philips, and all five had the needed data. I added STMicroelectronics to have one chip maker. ABB stopped filing with the SEC after its 2023 annual report, so its series ends there.\nEricsson, Nokia and Philips report under IFRS, the other three under US GAAP. The lines are close but not identical. For Nokia the receivables and payables, and for ABB the receivables, also include some other items.\nIFRS 15 in 2018 moved part of the receivables to contract assets, so DSO before 2018 is not fully comparable. The SEC data for IFRS companies starts in 2017.\nAll numbers are snapshots at year end. A company can look better on 31 December than during the year.\nEach company is in its own currency (SEK, EUR or USD). Days do not depend on the currency, but the amounts cannot be added together.\n\nAll code is in the repository, so every number on this page can be checked and run again.\n\nAI log\n\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nFind an interesting angle for my own topic: the operations and supply chain finance of industrial tech companies\nThe chip shortage angle and the specific measures to study: inventory, customer and supplier days, and the cash conversion cycle\nI wanted to compare several companies instead of one, so the results show a pattern across the industry and not just one company’s story.\n\n\nGet the numbers from the companies’ SEC filings and pick the right lines for each company\nThe line choices and the rule to use the numbers as first reported in each year’s own annual report\nThe data was checked before use: every company has all the lines it needs, Philips’ 2016 numbers mixed a sold business with the rest so the series starts in 2017, and I wrote the IFRS 15 change and ABB’s missing years on the page as limitations.\n\n\nA small Monte Carlo simulation of a demand drop while purchases are already ordered\nThe simple model with plain assumptions (demand −10 to −20%, lead time 60–180 days)\nI kept it simple on purpose, so every assumption is written on the page and can be changed in the code."
+    "text": "What’s new here\nMost public comparisons of these companies look at margins. This case looks at how much cash is tied up in their operations before, during and after the shortage, and who in the chain carried it."
   },
   {
     "objectID": "cases/06-light/index.html",
@@ -222,5 +222,61 @@
     "title": "Debt in enforcement, Sweden and Finland 2010–2025",
     "section": "How it was built",
     "text": "How it was built\nI downloaded the data and prepared it in Python: checks against the published totals, the rates per 1,000 adults, the price adjustment and the borders. I then created the visualization in Tableau Public, first building the separate worksheets and then combining them into one dashboard. All code is in the repository, so every number on this page can be checked and run again.\n\nAI log\n\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHelp me build a plan for my own idea: comparing debt in enforcement in Sweden and Finland, by municipality\nThe plan: which public sources to use, how to make the two countries comparable, and the steps to the dashboard\nI chose the topic and the two countries myself, and decided what the dashboard should show.\n\n\nDownload the data and prepare the tables in Python\nThe rates per 1,000 adults, the price adjustment and the borders\nI had the amounts checked against Kronofogden’s published totals for all 16 years before using them. Where the Finnish municipalities do not add up to the national total, I wrote it on the page as open, not hidden.\n\n\nWhich pieces an informative dashboard should have, so I could build it myself\nThe map with the same scale for both countries, the year slider, the small maps for all years and the two national charts\nI rejected the first warm colours and a later version because they looked AI-generated, and chose the neutral grey design.\n\n\nA draft of how the final result could look in Tableau\nNothing\nTableau Public needs its data as extracts, which made a draft too much work to be worth it, so I built everything in Tableau myself."
+  },
+  {
+    "objectID": "cases/08-supply-chain/index.html#in-short",
+    "href": "cases/08-supply-chain/index.html#in-short",
+    "title": "Cash tied up in the supply chain during the chip shortage",
+    "section": "In short",
+    "text": "In short\n\nFour of the six companies built up clearly more inventory in 2021–22. Philips added 37 days of inventory, Ericsson 32, ABB 22 and Nokia 21.\nBy 2025 Ericsson had released all of it and Philips most of it, but Nokia only 9 of its 21 days.\nThe chip maker STMicroelectronics went the other way, and its inventory days rose from 111 in 2022 to 147 in 2025.\n\n\n\n21–37 days more inventory at four companies, 2020–22\n\n\nEUR 0.9 bn released by Philips since 2022\n\n\n147 days STMicro inventory, 2025\n\n\n16 days extra stock in a simulated demand drop"
+  },
+  {
+    "objectID": "cases/08-supply-chain/index.html#why-this-question",
+    "href": "cases/08-supply-chain/index.html#why-this-question",
+    "title": "Cash tied up in the supply chain during the chip shortage",
+    "section": "Why this question",
+    "text": "Why this question\nIn my studies, I have courses in supply chain management, operations strategy and finance, to name a few. I wanted to take on a bigger project that combines these, by studying how much cash companies have tied up in their supply chains. The chip and component shortage of 2021–22 was a good test for this, since many companies then bought parts in advance so they would not run out. I took data from official sources: the annual reports that six European industrial tech companies file with the US SEC. With these, I measured how many days of costs and sales each company has tied up in stock, customer payments and supplier payments, and how this changed during and after the shortage."
+  },
+  {
+    "objectID": "cases/08-supply-chain/index.html#data",
+    "href": "cases/08-supply-chain/index.html#data",
+    "title": "Cash tied up in the supply chain during the chip shortage",
+    "section": "Data",
+    "text": "Data\nThe six companies are ABB, Autoliv, Ericsson, Nokia, Philips and STMicroelectronics. All of them file annual reports with the US SEC, which publishes the numbers in a machine-readable form (XBRL). For each company and year I took inventory, trade receivables, trade payables, revenue and cost of sales. I used the numbers as they were first reported in each year’s own annual report."
+  },
+  {
+    "objectID": "cases/08-supply-chain/index.html#method",
+    "href": "cases/08-supply-chain/index.html#method",
+    "title": "Cash tied up in the supply chain during the chip shortage",
+    "section": "Method",
+    "text": "Method\nFrom these I calculated four measures. Days of inventory (DIO) is inventory divided by cost of sales, times 365. Days of sales outstanding (DSO) is the same for trade receivables against revenue, and days of payables (DPO) for trade payables against cost of sales. The cash conversion cycle is CCC = DIO + DSO − DPO. It tells how many days the money is tied up between paying the supplier and being paid by the customer."
+  },
+  {
+    "objectID": "cases/08-supply-chain/index.html#findings",
+    "href": "cases/08-supply-chain/index.html#findings",
+    "title": "Cash tied up in the supply chain during the chip shortage",
+    "section": "Findings",
+    "text": "Findings\n\nInventory before, during and after the shortage\n\n\nFig. 1 Four of six companies built up inventory in 2021–22. Days at year end, 2017–2025, shortage years shaded\n\n\n\nAt Philips and Ericsson the inventory days moved the cash conversion cycle up and down with them. At Autoliv the cycle fell from 73 days in 2017 to 33 in 2025, mostly because it paid its suppliers later (see below).\nTo put the days into money, I multiplied them by one day of cost of sales in 2025. One day of inventory is about EUR 27 million for Philips and SEK 340 million for Ericsson. Philips’ release of 32 days since 2022 is therefore worth about EUR 0.9 billion, and Ericsson’s 37 days about SEK 12.5 billion. For Nokia the 9 days are about EUR 0.3 billion. ABB’s data ends in 2023, when its inventory days were still near the peak.\n\n\nInventory against sales\nIn a supply chain, orders and stock often swing more than the demand behind them. This is called the bullwhip effect. To check it, I compared how much inventory and revenue changed from year to year in 2019–2024. At Ericsson the inventory changed three times as much as the revenue, and at Nokia 2.3 times. STMicroelectronics was the only company where revenue changed more than inventory.\n\n\nFig. 2 Inventory changed more than revenue at five of six companies. Standard deviation of the yearly change, %, 2019–2024\n\n\n\n\n\nCustomers and suppliers\nThe difference between DPO and DSO shows who waits for the money. When DPO is higher, suppliers wait longer to be paid than the company waits for its customers. Autoliv changed the most. Its payable days went from 49 in 2019 to 84 in 2025, while its customer days stayed around 70. Philips went from 80 to 68 customer days, so it is now paid 12 days faster than in 2019.\n\n\nFig. 3 Autoliv moved furthest towards being financed by its suppliers. Customer days and supplier days, 2019 (circle) to the latest year (arrow)\n\n\n\n\n\nA simulated drop in demand\nI also wanted to know how much extra stock a normal demand drop would leave behind, to compare with what the companies really did. I ran a small Monte Carlo simulation with 10,000 runs. Demand falls by 10–20%, most likely 15%. Purchases for one lead time are already ordered and cannot be cancelled. The lead time is 60–180 days, most likely 90, as lead times were long in 2021–22. Everything that was ordered arrives, and the part that is not needed stays in stock.\nIn the middle case this leaves 16 extra days of inventory, and 25 days in the worst 5% of the runs. Because the result is in days, it is the same for every company. In money it is, for example, about EUR 0.4 billion for Philips and SEK 5.4 billion for Ericsson in the middle case.\n\n\nFig. 4 A 10–20% drop in demand leaves about 16 extra days of inventory. 10,000 simulated runs\n\n\n\nThe build-ups at Philips (37 days) and Ericsson (32 days) were larger than even the worst 5% of the runs. I read them as at least partly chosen, and not only as the result of falling demand.\nHolding extra stock is not always a mistake. If one missing component can stop a whole delivery, it can be cheaper to keep some extra stock than to lose the sale. This is the trade-off between lean operations and buffer stock, which has been one of the topics in my operations strategy studies. However, when the shortage is over, the extra stock should be turned back into cash, and the six companies have done this at very different speeds."
+  },
+  {
+    "objectID": "cases/08-supply-chain/index.html#limitations",
+    "href": "cases/08-supply-chain/index.html#limitations",
+    "title": "Cash tied up in the supply chain during the chip shortage",
+    "section": "Limitations",
+    "text": "Limitations\n\nI first planned ABB, Autoliv, Ericsson, Nokia and Philips, and all five had the needed data. I added STMicroelectronics to have one chip maker. ABB stopped filing with the SEC after its 2023 annual report, so its series ends there.\nEricsson, Nokia and Philips report under IFRS, the other three under US GAAP. The lines are close but not identical. For Nokia the receivables and payables, and for ABB the receivables, also include some other items.\nIFRS 15 in 2018 moved part of the receivables to contract assets, so DSO before 2018 is not fully comparable. The SEC data for IFRS companies starts in 2017.\nAll numbers are snapshots at year end. A company can look better on 31 December than during the year.\nEach company is in its own currency (SEK, EUR or USD). Days do not depend on the currency, but the amounts cannot be added together."
+  },
+  {
+    "objectID": "cases/08-supply-chain/index.html#how-it-was-built",
+    "href": "cases/08-supply-chain/index.html#how-it-was-built",
+    "title": "Cash tied up in the supply chain during the chip shortage",
+    "section": "How it was built",
+    "text": "How it was built\nThe code is two Python scripts: 01_data.py gets the numbers from the SEC, and 02_analysis.py calculates the measures, draws the figures and runs the simulation. All code is in the repository, so every number on this page can be checked and run again."
+  },
+  {
+    "objectID": "cases/08-supply-chain/index.html#ai-log",
+    "href": "cases/08-supply-chain/index.html#ai-log",
+    "title": "Cash tied up in the supply chain during the chip shortage",
+    "section": "AI log",
+    "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nFind an interesting angle for my own topic: the operations and supply chain finance of industrial tech companies\nThe chip shortage angle and the specific measures to study: inventory, customer and supplier days, and the cash conversion cycle\nI wanted to compare several companies instead of one, so the results show a pattern across the industry and not just one company’s story.\n\n\nGet the numbers from the companies’ SEC filings and pick the right lines for each company\nThe line choices and the rule to use the numbers as first reported in each year’s own annual report\nThe data was checked before use: every company has all the lines it needs, Philips’ 2016 numbers mixed a sold business with the rest so the series starts in 2017, and I wrote the IFRS 15 change and ABB’s missing years on the page as limitations.\n\n\nA small Monte Carlo simulation of a demand drop while purchases are already ordered\nThe simple model with plain assumptions (demand −10 to −20%, lead time 60–180 days)\nI kept it simple on purpose, so every assumption is written on the page and can be changed in the code.\n\n\n\n\n\nPrevious case Underwriting policy lab Next case Where Finnish-Swedish trade falls short of its potential"
   }
 ]
