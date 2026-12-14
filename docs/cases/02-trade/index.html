@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-9f74dab1d7260e5c009d55aa915c7361.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-d3e50d1880819df20c66268f6708069b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bbaa7640d89601f91a9dfd5033e71462.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -108,7 +108,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="floating nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -150,6 +150,26 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#in-short" id="toc-in-short" class="nav-link active" data-scroll-target="#in-short">In short</a></li>
+  <li><a href="#why-this-question" id="toc-why-this-question" class="nav-link" data-scroll-target="#why-this-question">Why this question</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#method" id="toc-method" class="nav-link" data-scroll-target="#method">Method</a></li>
+  <li><a href="#findings" id="toc-findings" class="nav-link" data-scroll-target="#findings">Findings</a>
+  <ul class="collapse">
+  <li><a href="#what-it-means-and-what-it-does-not" id="toc-what-it-means-and-what-it-does-not" class="nav-link" data-scroll-target="#what-it-means-and-what-it-does-not">What it means, and what it does not</a></li>
+  </ul></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#how-it-was-built" id="toc-how-it-was-built" class="nav-link" data-scroll-target="#how-it-was-built">How it was built</a></li>
+  <li><a href="#ai-log" id="toc-ai-log" class="nav-link" data-scroll-target="#ai-log">AI log</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
@@ -175,21 +195,16 @@ window.Quarto = {
 </header>
 
 
-<div class="meta">
-<p>Python · SQL · Gravity model · Bootstrap</p>
+<div class="meta-row">
+<p><span class="label">Data</span> CEPII BACI and Gravity · <span class="label">Methods</span> Gravity model (PPML), bootstrap · <span class="label">Tools</span> Python, SQL · <a href="https://github.com/louk-an/data-projects/tree/main/cases/02-trade">Code</a></p>
 </div>
-<div class="lead">
-<p>I moved from Finland to Sweden a few years ago, so in a way I am a Finnish export myself. Wanting to draw something from my background, I decided to explore the trade statistics between the two countries. I took data from official sources: two public databases from CEPII, BACI for the trade flows and Gravity for distances and other country facts. With the help of these, I built a model that measures how much the two countries really trade with each other, and if it is as much as it should be.</p>
-<p>In short, this is what I found. In most product groups Finland sells Sweden more than my model expects, but three groups stay clearly below: wood, nickel and fish. The biggest gap is in wood, about 145 million USD per year, and it was there in all 200 test runs. But when I checked if gaps like this in 2017–2019 had closed by 2022–2024, they mostly had not. Half of them got smaller, half got bigger.</p>
-</div>
-<section id="how-the-idea-came-about" class="level2">
-<h2 class="anchored" data-anchor-id="how-the-idea-came-about">How the idea came about</h2>
-<p>Finland and Sweden are neighbours, both are in the EU and Swedish is even an official language in Finland. On paper they seem to be a perfect fit for trade. So I went through the official statistics to find out more.</p>
-<p>CEPII is a French research centre for international economics. BACI is built from the UN Comtrade data, where CEPII matches what each country reports as exports with what the other country reports as imports. It has the trade between every pair of countries in the world, product by product and year by year (I used version V202601). The CEPII Gravity database (V202211) has the factors that usually explain trade, like distance, shared border, language, EU membership and trade agreements.</p>
-<p>I started by exploring the dataset. I checked what Finland sells to Sweden and how big Finland’s share is in what Sweden buys, and I ran many small tests together with AI to understand what the data can do. Sweden imports paper and fish for about the same amount, around 1.8 and 2 billion USD a year (2022–2024 averages). Finland’s share of the paper is 17%, but of the fish less than 1%. The paper share is expected, as Finland has a large paper industry. For fish it was not clear to me whether the share is low or normal for a neighbouring country. To answer this, I built a model that estimates how much Finland should sell to Sweden in each product group, and compared it with the actual numbers.</p>
-</section>
-<section id="the-data-in-brief" class="level2">
-<h2 class="anchored" data-anchor-id="the-data-in-brief">The data in brief</h2>
+<section id="in-short" class="level2 in-short">
+<h2 class="in-short anchored" data-anchor-id="in-short">In short</h2>
+<ul>
+<li>In most product groups Finland sells Sweden more than my model expects, but three groups stay clearly below: wood, nickel and fish.</li>
+<li>The biggest gap is in wood, about 145 million USD per year, and it was there in all 200 test runs.</li>
+<li>But when I checked if gaps like this in 2017–2019 had closed by 2022–2024, they mostly had not. Half of them got smaller, half got bigger.</li>
+</ul>
 <div class="stats">
 <div>
 <p><span class="num">96</span> <span class="lbl">product groups</span></p>
@@ -204,11 +219,21 @@ window.Quarto = {
 <p><span class="num">0.04</span> <span class="lbl">back-test correlation</span></p>
 </div>
 </div>
+</section>
+<section id="why-this-question" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-question">Why this question</h2>
+<p>I moved from Finland to Sweden a few years ago, so in a way I am a Finnish export myself. Wanting to draw something from my background, I decided to explore the trade statistics between the two countries. I took data from official sources: two public databases from CEPII, BACI for the trade flows and Gravity for distances and other country facts. With the help of these, I built a model that measures how much the two countries really trade with each other, and if it is as much as it should be.</p>
+<p>Finland and Sweden are neighbours, both are in the EU and Swedish is even an official language in Finland. On paper they seem to be a perfect fit for trade. So I went through the official statistics to find out more.</p>
+<p>I started by exploring the dataset. I checked what Finland sells to Sweden and how big Finland’s share is in what Sweden buys, and I ran many small tests together with AI to understand what the data can do. Sweden imports paper and fish for about the same amount, around 1.8 and 2 billion USD a year (2022–2024 averages). Finland’s share of the paper is 17%, but of the fish less than 1%. The paper share is expected, as Finland has a large paper industry. For fish it was not clear to me whether the share is low or normal for a neighbouring country. To answer this, I built a model that estimates how much Finland should sell to Sweden in each product group, and compared it with the actual numbers.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>CEPII is a French research centre for international economics. BACI is built from the UN Comtrade data, where CEPII matches what each country reports as exports with what the other country reports as imports. It has the trade between every pair of countries in the world, product by product and year by year (I used version V202601). The CEPII Gravity database (V202211) has the factors that usually explain trade, like distance, shared border, language, EU membership and trade agreements.</p>
 <p>I used trade from 2017 to 2024 in the 96 main product groups of the HS system (HS2 chapters). For the model I paired 217 exporting countries with 31 European buyers, the EU plus Norway, the UK, Switzerland and Iceland. This gives 611,661 combinations, and in half of them (51.6%) there was no trade at all.</p>
 <p>Before the model I did two checks. BACI only lists trade that is above zero, so I added the missing pairs back with the value zero. Without this step the model would only see the pairs that do trade, and miss all the pairs that could trade but do not. I also checked how complete the Finland–Sweden data is. In each year Finland sold Sweden nothing in only 0–2 of the 96 product groups, so the comparison is built on almost full data.</p>
 </section>
-<section id="what-i-assumed-and-how-i-worked" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="what-i-assumed-and-how-i-worked">What I assumed and how I worked</h2>
+<section id="method" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="method">Method</h2>
 <p>I made a few assumptions. The same type of model works for every product group, but each group gets its own fit. I used the average of 2022–2024, so that one big deal, for example a single ship order, does not decide the result. And I kept all values in US dollars like BACI reports them. Finland uses euros and Sweden kronor, so part of the changes over time are only currency movements. I did not correct for that.</p>
 <p>The model is called a gravity model, and the idea is the same as gravity between two planets. Two countries trade more when they are bigger and less when they are further away. In my version “big” means how much the exporter sells of the product to the whole world, and how much the buyer imports of it. A shared border, a common language, both being in the EU and a trade agreement all add to the trade.</p>
 <div class="formula">
@@ -222,14 +247,14 @@ window.Quarto = {
 </div></div><p>So I used PPML instead (<a href="https://www.jstor.org/stable/40043025">Santos Silva and Tenreyro, 2006</a>). It works on the trade values directly, so the zeros stay in and the problem with the log average does not appear.</p>
 <p>I fitted both methods to compare. The log method said distance matters much more. For wood it was −1.29 against −0.66 with PPML, and it was the same pattern in almost every product group (median −0.81 against −0.54). In practice, for wood, if a country is twice as far away, the log method expects 59% less trade and PPML 37% less. For my question this is important. Finland is right next to Sweden, so a model that exaggerates distance also exaggerates how much Finland should sell, and then it shows gaps that do not really exist.</p>
 </section>
-<section id="the-model-and-what-it-found" class="level2">
-<h2 class="anchored" data-anchor-id="the-model-and-what-it-found">The model and what it found</h2>
+<section id="findings" class="level2">
+<h2 class="anchored" data-anchor-id="findings">Findings</h2>
 <p>For every product group the model predicts what Finland should sell Sweden, and I compared it with what Finland really sells. Three of the gaps are both large and certain:</p>
 <div class="figure-box">
 <div class="fig-title">
 <p><span class="fig-label">Fig. 1</span> Predicted vs.&nbsp;actual Finnish exports to Sweden, M USD per year, 2022–2024</p>
 </div>
-<div id="8b4a8354" class="cell" data-execution_count="1">
+<div id="3f5f8b6b" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -253,13 +278,13 @@ window.Quarto = {
 <div class="pull">
 <p>Most of the gaps from 2017–2019 had not closed by 2022–2024.</p>
 </div>
-</section>
-<section id="what-it-means-and-what-it-does-not" class="level2">
-<h2 class="anchored" data-anchor-id="what-it-means-and-what-it-does-not">What it means, and what it does not</h2>
+<section id="what-it-means-and-what-it-does-not" class="level3">
+<h3 class="anchored" data-anchor-id="what-it-means-and-what-it-does-not">What it means, and what it does not</h3>
 <p>The model finds gaps that are statistically clear. The back-test shows, however, that a gap does not predict growth. Because of this, I would not say that Finland could sell 145 million USD more wood to Sweden. A better use of the results is as a list of product groups to look into, for example by talking with companies in those industries.</p>
-<div class="small-label">
-<p>Limitations</p>
-</div>
+</section>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <ul>
 <li>HS2 groups are broad. “Wood” mixes logs, sawn timber and plywood. Next I would do the same on a more detailed level (HS4).</li>
 <li>Newer gravity research uses country fixed effects instead of supply and demand totals like I did. That would be a good check.</li>
@@ -268,10 +293,14 @@ window.Quarto = {
 <li>In the test runs the predictions were mostly higher than in my main model. This probably means a few big exporting countries have a strong effect on the fit. I would check which ones before using the numbers for anything bigger.</li>
 <li>The reasons I give for each gap come from looking at the data, not from the model itself.</li>
 </ul>
+</section>
+<section id="how-it-was-built" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-was-built">How it was built</h2>
 <p>All the code is in the <a href="https://github.com/louk-an/data-projects/tree/main/cases/02-trade">repository</a>, so every number on this page can be checked and run again.</p>
-<div class="small-label">
-<p>AI log</p>
-</div>
+<p>Notebooks: <a href="https://github.com/louk-an/data-projects/blob/main/prep/00-to-parquet.qmd">00-to-parquet</a> · <a href="https://github.com/louk-an/data-projects/blob/main/cases/02-trade/01-explore.qmd">01-explore</a> · <a href="https://github.com/louk-an/data-projects/blob/main/cases/02-trade/02-model.qmd">02-model</a> · <a href="https://github.com/louk-an/data-projects/blob/main/cases/02-trade/03-certainty-and-backtest.qmd">03-certainty-and-backtest</a></p>
+</section>
+<section id="ai-log" class="level2">
+<h2 class="anchored" data-anchor-id="ai-log">AI log</h2>
 <div class="ai-log">
 <table class="caption-top table">
 <colgroup>
@@ -304,6 +333,9 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+</div>
+<div class="case-nav">
+<p><a href="../../cases/08-supply-chain/index.html" class="prev"><span class="label">Previous case</span> <span class="case-nav-title">Cash tied up in the supply chain during the chip shortage</span></a> <a href="../../cases/07-debt/index.html" class="next"><span class="label">Next case</span> <span class="case-nav-title">Debt in enforcement, Sweden and Finland 2010–2025</span></a></p>
 </div>
 
 
