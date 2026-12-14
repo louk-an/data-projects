@@ -65,19 +65,19 @@ import matplotlib.pyplot as plt
 c = pd.read_csv("figdata/profit_curve.csv")      # from 04-cutoff.qmd
 k = pd.read_csv("figdata/cutoffs.csv").set_index("which")
 fig, ax = plt.subplots(figsize=(7, 3))
-ax.plot(c.approval_rate * 100, c.expected_musd, color="#132238", lw=2)
-ax.plot(c.approval_rate * 100, c.real_musd, color="#B45309", lw=2)
-for w, col, lab in [("expected", "#132238", "Expected"), ("real", "#B45309", "What happened")]:
+ax.plot(c.approval_rate * 100, c.expected_musd, color="#4A6D8C", lw=2)
+ax.plot(c.approval_rate * 100, c.real_musd, color="#B3402B", lw=2)
+for w, col, lab in [("expected", "#4A6D8C", "Expected"), ("real", "#B3402B", "What happened")]:
     x, y = k.loc[w, "approval_rate"] * 100, k.loc[w, "profit_musd"]
     ax.plot([x, x], [0, y], color=col, lw=0.8, ls="--")
     ax.text(x - 1, y + 2.5, f"{lab}: best at {x:.0f}%", ha="right", fontsize=8, color=col)
 ax.set_xlim(0, 100); ax.set_ylim(0, 85)
-ax.set_xlabel("Share of Lending Club's approved loans that I approve, %", fontsize=9, color="#4B5563")
-ax.set_ylabel("million USD", fontsize=9, color="#4B5563")
+ax.set_xlabel("Share of Lending Club's approved loans that I approve, %", fontsize=9, color="#5B6573")
+ax.set_ylabel("million USD", fontsize=9, color="#5B6573")
 for s in ["top", "right", "left"]:
     ax.spines[s].set_visible(False)
-ax.spines["bottom"].set_color("#E5E2DC")
-ax.tick_params(colors="#4B5563", labelsize=9, left=False)
+ax.spines["bottom"].set_color("#E2E4E7")
+ax.tick_params(colors="#5B6573", labelsize=9, left=False)
 fig.tight_layout()
 plt.show()
 ```
@@ -103,16 +103,16 @@ b = pd.read_csv("figdata/bias_by_fico.csv")      # from 05-selection-bias.qmd
 b = b[b.fico_band <= 780]
 fig, ax = plt.subplots(figsize=(7, 2.8))
 x = range(len(b))
-ax.bar([i - 0.27 for i in x], b.observed * 100, width=0.26, color="#B45309", label="What happened")
-ax.bar([i for i in x], b.full * 100, width=0.26, color="#132238", label="Model trained on all loans")
-ax.bar([i + 0.27 for i in x], b.narrow * 100, width=0.26, color="#9CA3AF", label="Model trained on FICO 700+ only")
+ax.bar([i - 0.27 for i in x], b.observed * 100, width=0.26, color="#B3402B", label="What happened")
+ax.bar([i for i in x], b.full * 100, width=0.26, color="#4A6D8C", label="Model trained on all loans")
+ax.bar([i + 0.27 for i in x], b.narrow * 100, width=0.26, color="#A9AFB7", label="Model trained on FICO 700+ only")
 ax.set_xticks(list(x), [f"{int(v)}s" for v in b.fico_band])
-ax.set_ylabel("default rate, %", fontsize=9, color="#4B5563")
-ax.set_xlabel("FICO score at application", fontsize=9, color="#4B5563")
+ax.set_ylabel("default rate, %", fontsize=9, color="#5B6573")
+ax.set_xlabel("FICO score at application", fontsize=9, color="#5B6573")
 for s in ["top", "right", "left"]:
     ax.spines[s].set_visible(False)
-ax.spines["bottom"].set_color("#E5E2DC")
-ax.tick_params(colors="#4B5563", labelsize=9, left=False)
+ax.spines["bottom"].set_color("#E2E4E7")
+ax.tick_params(colors="#5B6573", labelsize=9, left=False)
 ax.legend(frameon=False, fontsize=8, loc="upper right")
 fig.tight_layout()
 plt.show()
@@ -136,18 +136,18 @@ r = r[r.stage.astype(str).isin(["1", "2"])]
 names = ["Stage 1, 12 months", "Stage 2, lifetime"]
 fig, ax = plt.subplots(figsize=(7, 1.9))
 y = range(len(r))
-ax.barh(list(y), r.ecl / 1e6, height=0.5, color=["#132238", "#B45309"])
+ax.barh(list(y), r.ecl / 1e6, height=0.5, color=["#4A6D8C", "#B3402B"])
 for i, (_, row) in enumerate(r.iterrows()):
     ax.text(row.ecl / 1e6 + 2, i, f"{row.ecl / 1e6:.0f} M USD, {row.coverage_pct:.1f}% of {row.balance / 1e6:,.0f} M USD",
-            va="center", fontsize=8, color="#4B5563")
+            va="center", fontsize=8, color="#5B6573")
 ax.set_yticks(list(y), names)
 ax.invert_yaxis()
 ax.set_xlim(0, 200)
-ax.set_xlabel("provision, million USD", fontsize=9, color="#4B5563")
+ax.set_xlabel("provision, million USD", fontsize=9, color="#5B6573")
 for s in ["top", "right", "left"]:
     ax.spines[s].set_visible(False)
-ax.spines["bottom"].set_color("#E5E2DC")
-ax.tick_params(colors="#4B5563", labelsize=9, left=False)
+ax.spines["bottom"].set_color("#E2E4E7")
+ax.tick_params(colors="#5B6573", labelsize=9, left=False)
 fig.tight_layout()
 plt.show()
 ```

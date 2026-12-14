@@ -1,39 +1,75 @@
 ---
-title: "Pricing the cost of being wrong"
-toc: false
+pagetitle: "Finance, operations and the Nordics in data"
+page-layout: custom
 ---
 
-::: {.lead}
-I am an M.Sc. Operations Management and Control student at Stockholm University. This is my personal portfolio of analytics and data projects. I made it to show what I can do with data, and also how I use AI in my work: each case has an AI log that shows examples of how AI was used for the project.
-:::
+::: {.home}
+
+# Finance, operations and the Nordics in data {.home-title}
+
+::: {.intro}
+[I am an M.Sc. Operations Management and Control student at Stockholm University. This is my personal portfolio of analytics and data projects. I made it to show what I can do with data, and also how I use AI in my work: each case has an AI log that shows examples of how AI was used for the project.]{.intro-lead}
 
 Some cases are close to my studies and work in banking operations. Others I made because the topic interested me or was fun to build, like the Tableau visualisations. Since this is a personal project, new cases will come when I have new ideas and time.
 
 All data is public, and the code for every case is on [GitHub](https://github.com/louk-an/data-projects).
+:::
 
-## Cases {#cases}
+```{=html}
+<section id="analyses" class="group">
+<h2 class="group-title">Analyses</h2>
 
-[FIG. 01]{.fig-label} [Consumer credit]{.tag}
+<a class="case-row" href="cases/01-credit/index.html">
+  <div class="case-thumb"><img src="images/credit.jpg" alt="Chart: total expected and real profit by approval rate" loading="lazy"></div>
+  <div class="case-text">
+    <p class="label">Consumer credit · Scorecard, cut-off, stress test</p>
+    <h3 class="case-title">Underwriting policy lab</h3>
+    <p class="case-result">With a 3% funding cost, the highest expected profit comes from approving 85% of the loans Lending Club approved.</p>
+    <p class="label">Lending Club, 620,844 loans · Python, DuckDB</p>
+  </div>
+</a>
 
-### [Underwriting policy lab](cases/01-credit/index.qmd)
-Optimal approval cut-off, stress-tested with a one-factor credit model and translated into IFRS 9 provisions.
+<a class="case-row" href="cases/08-supply-chain/index.html">
+  <div class="case-thumb"><img src="images/supply-chain.jpg" alt="Small multiples: cash conversion cycle and inventory days, six companies, 2017 to 2025" loading="lazy"></div>
+  <div class="case-text">
+    <p class="label">Supply chain finance · Working capital, Monte Carlo</p>
+    <h3 class="case-title">Cash tied up in the supply chain during the chip shortage</h3>
+    <p class="case-result">Four of the six companies built up clearly more inventory in 2021–22.</p>
+    <p class="label">SEC XBRL filings, six companies · Python</p>
+  </div>
+</a>
 
-[FIG. 02]{.fig-label} [International trade]{.tag}
+<a class="case-row" href="cases/02-trade/index.html">
+  <div class="case-thumb"><img src="images/trade.jpg" alt="Chart: predicted and actual Finnish exports to Sweden by product group" loading="lazy"></div>
+  <div class="case-text">
+    <p class="label">International trade · Gravity model, bootstrap</p>
+    <h3 class="case-title">Where Finnish-Swedish trade falls short of its potential</h3>
+    <p class="case-result">The biggest gap is in wood, about 145 million USD per year, and it was there in all 200 test runs.</p>
+    <p class="label">CEPII BACI and Gravity · Python, SQL</p>
+  </div>
+</a>
+</section>
 
-### [Where Finnish-Swedish trade falls short of its potential](cases/02-trade/index.qmd)
-Product groups where Finnish exports to Sweden trail a gravity model's prediction, ranked by how certain the gap is.
+<section id="visualisations" class="group">
+<h2 class="group-title">Visualisations</h2>
+<div class="viz-grid">
 
-[FIG. 03]{.fig-label} [Data art]{.tag}
+<a class="viz-card" href="cases/07-debt/index.html">
+  <div class="viz-thumb"><img src="images/debt.jpg" alt="Tableau dashboard: map of debt in enforcement in Sweden and Finland" loading="lazy"></div>
+  <p class="label">Household debt · Tableau Public</p>
+  <h3 class="case-title">Debt in enforcement, Sweden and Finland 2010–2025</h3>
+  <p class="case-result">In 2025, 40.4 of every 1,000 adults in Sweden had a debt in enforcement, and 47.7 in Finland.</p>
+</a>
 
-### [Light at 55° to 68° north](cases/06-light/index.qmd)
-Daylight and measured sunshine through one year, from Malmö to Kiruna. Made in Tableau.
+<a class="viz-card" href="cases/06-light/index.html">
+  <div class="viz-thumb"><img src="images/light.jpg" alt="Tableau dashboard: daylight and sunshine rings from Malmö to Kiruna" loading="lazy"></div>
+  <p class="label">Data art · Tableau Public</p>
+  <h3 class="case-title">Light at 55° to 68° north</h3>
+  <p class="case-result">In Kiruna the sun did not set at all for 51 days in summer, and in winter it did not rise for 22 days.</p>
+</a>
 
-[FIG. 04]{.fig-label} [Household debt]{.tag}
+</div>
+</section>
+```
 
-### [Debt in enforcement, Sweden and Finland 2010–2025](cases/07-debt/index.qmd)
-Adults with a debt in enforcement per 1,000, in all 598 municipalities of Sweden and Finland, 2010–2025. Made in Tableau.
-
-[FIG. 05]{.fig-label} [Supply chain finance]{.tag}
-
-### [Cash tied up in the supply chain during the chip shortage](cases/08-supply-chain/index.qmd)
-Days of inventory, customer and supplier payments at six European industrial tech companies, before, during and after the shortage of 2021–22.
+:::

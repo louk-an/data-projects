@@ -133,20 +133,6 @@
     "text": "How it was built\nThe data is loaded and checked in Python with DuckDB. The notebooks are in this order: exploring the data, the default rule and the split, the scorecard, the cut-off, the selection bias, and the stress test with IFRS 9. Every assumption is a parameter at the top of a notebook, so it can be changed and run again. All code is in the repository, so every number on this page can be checked.\n\nAI log\n\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHelp me turn my own idea into a plan: I wanted to study lending from a more analytical side, starting from the question where a lender should draw the line\nThe four parts: the PD model, the cut-off, the bias from only seeing approved loans, and the stress test with IFRS 9\nThe topic is close to my work in banking, so I wanted to understand the analytics behind it better. I chose public Lending Club data and standard textbook methods for it.\n\n\nWrite the notebooks in Python and DuckDB\nThe scorecard, the loan economics and the stress test\nBefore the code ran on the real data, it was tested on a small made-up file. I left out every field recorded after the loan was issued, and used Lending Club’s own grade only as a comparison, so the model is mine and not a copy of theirs.\n\n\nFind what looks wrong in the first results\nNew rules for late loans and for early repayment\nLate loans now get the default rate seen for late loans in the data (88%), and interest is counted only while a loan is alive. The risk score in the rejected file goes up to 990 from 2013, so I used only the 2007–2013 applications.\n\n\nCheck every number on the page against the code output\nThe corrected numbers\nAll numbers matched except two, which I fixed. The check also showed that my first explanation of the profit gap was wrong: about 2% less interest and 2% more losses explain it. I rewrote that part."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Pricing the cost of being wrong",
-    "section": "",
-    "text": "I am an M.Sc. Operations Management and Control student at Stockholm University. This is my personal portfolio of analytics and data projects. I made it to show what I can do with data, and also how I use AI in my work: each case has an AI log that shows examples of how AI was used for the project.\nSome cases are close to my studies and work in banking operations. Others I made because the topic interested me or was fun to build, like the Tableau visualisations. Since this is a personal project, new cases will come when I have new ideas and time.\nAll data is public, and the code for every case is on GitHub."
-  },
-  {
-    "objectID": "index.html#cases",
-    "href": "index.html#cases",
-    "title": "Pricing the cost of being wrong",
-    "section": "Cases",
-    "text": "Cases\nFIG. 01 Consumer credit\n\nUnderwriting policy lab\nOptimal approval cut-off, stress-tested with a one-factor credit model and translated into IFRS 9 provisions.\nFIG. 02 International trade\n\n\nWhere Finnish-Swedish trade falls short of its potential\nProduct groups where Finnish exports to Sweden trail a gravity model’s prediction, ranked by how certain the gap is.\nFIG. 03 Data art\n\n\nLight at 55° to 68° north\nDaylight and measured sunshine through one year, from Malmö to Kiruna. Made in Tableau.\nFIG. 04 Household debt\n\n\nDebt in enforcement, Sweden and Finland 2010–2025\nAdults with a debt in enforcement per 1,000, in all 598 municipalities of Sweden and Finland, 2010–2025. Made in Tableau.\nFIG. 05 Supply chain finance\n\n\nCash tied up in the supply chain during the chip shortage\nDays of inventory, customer and supplier payments at six European industrial tech companies, before, during and after the shortage of 2021–22."
-  },
-  {
     "objectID": "cases/02-trade/index.html",
     "href": "cases/02-trade/index.html",
     "title": "Where Finnish-Swedish trade falls short of its potential",

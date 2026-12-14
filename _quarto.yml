@@ -1,16 +1,20 @@
 project:
   type: website
-  output-dir: docs          # GitHub Pages will publish from this folder later
+  output-dir: docs          # GitHub Pages publishes from this folder
   render:                   # only these files become web pages; working notebooks stay private
     - index.qmd
     - cases/*/index.qmd
+  resources:
+    - images/
 
 website:
-  title: "Pricing the cost of being wrong"
+  title: "Data projects"
   navbar:
     left:
-      - href: index.qmd#cases
-        text: Cases
+      - href: index.qmd#analyses
+        text: Analyses
+      - href: index.qmd#visualisations
+        text: Visualisations
     right:
       - icon: github
         href: https://github.com/louk-an/data-projects
@@ -18,8 +22,7 @@ website:
 format:
   html:
     theme: [cosmo, styles.scss]
-    toc: true
-    toc-location: left
+    toc: false
     include-after-body: viz-fit.html     # scales the fixed-size Tableau dashboards to the page width
     include-in-header: noindex.html   # keeps the site out of search engines; people with the link still see it
 

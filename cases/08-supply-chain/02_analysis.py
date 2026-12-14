@@ -14,7 +14,8 @@ wc = pd.read_csv(HERE / "working_capital.csv")
 order = ["ABB", "Autoliv", "Ericsson", "Nokia", "Philips", "STMicro"]  # alphabetical
 cur = wc.groupby("company")["currency"].first()
 
-NAVY, OCHRE, GREY, LINE, SHADE = "#132238", "#B45309", "#4B5563", "#E5E2DC", "#F1EEE8"
+NAVY, OCHRE, GREY, LINE, SHADE = "#4A6D8C", "#B3402B", "#5B6573", "#E2E4E7", "#EEF0F2"  # second series, accent, secondary text, rules, shading
+TEXT = "#14202E"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": LINE, "axes.labelcolor": GREY,
                      "xtick.color": GREY, "ytick.color": GREY, "savefig.dpi": 200,
                      "savefig.facecolor": "white"})
@@ -68,7 +69,7 @@ for ax, c in zip(axes.flat, order):
     ax.text(d.year.iloc[-1] + 0.25, c_end + up * nudge, f"{c_end:.0f}", color=NAVY, fontsize=8.5, va="center")
     ax.text(d.year.iloc[-1] + 0.25, i_end - up * nudge, f"{i_end:.0f}", color=OCHRE, fontsize=8.5, va="center")
     ax.set_title(f"{c}  ({cur[c]}, {'IFRS' if d.standard.iloc[0] == 'ifrs-full' else 'US GAAP'})",
-                 fontsize=9.5, color=NAVY, loc="left")
+                 fontsize=9.5, color=TEXT, loc="left")
     ax.set_xlim(2016.6, 2026.3)
     ax.set_xticks([2017, 2019, 2021, 2023, 2025])
     ax.set_ylim(0, 160)
@@ -134,9 +135,9 @@ for r in pw.itertuples():
                 arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1, mutation_scale=8))
     ax.scatter(r.dso_19, r.dpo_19, s=12, facecolor="white", edgecolor=NAVY, zorder=3)
     dx, dy, ha = LABEL_POS.get(r.company, (1.5, 1.5, "left"))
-    ax.text(r.dso_l + dx, r.dpo_l + dy, r.company, fontsize=7.5, color=NAVY, ha=ha)
-ax.text(42, 108, "suppliers finance\nthe company", fontsize=7, color=OCHRE, va="top")
-ax.text(108, 42, "the company finances\nits customers", fontsize=7, color=OCHRE, ha="right")
+    ax.text(r.dso_l + dx, r.dpo_l + dy, r.company, fontsize=7.5, color=TEXT, ha=ha)
+ax.text(42, 108, "suppliers finance\nthe company", fontsize=7, color=GREY, va="top")
+ax.text(108, 42, "the company finances\nits customers", fontsize=7, color=GREY, ha="right")
 ax.set_xlim(40, 110)
 ax.set_ylim(40, 110)
 ax.set_xlabel("days sales outstanding (customers)")
