@@ -53,7 +53,7 @@
     "href": "cases/06-light/index.html",
     "title": "Light at 55° to 68° north",
     "section": "",
-    "text": "Tableau · Python · SMHI open data\nOpen the visualization in Tableau Public"
+    "text": "Data SMHI open data, NOAA solar formulas · Tools Python, Tableau Public · Code"
   },
   {
     "objectID": "cases/06-light/index.html#how-to-read-it",
@@ -74,7 +74,7 @@
     "href": "cases/06-light/index.html#data-and-method",
     "title": "Light at 55° to 68° north",
     "section": "Data and method",
-    "text": "Data and method\n\nDaylight is calculated with the solar position formulas from NOAA, for every day of 2025. I checked the sunrise and sunset times against published tables, and they match within a minute.\nSunshine is SMHI’s hourly sunshine duration from the stations in Lund (for Malmö), Stockholm, Umeå and Kiruna. I summed it to days in Swedish local time. No day of 2025 is missing, and no day has more sunshine than daylight.\nThe visualization is made in Tableau Public. The data preparation is done in Python, and all code is in the repository.\n\n\nLimitations\n\n\nOne station per place. Sunshine can differ between a city centre and a station a few kilometres away.\n2025 is one year. Sunshine changes a lot from year to year, so another year would look different.\nLund is 17 km from Malmö, so the inner ring uses Malmö’s daylight but Lund’s sunshine.\n\n\nAI log\n\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHow to turn my own idea into a data art piece: the lack of daylight in the Nordic winter, a current topic in December\nThe data sources and what to include: calculated daylight next to SMHI’s measured sunshine\nI tried Finnish data first, but its open data does not have sunshine for all the places I wanted, so I chose Sweden only.\n\n\nWrite the Python code for the daylight calculation and the SMHI sunshine data\nThe two CSV files and the checks in the code\nBefore I used the data, I checked the sunrise and sunset times against published tables (within a minute), that no day of 2025 was missing, and that no day had more sunshine than daylight."
+    "text": "Data and method\n\nDaylight is calculated with the solar position formulas from NOAA, for every day of 2025. I checked the sunrise and sunset times against published tables, and they match within a minute.\nSunshine is SMHI’s hourly sunshine duration from the stations in Lund (for Malmö), Stockholm, Umeå and Kiruna. I summed it to days in Swedish local time. No day of 2025 is missing, and no day has more sunshine than daylight."
   },
   {
     "objectID": "cases/01-credit/index.html",
@@ -179,7 +179,7 @@
     "href": "cases/07-debt/index.html",
     "title": "Debt in enforcement, Sweden and Finland 2010–2025",
     "section": "",
-    "text": "Python · Tableau Public · Choropleth · Small multiples\nOpen the visualization in Tableau Public"
+    "text": "Data Kronofogden, Statistics Finland, SCB · Methods Choropleth, small multiples · Tools Python, Tableau Public · Code"
   },
   {
     "objectID": "cases/07-debt/index.html#how-to-read-it",
@@ -221,7 +221,7 @@
     "href": "cases/07-debt/index.html#how-it-was-built",
     "title": "Debt in enforcement, Sweden and Finland 2010–2025",
     "section": "How it was built",
-    "text": "How it was built\nI downloaded the data and prepared it in Python: checks against the published totals, the rates per 1,000 adults, the price adjustment and the borders. I then created the visualization in Tableau Public, first building the separate worksheets and then combining them into one dashboard. All code is in the repository, so every number on this page can be checked and run again.\n\nAI log\n\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHelp me build a plan for my own idea: comparing debt in enforcement in Sweden and Finland, by municipality\nThe plan: which public sources to use, how to make the two countries comparable, and the steps to the dashboard\nI chose the topic and the two countries myself, and decided what the dashboard should show.\n\n\nDownload the data and prepare the tables in Python\nThe rates per 1,000 adults, the price adjustment and the borders\nI had the amounts checked against Kronofogden’s published totals for all 16 years before using them. Where the Finnish municipalities do not add up to the national total, I wrote it on the page as open, not hidden.\n\n\nWhich pieces an informative dashboard should have, so I could build it myself\nThe map with the same scale for both countries, the year slider, the small maps for all years and the two national charts\nI rejected the first warm colours and a later version because they looked AI-generated, and chose the neutral grey design.\n\n\nA draft of how the final result could look in Tableau\nNothing\nTableau Public needs its data as extracts, which made a draft too much work to be worth it, so I built everything in Tableau myself."
+    "text": "How it was built\nI downloaded the data and prepared it in Python: checks against the published totals, the rates per 1,000 adults, the price adjustment and the borders. I then created the visualization in Tableau Public, first building the separate worksheets and then combining them into one dashboard. All code is in the repository, so every number on this page can be checked and run again.\nNotebooks: 01-explore · 02-tableau-data · 03-finland-data · 04-map-shapes · 05-comparison-data"
   },
   {
     "objectID": "cases/08-supply-chain/index.html#in-short",
@@ -383,5 +383,82 @@
     "title": "Where Finnish-Swedish trade falls short of its potential",
     "section": "AI log",
     "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nSuggest a fitting model for analysing the trade between Sweden and Finland\nThe gravity model and PPML\nI fitted both PPML and the usual log regression and compared them myself. The log regression said distance matters much more (wood −1.29 against −0.66 with PPML), and I saw that this comes from dropping the zero trade flows. Because Finland is right next to Sweden, I chose PPML, so the model does not show gaps that are not real.\n\n\nConvert the trade data from CSV to a faster file format (Parquet)\nThe conversion notebook\nI noticed that my first queries on the 8 years of trade data were slow, and came up with the idea to convert the files first. I ran the conversion once on my laptop, and after that the queries took seconds instead of minutes, so I could test many more ideas in the same time.\n\n\nRun the notebooks on my laptop and report the results\nThe numbers in the results\nI checked them against my own run in Positron.\n\n\n\n\n\nPrevious case Cash tied up in the supply chain during the chip shortage Next case Debt in enforcement, Sweden and Finland 2010–2025"
+  },
+  {
+    "objectID": "cases/07-debt/index.html#in-short",
+    "href": "cases/07-debt/index.html#in-short",
+    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
+    "section": "In short",
+    "text": "In short\n\nIn 2025, 40.4 of every 1,000 adults in Sweden had a debt in enforcement, and 47.7 in Finland. In 2010 the numbers were 45.6 and 48.6.\nThe number of people changed little in both countries, but the debt grew much more. In 2025 prices it was 74% larger in Sweden and 52% larger in Finland than in 2010.\n\n\n\n598 municipalities, 290 in Sweden and 308 in Finland\n\n\n16 years, 2010–2025\n\n\n40.4 / 47.7 adults with debt per 1,000 in 2025, Sweden / Finland\n\n\n\n\n\n\n\n\n\n\nOpen the visualization in Tableau Public"
+  },
+  {
+    "objectID": "cases/07-debt/index.html#why-this-question",
+    "href": "cases/07-debt/index.html#why-this-question",
+    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
+    "section": "Why this question",
+    "text": "Why this question\nSince I work at a Nordic bank, in a team covering multiple markets, I was interested to check the facts on how borrowing behaviour differs between two of the countries, Sweden and Finland. I then decided to look into how many people have a debt in enforcement. Not all of these debts are loans. Unpaid taxes, fines and bills end up there too, so the numbers show payment problems in general, not only problems with credit. Both countries have a public authority that collects unpaid debts, Kronofogden in Sweden and Ulosottolaitos in Finland, and both publish yearly statistics for every municipality. I put the two on the same map, on the same scale, for every year from 2010 to 2025."
+  },
+  {
+    "objectID": "cases/07-debt/index.html#data",
+    "href": "cases/07-debt/index.html#data",
+    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
+    "section": "Data",
+    "text": "Data\n\nSweden. Kronofogden’s yearly statistics on private persons with debts at the end of the year, by municipality, age and gender. I checked that the amounts add up to Kronofogden’s published totals, and they do for all 16 years.\nFinland. Statistics Finland’s tables on debtors in enforcement (StatFin, tables 137z and 13k1). I used the people whose enforcement matter was still open at the end of the year, because this is the closest match to the Swedish count.\nPopulation. SCB and Statistics Finland, adults (18 and over) living in each municipality on 31 December.\nPrices. Each country’s own consumer price index for December. Prices rose 36% in Sweden and 32% in Finland from 2010 to 2025.\nBorders. SCB’s RegSO areas for 2025, which I joined into municipalities, and Statistics Finland’s municipality borders for 2025."
+  },
+  {
+    "objectID": "cases/07-debt/index.html#findings",
+    "href": "cases/07-debt/index.html#findings",
+    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
+    "section": "Findings",
+    "text": "Findings\nIn Sweden the rate went down from 45.6 in 2010 to 36.8 in 2021 and 2022, and then up again to 40.4 in 2025. In Finland it stayed between 46 and 51 until 2017, jumped to 59.6 in 2018, and came back to 47.7 in 2025.\nThe debt grew more than the number of people. In Sweden the number of people with debt was 6% higher in 2025 than in 2010, but the debt in 2025 prices was 74% higher, from 88 to 154 billion kronor. Most of this came after 2022. In Finland the number of people was 10% higher and the debt in 2025 prices 52% higher, from 4.4 to 6.7 billion euros.\nThe differences inside each country are larger than the difference between them. In Sweden the lowest rate in 2025 was in Lomma, 8.7 per 1,000 adults, and the highest in Ljusnarsberg, 93.5. In Finland the lowest among municipalities with at least 1,000 adults was Luoto, 18.3, and the highest Tuusniemi, 79.6. Utsjoki was even higher, 97.3, but it has fewer than 1,000 adults."
+  },
+  {
+    "objectID": "cases/07-debt/index.html#limitations",
+    "href": "cases/07-debt/index.html#limitations",
+    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
+    "section": "Limitations",
+    "text": "Limitations\n\nThe registers are not the same. Sweden counts debts at Kronofogden at the end of the year. Finland counts matters that are still open. In Finland a matter closes when it is paid or when the bailiff finds no means to pay. The levels are close in definition, not identical.\nFinland 2018. In 2018 the number of people with an open enforcement matter in Finland jumps, and so does the debt, which then stays at the higher level. The total number of people with any debt in enforcement rises much less, so the jump is mainly in matters that were still open at the end of the year. This could come from a change in how matters are recorded or closed, but the statistics do not give the reason.\nFinland 2020. No euro amount was published for this year, so the debt line has a gap.\nSmall municipalities. In 2025, 23 Finnish municipalities had fewer than 1,000 adults, ten of which are in Åland. In these municipalities, even a small change in the number of debtors can change the rate considerably, so their rates should be read with caution.\nPeople under 18. I count debtors of all ages, divided by the adults. People under 18 are a very small part of the debtors. In Finland in 2025, 357 of the 221,780 were aged 0–14.\nNot everyone is on the map. Some debtors are counted in the national totals but not in any municipality, so the map shows slightly fewer people than the national figures. In Sweden, these are people with no known address, people living abroad and estates of deceased persons. In Finland, the national table has 241,056 people with open matters in 2025, but the municipalities add up to 221,780, so about 19,000 people (8%) are not on the map. The statistics do not say who they are, and I have not found the reason yet.\nThe rates show where people with debt are located, but not the reason why."
+  },
+  {
+    "objectID": "cases/07-debt/index.html#ai-log",
+    "href": "cases/07-debt/index.html#ai-log",
+    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
+    "section": "AI log",
+    "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHelp me build a plan for my own idea: comparing debt in enforcement in Sweden and Finland, by municipality\nThe plan: which public sources to use, how to make the two countries comparable, and the steps to the dashboard\nI chose the topic and the two countries myself, and decided what the dashboard should show.\n\n\nDownload the data and prepare the tables in Python\nThe rates per 1,000 adults, the price adjustment and the borders\nI had the amounts checked against Kronofogden’s published totals for all 16 years before using them. Where the Finnish municipalities do not add up to the national total, I wrote it on the page as open, not hidden.\n\n\nWhich pieces an informative dashboard should have, so I could build it myself\nThe map with the same scale for both countries, the year slider, the small maps for all years and the two national charts\nI rejected the first warm colours and a later version because they looked AI-generated, and chose the neutral grey design.\n\n\nA draft of how the final result could look in Tableau\nNothing\nTableau Public needs its data as extracts, which made a draft too much work to be worth it, so I built everything in Tableau myself.\n\n\n\n\n\nPrevious case Where Finnish-Swedish trade falls short of its potential Next case Light at 55° to 68° north"
+  },
+  {
+    "objectID": "cases/06-light/index.html#why-this-question",
+    "href": "cases/06-light/index.html#why-this-question",
+    "title": "Light at 55° to 68° north",
+    "section": "Why this question",
+    "text": "Why this question\nI compared four places from Malmö in the south to Kiruna above the Arctic Circle. The daylight can be calculated exactly for every day, using NOAA’s solar position formulas with each place’s latitude, longitude and the date. The sunshine depends on the weather, so it has to be measured.\n\n\n\n\n\n\n\n\nOpen the visualization in Tableau Public"
+  },
+  {
+    "objectID": "cases/06-light/index.html#findings",
+    "href": "cases/06-light/index.html#findings",
+    "title": "Light at 55° to 68° north",
+    "section": "Findings",
+    "text": "Findings\nOver a full year the four places get almost the same amount of daylight, between 4,500 and 4,600 hours. The north does not get less light, it gets it at a different time. In Kiruna the sun did not set at all for 51 days in summer, and in winter it did not rise for 22 days.\nMeasured sunshine was 35–44% of the daylight. Umeå had the most sunshine in 2025, 2,000 hours, and Kiruna the least, 1,598 hours. All four places had more sunshine than their 1991–2020 average from the same stations, for example Umeå 2,000 hours against 1,853 hours.\nThe difference between the locations is the most significant in wintertime. In December Malmö and Stockholm had 34–37 hours of sunshine, Umeå 22 hours and Kiruna none."
+  },
+  {
+    "objectID": "cases/06-light/index.html#limitations",
+    "href": "cases/06-light/index.html#limitations",
+    "title": "Light at 55° to 68° north",
+    "section": "Limitations",
+    "text": "Limitations\n\nOne station per place. Sunshine can differ between a city centre and a station a few kilometres away.\n2025 is one year. Sunshine changes a lot from year to year, so another year would look different.\nLund is 17 km from Malmö, so the inner ring uses Malmö’s daylight but Lund’s sunshine."
+  },
+  {
+    "objectID": "cases/06-light/index.html#how-it-was-built",
+    "href": "cases/06-light/index.html#how-it-was-built",
+    "title": "Light at 55° to 68° north",
+    "section": "How it was built",
+    "text": "How it was built\nThe visualization is made in Tableau Public. The data preparation is done in Python, and all code is in the repository.\nNotebooks: 01-daylight · 02-sunshine"
+  },
+  {
+    "objectID": "cases/06-light/index.html#ai-log",
+    "href": "cases/06-light/index.html#ai-log",
+    "title": "Light at 55° to 68° north",
+    "section": "AI log",
+    "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHow to turn my own idea into a data art piece: the lack of daylight in the Nordic winter, a current topic in December\nThe data sources and what to include: calculated daylight next to SMHI’s measured sunshine\nI tried Finnish data first, but its open data does not have sunshine for all the places I wanted, so I chose Sweden only.\n\n\nWrite the Python code for the daylight calculation and the SMHI sunshine data\nThe two CSV files and the checks in the code\nBefore I used the data, I checked the sunrise and sunset times against published tables (within a minute), that no day of 2025 was missing, and that no day had more sunshine than daylight.\n\n\n\n\n\nPrevious case Debt in enforcement, Sweden and Finland 2010–2025"
   }
 ]

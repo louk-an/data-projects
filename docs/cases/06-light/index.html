@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-9f74dab1d7260e5c009d55aa915c7361.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-d3e50d1880819df20c66268f6708069b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bbaa7640d89601f91a9dfd5033e71462.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -129,6 +129,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Light at 55° to 68° north</h1>
+<p class="subtitle lead">How much light does a year give in Sweden, and how much of it is actual sunshine?</p>
 </div>
 
 
@@ -145,12 +146,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="meta">
-<p>Tableau · Python · SMHI open data</p>
+<div class="meta-row">
+<p><span class="label">Data</span> SMHI open data, NOAA solar formulas · <span class="label">Tools</span> Python, Tableau Public · <a href="https://github.com/louk-an/data-projects/tree/main/cases/06-light">Code</a></p>
 </div>
-<div class="lead">
-<p>How much light does a year give in Sweden, and how much of it is actual sunshine? I compared four places from Malmö in the south to Kiruna above the Arctic Circle. The daylight can be calculated exactly for every day, using NOAA’s solar position formulas with each place’s latitude, longitude and the date. The sunshine depends on the weather, so it has to be measured.</p>
-</div>
+<section id="why-this-question" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="why-this-question">Why this question</h2>
+<p>I compared four places from Malmö in the south to Kiruna above the Arctic Circle. The daylight can be calculated exactly for every day, using NOAA’s solar position formulas with each place’s latitude, longitude and the date. The sunshine depends on the weather, so it has to be measured.</p>
 <div class="column-screen-inset">
 <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
 <div class="viz-frame" data-w="1000" data-h="1027">
@@ -160,12 +161,13 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <p><a href="https://public.tableau.com/views/LightAcrossSwedishLatitudes2025_17971080023550/Dashboard1">Open the visualization in Tableau Public</a></p>
+</section>
 <section id="how-to-read-it" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-read-it">How to read it</h2>
 <p>Each ring is one place, and one full turn is the year 2025, starting from 1 January at the top. The gold line is the daylight, the time from sunrise to sunset. The pale line is the sunshine that SMHI’s stations measured on the same day. Malmö is the inner ring and Kiruna the outer ring.</p>
 </section>
-<section id="what-it-shows" class="level2">
-<h2 class="anchored" data-anchor-id="what-it-shows">What it shows</h2>
+<section id="findings" class="level2">
+<h2 class="anchored" data-anchor-id="findings">Findings</h2>
 <p>Over a full year the four places get almost the same amount of daylight, between 4,500 and 4,600 hours. The north does not get less light, it gets it at a different time. In Kiruna the sun did not set at all for 51 days in summer, and in winter it did not rise for 22 days.</p>
 <p>Measured sunshine was 35–44% of the daylight. Umeå had the most sunshine in 2025, 2,000 hours, and Kiruna the least, 1,598 hours. All four places had more sunshine than their 1991–2020 average from the same stations, for example Umeå 2,000 hours against 1,853 hours.</p>
 <p>The difference between the locations is the most significant in wintertime. In December Malmö and Stockholm had 34–37 hours of sunshine, Umeå 22 hours and Kiruna none.</p>
@@ -175,19 +177,23 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Daylight</strong> is calculated with the solar position formulas from NOAA, for every day of 2025. I checked the sunrise and sunset times against published tables, and they match within a minute.</li>
 <li><strong>Sunshine</strong> is SMHI’s hourly sunshine duration from the stations in Lund (for Malmö), Stockholm, Umeå and Kiruna. I summed it to days in Swedish local time. No day of 2025 is missing, and no day has more sunshine than daylight.</li>
-<li>The visualization is made in Tableau Public. The data preparation is done in Python, and all code is in the <a href="https://github.com/louk-an/data-projects/tree/main/cases/06-light">repository</a>.</li>
 </ul>
-<div class="small-label">
-<p>Limitations</p>
-</div>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <ul>
 <li>One station per place. Sunshine can differ between a city centre and a station a few kilometres away.</li>
 <li>2025 is one year. Sunshine changes a lot from year to year, so another year would look different.</li>
 <li>Lund is 17 km from Malmö, so the inner ring uses Malmö’s daylight but Lund’s sunshine.</li>
 </ul>
-<div class="small-label">
-<p>AI log</p>
-</div>
+</section>
+<section id="how-it-was-built" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-was-built">How it was built</h2>
+<p>The visualization is made in Tableau Public. The data preparation is done in Python, and all code is in the <a href="https://github.com/louk-an/data-projects/tree/main/cases/06-light">repository</a>.</p>
+<p>Notebooks: <a href="https://github.com/louk-an/data-projects/blob/main/cases/06-light/01-daylight.qmd">01-daylight</a> · <a href="https://github.com/louk-an/data-projects/blob/main/cases/06-light/02-sunshine.qmd">02-sunshine</a></p>
+</section>
+<section id="ai-log" class="level2">
+<h2 class="anchored" data-anchor-id="ai-log">AI log</h2>
 <div class="ai-log">
 <table class="caption-top table">
 <colgroup>
@@ -215,6 +221,9 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
+<div class="case-nav">
+<p><a href="../../cases/07-debt/index.html" class="prev"><span class="label">Previous case</span> <span class="case-nav-title">Debt in enforcement, Sweden and Finland 2010–2025</span></a></p>
 </div>
 
 

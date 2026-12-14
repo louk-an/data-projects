@@ -3,29 +3,14 @@ title: "Debt in enforcement, Sweden and Finland 2010–2025"
 toc: false
 ---
 
-
-::: {.meta}
-Python · Tableau Public · Choropleth · Small multiples
+::: {.meta-row}
+[Data]{.label} Kronofogden, Statistics Finland, SCB · [Methods]{.label} Choropleth, small multiples · [Tools]{.label} Python, Tableau Public · [Code](https://github.com/louk-an/data-projects/tree/main/cases/07-debt)
 :::
 
-::: {.lead}
-Since I work at a Nordic bank, in a team covering multiple markets, I was interested to check the facts on how borrowing behaviour differs between two of the countries, Sweden and Finland. I then decided to look into how many people have a debt in enforcement. Not all of these debts are loans. Unpaid taxes, fines and bills end up there too, so the numbers show payment problems in general, not only problems with credit. Both countries have a public authority that collects unpaid debts, Kronofogden in Sweden and Ulosottolaitos in Finland, and both publish yearly statistics for every municipality. I put the two on the same map, on the same scale, for every year from 2010 to 2025.
+## In short {.in-short}
 
-In 2025, 40.4 of every 1,000 adults in Sweden had a debt in enforcement, and 47.7 in Finland. In 2010 the numbers were 45.6 and 48.6. The number of people changed little in both countries, but the debt grew much more. In 2025 prices it was 74% larger in Sweden and 52% larger in Finland than in 2010.
-:::
-
-::: {.column-screen-inset}
-<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
-<div class="viz-frame" data-w="1200" data-h="1847"><div class="viz-scale"><tableau-viz id="debt-viz" src="https://public.tableau.com/views/DebtinenforcementSwedenandFinland20102025/Dashboard1" toolbar="hidden" hide-tabs></tableau-viz></div></div>
-:::
-
-[Open the visualization in Tableau Public](https://public.tableau.com/views/DebtinenforcementSwedenandFinland20102025/Dashboard1)
-
-## How to read it
-
-Every municipality is shaded by how many adults in 1,000 had a debt in enforcement at the end of the year. The scale is the same for both countries and all years, so a shade means the same number everywhere. The slider changes the year of the big map and the two numbers beside it. The strip under the map shows all 16 years at once, and a click on one of the small maps shows that year above. The two charts at the bottom show the national rate, and the debt against the number of people, with 2010 as 100.
-
-## The data in brief
+- In 2025, 40.4 of every 1,000 adults in Sweden had a debt in enforcement, and 47.7 in Finland. In 2010 the numbers were 45.6 and 48.6.
+- The number of people changed little in both countries, but the debt grew much more. In 2025 prices it was 74% larger in Sweden and 52% larger in Finland than in 2010.
 
 ::: {.stats}
 ::: {}
@@ -39,13 +24,30 @@ Every municipality is shaded by how many adults in 1,000 had a debt in enforceme
 :::
 :::
 
+::: {.column-screen-inset}
+<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+<div class="viz-frame" data-w="1200" data-h="1847"><div class="viz-scale"><tableau-viz id="debt-viz" src="https://public.tableau.com/views/DebtinenforcementSwedenandFinland20102025/Dashboard1" toolbar="hidden" hide-tabs></tableau-viz></div></div>
+:::
+
+[Open the visualization in Tableau Public](https://public.tableau.com/views/DebtinenforcementSwedenandFinland20102025/Dashboard1)
+
+## How to read it
+
+Every municipality is shaded by how many adults in 1,000 had a debt in enforcement at the end of the year. The scale is the same for both countries and all years, so a shade means the same number everywhere. The slider changes the year of the big map and the two numbers beside it. The strip under the map shows all 16 years at once, and a click on one of the small maps shows that year above. The two charts at the bottom show the national rate, and the debt against the number of people, with 2010 as 100.
+
+## Why this question
+
+Since I work at a Nordic bank, in a team covering multiple markets, I was interested to check the facts on how borrowing behaviour differs between two of the countries, Sweden and Finland. I then decided to look into how many people have a debt in enforcement. Not all of these debts are loans. Unpaid taxes, fines and bills end up there too, so the numbers show payment problems in general, not only problems with credit. Both countries have a public authority that collects unpaid debts, Kronofogden in Sweden and Ulosottolaitos in Finland, and both publish yearly statistics for every municipality. I put the two on the same map, on the same scale, for every year from 2010 to 2025.
+
+## Data
+
 - **Sweden.** Kronofogden's yearly statistics on private persons with debts at the end of the year, by municipality, age and gender. I checked that the amounts add up to Kronofogden's published totals, and they do for all 16 years.
 - **Finland.** Statistics Finland's tables on debtors in enforcement (StatFin, tables 137z and 13k1). I used the people whose enforcement matter was still open at the end of the year, because this is the closest match to the Swedish count.
 - **Population.** SCB and Statistics Finland, adults (18 and over) living in each municipality on 31 December.
 - **Prices.** Each country's own consumer price index for December. Prices rose 36% in Sweden and 32% in Finland from 2010 to 2025.
 - **Borders.** SCB's RegSO areas for 2025, which I joined into municipalities, and Statistics Finland's municipality borders for 2025.
 
-## What it shows
+## Findings
 
 In Sweden the rate went down from 45.6 in 2010 to 36.8 in 2021 and 2022, and then up again to 40.4 in 2025. In Finland it stayed between 46 and 51 until 2017, jumped to 59.6 in 2018, and came back to 47.7 in 2025.
 
@@ -53,11 +55,7 @@ The debt grew more than the number of people. In Sweden the number of people wit
 
 The differences inside each country are larger than the difference between them. In Sweden the lowest rate in 2025 was in Lomma, 8.7 per 1,000 adults, and the highest in Ljusnarsberg, 93.5. In Finland the lowest among municipalities with at least 1,000 adults was Luoto, 18.3, and the highest Tuusniemi, 79.6. Utsjoki was even higher, 97.3, but it has fewer than 1,000 adults.
 
-## What's new here
-
-The two countries' enforcement statistics on one map, by municipality and on the same scale, for 16 years.
-
-## What to keep in mind
+## Limitations
 
 - **The registers are not the same.** Sweden counts debts at Kronofogden at the end of the year. Finland counts matters that are still open. In Finland a matter closes when it is paid or when the bailiff finds no means to pay. The levels are close in definition, not identical.
 - **Finland 2018.** In 2018 the number of people with an open enforcement matter in Finland jumps, and so does the debt, which then stays at the higher level. The total number of people with any debt in enforcement rises much less, so the jump is mainly in matters that were still open at the end of the year. This could come from a change in how matters are recorded or closed, but the statistics do not give the reason.
@@ -67,13 +65,17 @@ The two countries' enforcement statistics on one map, by municipality and on the
 - **Not everyone is on the map.** Some debtors are counted in the national totals but not in any municipality, so the map shows slightly fewer people than the national figures. In Sweden, these are people with no known address, people living abroad and estates of deceased persons. In Finland, the national table has 241,056 people with open matters in 2025, but the municipalities add up to 221,780, so about 19,000 people (8%) are not on the map. The statistics do not say who they are, and I have not found the reason yet.
 - The rates show where people with debt are located, but not the reason why.
 
+## What's new here
+
+The two countries' enforcement statistics on one map, by municipality and on the same scale, for 16 years.
+
 ## How it was built
 
 I downloaded the data and prepared it in Python: checks against the published totals, the rates per 1,000 adults, the price adjustment and the borders. I then created the visualization in Tableau Public, first building the separate worksheets and then combining them into one dashboard. All code is in the [repository](https://github.com/louk-an/data-projects/tree/main/cases/07-debt), so every number on this page can be checked and run again.
 
-::: {.small-label}
-AI log
-:::
+Notebooks: [01-explore](https://github.com/louk-an/data-projects/blob/main/cases/07-debt/01-explore.qmd) · [02-tableau-data](https://github.com/louk-an/data-projects/blob/main/cases/07-debt/02-tableau-data.qmd) · [03-finland-data](https://github.com/louk-an/data-projects/blob/main/cases/07-debt/03-finland-data.qmd) · [04-map-shapes](https://github.com/louk-an/data-projects/blob/main/cases/07-debt/04-map-shapes.qmd) · [05-comparison-data](https://github.com/louk-an/data-projects/blob/main/cases/07-debt/05-comparison-data.qmd)
+
+## AI log
 
 ::: {.ai-log}
 | What I asked AI | What I kept | What I decided myself, and how I checked it |
@@ -82,4 +84,9 @@ AI log
 | Download the data and prepare the tables in Python | The rates per 1,000 adults, the price adjustment and the borders | I had the amounts checked against Kronofogden's published totals for all 16 years before using them. Where the Finnish municipalities do not add up to the national total, I wrote it on the page as open, not hidden. |
 | Which pieces an informative dashboard should have, so I could build it myself | The map with the same scale for both countries, the year slider, the small maps for all years and the two national charts | I rejected the first warm colours and a later version because they looked AI-generated, and chose the neutral grey design. |
 | A draft of how the final result could look in Tableau | Nothing | Tableau Public needs its data as extracts, which made a draft too much work to be worth it, so I built everything in Tableau myself. |
+:::
+
+::: {.case-nav}
+[[Previous case]{.label} [Where Finnish-Swedish trade falls short of its potential]{.case-nav-title}](../02-trade/index.qmd){.prev}
+[[Next case]{.label} [Light at 55° to 68° north]{.case-nav-title}](../06-light/index.qmd){.next}
 :::
