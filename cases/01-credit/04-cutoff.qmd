@@ -1,0 +1,164 @@
+---
+title: "Case 1, step 4: the approval cut-off from loan economics"
+---
+
+Working notebook, not part of the website. Run `03-pd-model.qmd` first.
+
+The model gives each applicant a PD. The cut-off is the highest PD the lender still accepts.
+Here it comes from money, not from a target default rate: a loan is worth approving when its expected
+profit is above zero. All assumptions are parameters in the first chunk, so they can be changed and run again.
+
+For one 36-month loan with amount $A$, yearly rate $r$, PD $p$ and loss given default $LGD$:
+
+$$E[\text{profit}] = (1-p)\,\big(I_{\text{full}} - F_{\text{full}}\big) + p\,\big(I_{\text{def}} - F_{\text{def}} - LGD \cdot EAD\big) - C$$
+
+- $I_{\text{full}}$: interest if the loan does not default. Many borrowers pay back early, so it is averaged over the payoff months seen in step 2, and interest is earned only while the loan is alive
+- $I_{\text{def}}$, $EAD$: interest received before default and the balance at default, averaged over when defaults happen (step 2)
+- $F$: funding cost, the funding rate on the balance for as long as it is outstanding
+- $C$: operating cost, a fixed cost per loan plus a servicing cost
+
+The loans are the test years 2014–2015. Lending Club approved all of them, so the approval rate here is
+the share of Lending Club's approved loans that I would also approve. All applicants, also the rejected ones, come in step 5.
+
+```{python}
+import sys, json, pandas as pd, numpy as np
+import matplotlib.pyplot as plt
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd()))
+import credit
+from credit import connect, OUT, schedule
+
+# ---- assumptions (change and run again) -------------------------------------------
+LGD = None              # None = use the LGD observed on the training loans (step 2); or e.g. 0.85
+FUNDING_RATE = 0.03     # yearly cost of the money lent
+OPEX_FIXED = 150        # USD per loan: marketing, credit check, setup
+SERVICE_RATE = 0.01     # yearly servicing cost as a share of the balance
+PD_COLUMN = "pd_adj"    # "pd" = model as fitted, "pd_adj" = level matched to 2015 (step 3)
+# -------------------------------------------------------------------------------------
+
+con = connect()
+loans = con.sql("SELECT * FROM scored").df()
+train, test = loans[loans["sample"] == "train"], loans[loans["sample"] == "test"].reset_index(drop=True)
+timing = pd.read_csv(OUT / "default_timing.csv")
+w = np.zeros(37); w[timing.default_month.values] = timing.defaults.values; w = w / w.sum()   # P(default in month m | default)
+
+bad_train = train[train.bad == 1]
+LGD_OBS = 1 - (bad_train.recoveries - bad_train.collection_recovery_fee).sum() / (bad_train.funded_amnt - bad_train.total_rec_prncp).sum()
+LGD_USED = LGD_OBS if LGD is None else LGD
+
+# Prepayment factor: interest actually received on fully paid loans, as a share of the interest in the plan.
+good_train = train[train.bad == 0]
+_, inst_g = schedule(good_train.funded_amnt, good_train.int_rate)
+PREPAY_FACTOR = good_train.total_rec_int.sum() / (inst_g * 36 - good_train.funded_amnt).sum()   # for reference only
+PREPAY = credit.timing_weights(OUT / "payoff_timing.csv", "payoff_month", "loans")              # u[T], used in the maths
+pd.Series({"LGD observed": LGD_OBS, "LGD used": LGD_USED, "interest received / planned (repaid loans)": PREPAY_FACTOR,
+           "mean payoff month (repaid loans)": (np.arange(37) * PREPAY).sum(),
+           "mean default month": (np.arange(37) * w).sum()}).round(3)
+```
+
+```{python}
+def expected_profit(d, p, lgd, funding):
+    return credit.expected_profit(d, p, lgd, funding, w, PREPAY, OPEX_FIXED, SERVICE_RATE)
+
+
+def loan_economics(d, lgd, funding):
+    return credit.loan_economics(d, lgd, funding, w, PREPAY, SERVICE_RATE)
+
+
+test["exp_profit"] = expected_profit(test, test[PD_COLUMN].values, LGD_USED, FUNDING_RATE)
+test[["funded_amnt", "int_rate", PD_COLUMN, "exp_profit"]].describe().round(3)
+```
+
+```{python}
+# What actually happened to each loan, with the same costs: money paid back minus money lent, funding and operating costs.
+good, bad = loan_economics(test, LGD_USED, FUNDING_RATE)
+actual_cost = np.where(test.bad == 1, bad.funding + bad.service, good.funding + good.service) + OPEX_FIXED
+test["real_profit"] = test.total_pymnt - test.collection_recovery_fee - test.funded_amnt - actual_cost
+
+# Check: by tenth of PD, does the expected profit come close to the real one?
+test["decile"] = pd.qcut(test[PD_COLUMN].rank(method="first"), 10, labels=range(1, 11))
+test.groupby("decile", observed=True).agg(pd_mean=(PD_COLUMN, "mean"), default_rate=("bad", "mean"),
+                                          expected=("exp_profit", "mean"), real=("real_profit", "mean")).round(3)
+```
+
+```{python}
+# Profit against approval rate: approve the lowest-PD loans first and add loans one by one.
+def curve(d, profit_col, pd_col=PD_COLUMN):
+    s = d.sort_values(pd_col)
+    return pd.DataFrame({"approval_rate": np.arange(1, len(s) + 1) / len(s),
+                         "pd_cutoff": s[pd_col].values,
+                         "cum_profit": s[profit_col].cumsum().values})
+
+exp_c, real_c = curve(test, "exp_profit"), curve(test, "real_profit")
+best = exp_c.loc[exp_c.cum_profit.idxmax()]
+best_real = real_c.loc[real_c.cum_profit.idxmax()]
+pd.DataFrame({"expected": best, "real outcome": best_real}).round(4)
+```
+
+```{python}
+fig, ax = plt.subplots(figsize=(7, 3.5))
+ax.plot(exp_c.approval_rate * 100, exp_c.cum_profit / 1e6, label="expected")
+ax.plot(real_c.approval_rate * 100, real_c.cum_profit / 1e6, label="what happened")
+ax.axvline(best.approval_rate * 100, color="grey", lw=0.8, ls="--")
+ax.set_xlabel("Share of Lending Club's approved loans that I approve, %")
+ax.set_ylabel("Total profit, million USD"); ax.legend(frameon=False)
+plt.show()
+```
+
+```{python}
+# How the cut-off moves with the two most uncertain assumptions.
+def optimum(lgd, funding):
+    p = test[PD_COLUMN].values
+    e = expected_profit(test, p, lgd, funding)
+    order = np.argsort(p)
+    cum = np.cumsum(e[order])
+    i = int(np.argmax(cum))
+    positive = (e > 0).mean()                         # share of loans with expected profit above zero, whatever their PD
+    if cum[i] <= 0:                                   # no PD cut-off makes money
+        return pd.Series({"approval_rate": 0.0, "pd_cutoff": np.nan, "profit_musd": 0.0, "profit_positive": positive})
+    return pd.Series({"approval_rate": (i + 1) / len(p), "pd_cutoff": p[order][i], "profit_musd": cum[i] / 1e6,
+                      "profit_positive": positive})
+
+grid = pd.DataFrame([dict(lgd=l, funding=f, **optimum(l, f))
+                     for l in [0.70, 0.80, 0.90, 0.95] for f in [0.01, 0.03, 0.05, 0.07]])
+grid.pivot(index="lgd", columns="funding", values="approval_rate").round(3)
+```
+
+```{python}
+grid.pivot(index="lgd", columns="funding", values="pd_cutoff").round(3)
+```
+
+```{python}
+# Share of loans with expected profit above zero. Where this is much higher than the approval rate of the best
+# PD cut-off, the profitable loans are not the lowest-PD ones: a cut-off on PD alone does not fit any more.
+grid.pivot(index="lgd", columns="funding", values="profit_positive").round(3)
+```
+
+```{python}
+# At a high funding cost: expected profit by tenth of PD. The safest loans have the lowest interest rates.
+hi = test.assign(e=expected_profit(test, test[PD_COLUMN].values, LGD_USED, 0.05))
+hi.groupby("decile", observed=True).agg(pd_mean=(PD_COLUMN, "mean"), rate=("int_rate", "mean"),
+                                        expected_at_5pct=("e", "mean")).round(3)
+```
+
+```{python}
+# Save the cut-off and the assumptions for step 5.
+summary = {"pd_cutoff": float(best.pd_cutoff), "approval_rate": float(best.approval_rate),
+           "lgd": float(LGD_USED), "funding": FUNDING_RATE, "prepay": [float(x) for x in PREPAY], "pd_column": PD_COLUMN,
+           "opex_fixed": OPEX_FIXED, "service": SERVICE_RATE}
+json.dump(summary, open(OUT / "cutoff.json", "w"), indent=1)
+grid.to_csv(OUT / "cutoff_grid.csv", index=False)
+summary
+```
+
+```{python}
+# Small table for the figure on the case page (cases/01-credit/figdata/, uploaded to GitHub).
+FIG = Path.cwd() / "figdata"; FIG.mkdir(exist_ok=True)
+idx = np.unique(np.r_[np.linspace(0, len(exp_c) - 1, 201).astype(int)])
+pd.DataFrame({"approval_rate": exp_c.approval_rate.values[idx],
+              "expected_musd": exp_c.cum_profit.values[idx] / 1e6,
+              "real_musd": real_c.cum_profit.values[idx] / 1e6}).round(4).to_csv(FIG / "profit_curve.csv", index=False)
+pd.DataFrame({"which": ["expected", "real"], "approval_rate": [best.approval_rate, best_real.approval_rate],
+              "pd_cutoff": [best.pd_cutoff, best_real.pd_cutoff],
+              "profit_musd": [best.cum_profit / 1e6, best_real.cum_profit / 1e6]}).round(4).to_csv(FIG / "cutoffs.csv", index=False)
+```

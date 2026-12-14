@@ -1,0 +1,39 @@
+---
+title: "Pricing the cost of being wrong"
+toc: false
+---
+
+::: {.lead}
+Five cases built on public data, from credit and trade to household debt, supply chains and Nordic daylight. Each one shows the result, how I checked it and how I used AI.
+:::
+
+M.Sc. Operations Management and Control student, Stockholm University
+
+---
+
+## Cases {#cases}
+
+[FIG. 01]{.fig-label} [Consumer credit]{.tag}
+
+### [Underwriting policy lab](cases/01-credit/index.qmd)
+Optimal approval cut-off, stress-tested with a one-factor credit model and translated into IFRS 9 provisions.
+
+[FIG. 02]{.fig-label} [International trade]{.tag}
+
+### [Where Finnish-Swedish trade falls short of its potential](cases/02-trade/index.qmd)
+Product groups where Finnish exports to Sweden trail a gravity model's prediction, ranked by how certain the gap is.
+
+[FIG. 03]{.fig-label} [Data art]{.tag}
+
+### [Light at 55° to 68° north](cases/06-light/index.qmd)
+Daylight and measured sunshine through one year, from Malmö to Kiruna. Made in Tableau.
+
+[FIG. 04]{.fig-label} [Household debt]{.tag}
+
+### [Debt in enforcement, Sweden and Finland 2010–2025](cases/07-debt/index.qmd)
+Adults with a debt in enforcement per 1,000, in all 598 municipalities of Sweden and Finland, 2010–2025. Made in Tableau.
+
+[FIG. 05]{.fig-label} [Supply chain finance]{.tag}
+
+### [Cash tied up in the supply chain during the chip shortage](cases/08-supply-chain/index.qmd)
+Days of inventory, customer and supplier payments at six European industrial tech companies, before, during and after the shortage of 2021–22.

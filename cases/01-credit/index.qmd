@@ -1,0 +1,182 @@
+---
+title: "Underwriting policy lab"
+toc: false
+---
+
+
+::: {.meta}
+Python · DuckDB · Scorecard · Vasicek · IFRS 9
+:::
+
+::: {.lead}
+I work with lending decisions every day. In this case I looked at the rule behind all the decisions, instead of a single application. Where should a lender draw the line, and what happens to that line when the assumptions are wrong? I used public data, 620,844 loans from the American lender Lending Club, and standard textbook methods.
+
+In short, this is what I found. With a 3% funding cost, the highest expected profit comes from approving 85% of the loans Lending Club approved. If the funding cost is 5%, with my other assumptions there is no cut-off on the probability of default that makes money, because the safest loans have the lowest interest rates. A model that has only seen the better borrowers predicts 38% too few defaults for borrowers just below them. In a 1-in-1,000 year the loss on the book would be about 13% of the amount lent, against 3% in a normal year.
+:::
+
+## How the idea came about
+
+Most public work on the Lending Club data tries to predict default as accurately as possible. In my work the prediction is only the start. The question is what to do with it: which applications to approve, how much a wrong assumption costs, and how much money to set aside. So I built a simple and explainable model, and put the work into the decisions that follow from it.
+
+## The data in brief
+
+::: {.stats}
+::: {}
+[620,844]{.num} [loans with a known outcome]{.lbl}
+:::
+::: {}
+[14.5%]{.num} [defaulted, 2014–2015 loans]{.lbl}
+:::
+::: {}
+[85%]{.num .accent} [of approved loans worth approving at 3% funding]{.lbl}
+:::
+::: {}
+[12.8%]{.num} [loss in a 1-in-1,000 year]{.lbl}
+:::
+:::
+
+Lending Club was an American lender for personal loans. Its data for 2007–2018 is public on Kaggle under a CC0 licence: 2,260,668 issued loans with 151 fields, and 27,648,741 rejected applications with only 9 fields. I used the 36-month loans issued 2007–2015, because all of them have ended, so I know if they were paid back. A loan counts as a default if it was charged off, or if it was more than 30 days late at the end of its term. 12.6% of the loans from 2007–2013 and 14.5% of the loans from 2014–2015 defaulted.
+
+The model learns from the loans of 2007–2013 and is tested on 2014–2015, so the test is on years the model has not seen. It uses only facts from the application, such as the credit score (FICO), income, debt-to-income ratio and the number of recent credit inquiries. I left out every field that is recorded after the loan was issued, for example payments and later credit scores, because they would tell the model the answer.
+
+## What I assumed and how I worked
+
+The model is a scorecard, the common type in consumer credit. Each field is cut into groups, each group gets points, and the sum of the points gives the probability of default (PD). On the test years the model has an AUC of 0.64. Lending Club's own grade reaches 0.67 on the same loans, but it also uses information that is not in the public data, so I used it only as a comparison.
+
+For each loan I calculated the expected profit: the interest, minus the expected credit loss, the funding cost and the operating cost. Interest and funding run only while the loan is alive. Many borrowers pay back early (65% of the repaid loans ended before month 36), and defaults come on average after 20 months, so I used the payoff and default months seen in the data. When a loan defaults, 90% of the remaining balance is lost on average. The other assumptions are a 3% yearly funding cost, a 1% yearly servicing cost and 150 USD per loan.
+
+## What I found
+
+### The cut-off
+
+I sorted the 2014–2015 loans from the lowest to the highest PD and added them one by one. The total expected profit is highest when I approve 85% of them, up to a PD of 22%. With what really happened to the loans, the best point is 78% at a PD of 20%. The model expects more profit than the loans really gave in the middle of the book, about 40–80 USD per loan. In the middle of the book the real interest was about 2% lower than the model expected, and the real losses about 2% higher. Each difference is small, but together they are about 60 USD per loan, which explains the gap. The profit is a small difference between two large numbers, so small errors in interest and losses move it a lot.
+
+::: {.figure-box}
+::: {.fig-title}
+[Fig. 1]{.fig-label} The expected profit is highest at 85% approval, what really happened at 78%. Total profit when the 2014–2015 loans are approved from the lowest PD up, million USD
+:::
+
+```{python}
+#| echo: false
+#| fig-cap: " "
+import pandas as pd
+import matplotlib.pyplot as plt
+
+c = pd.read_csv("figdata/profit_curve.csv")      # from 04-cutoff.qmd
+k = pd.read_csv("figdata/cutoffs.csv").set_index("which")
+fig, ax = plt.subplots(figsize=(7, 3))
+ax.plot(c.approval_rate * 100, c.expected_musd, color="#132238", lw=2)
+ax.plot(c.approval_rate * 100, c.real_musd, color="#B45309", lw=2)
+for w, col, lab in [("expected", "#132238", "Expected"), ("real", "#B45309", "What happened")]:
+    x, y = k.loc[w, "approval_rate"] * 100, k.loc[w, "profit_musd"]
+    ax.plot([x, x], [0, y], color=col, lw=0.8, ls="--")
+    ax.text(x - 1, y + 2.5, f"{lab}: best at {x:.0f}%", ha="right", fontsize=8, color=col)
+ax.set_xlim(0, 100); ax.set_ylim(0, 85)
+ax.set_xlabel("Share of Lending Club's approved loans that I approve, %", fontsize=9, color="#4B5563")
+ax.set_ylabel("million USD", fontsize=9, color="#4B5563")
+for s in ["top", "right", "left"]:
+    ax.spines[s].set_visible(False)
+ax.spines["bottom"].set_color("#E5E2DC")
+ax.tick_params(colors="#4B5563", labelsize=9, left=False)
+fig.tight_layout()
+plt.show()
+```
+:::
+
+### A higher funding cost
+
+At a 5% funding cost, no cut-off on PD makes money when the loss on default is 80% or more. The reason is that the safest loans have the lowest interest rates. The tenth of loans with the lowest PD pays 7.7% interest on average and loses about 200 USD per loan. Still, 27% of the loans have a positive expected profit at 5%, but they are spread across the PD range. In that situation the cut-off has to look at the price and the risk together.
+
+### The applicants the model never saw
+
+A lender only learns from the loans it approved. To show what this does, I pretended that Lending Club had approved only borrowers with a FICO score of 700 or more in 2007–2013. A model trained on those loans predicts 11.6% default for the 2014–2015 borrowers under 700. In reality 17.2% defaulted. In the 660s the model is 38% too low. A model trained on all loans predicts 16.3% for the same group.
+
+::: {.figure-box}
+::: {.fig-title}
+[Fig. 2]{.fig-label} A model trained only on FICO 700+ predicts too few defaults below 700. Default rate of the 2014–2015 loans by FICO score, %
+:::
+
+```{python}
+#| echo: false
+#| fig-cap: " "
+b = pd.read_csv("figdata/bias_by_fico.csv")      # from 05-selection-bias.qmd
+b = b[b.fico_band <= 780]
+fig, ax = plt.subplots(figsize=(7, 2.8))
+x = range(len(b))
+ax.bar([i - 0.27 for i in x], b.observed * 100, width=0.26, color="#B45309", label="What happened")
+ax.bar([i for i in x], b.full * 100, width=0.26, color="#132238", label="Model trained on all loans")
+ax.bar([i + 0.27 for i in x], b.narrow * 100, width=0.26, color="#9CA3AF", label="Model trained on FICO 700+ only")
+ax.set_xticks(list(x), [f"{int(v)}s" for v in b.fico_band])
+ax.set_ylabel("default rate, %", fontsize=9, color="#4B5563")
+ax.set_xlabel("FICO score at application", fontsize=9, color="#4B5563")
+for s in ["top", "right", "left"]:
+    ax.spines[s].set_visible(False)
+ax.spines["bottom"].set_color("#E5E2DC")
+ax.tick_params(colors="#4B5563", labelsize=9, left=False)
+ax.legend(frameon=False, fontsize=8, loc="upper right")
+fig.tight_layout()
+plt.show()
+```
+:::
+
+### A bad year and the provision
+
+The Vasicek model, which is also behind the Basel capital rules, turns a normal PD into the PD in a bad year. For the 2014–2015 book the expected one-year loss is 3.0% of the amount lent. In a 1-in-10 year it is 5.3%, and in a 1-in-1,000 year 12.8%. For the 529,363 loans still open at the end of 2018 (4.0 billion USD), the IFRS 9 provision is 4.8% of the balance. If every loan had a lifetime provision, it would be 6.2%. In a 1-in-10 year the provision with the normal stages would rise to 6.7%. Most of the stage 2 provision comes from 11,303 loans more than 30 days late. Of the loans that were late at some point and have ended, 88% defaulted.
+
+::: {.figure-box}
+::: {.fig-title}
+[Fig. 3]{.fig-label} Stage 2 is 4% of the balance but 39% of the provision. IFRS 9 provision by stage, loans open on 31 December 2018
+:::
+
+```{python}
+#| echo: false
+#| fig-cap: " "
+r = pd.read_csv("figdata/provision_by_stage.csv")  # from 06-stress-ifrs9.qmd
+r = r[r.stage.astype(str).isin(["1", "2"])]
+names = ["Stage 1, 12 months", "Stage 2, lifetime"]
+fig, ax = plt.subplots(figsize=(7, 1.9))
+y = range(len(r))
+ax.barh(list(y), r.ecl / 1e6, height=0.5, color=["#132238", "#B45309"])
+for i, (_, row) in enumerate(r.iterrows()):
+    ax.text(row.ecl / 1e6 + 2, i, f"{row.ecl / 1e6:.0f} M USD, {row.coverage_pct:.1f}% of {row.balance / 1e6:,.0f} M USD",
+            va="center", fontsize=8, color="#4B5563")
+ax.set_yticks(list(y), names)
+ax.invert_yaxis()
+ax.set_xlim(0, 200)
+ax.set_xlabel("provision, million USD", fontsize=9, color="#4B5563")
+for s in ["top", "right", "left"]:
+    ax.spines[s].set_visible(False)
+ax.spines["bottom"].set_color("#E5E2DC")
+ax.tick_params(colors="#4B5563", labelsize=9, left=False)
+fig.tight_layout()
+plt.show()
+```
+:::
+
+## What I cannot tell from the data
+
+- Rejected applicants: 591,448 of the 1.38 million rejected applicants in 2007–2013 are outside anything the model has seen: a FICO score under 612, a debt-to-income ratio over 35% or a loan over 35,000 USD. I counted them, but did not price them. For the rest, the answer depends completely on one assumption. If their PD is what the model says, 89% of them would pass my cut-off. If it is twice that, none would. So the data cannot tell whether Lending Club rejected too many people.
+- The correlation in a bad year: from the default rates of 28 quarterly groups of loans, the correlation is only 1.2%, much lower than the 3–16% in the Basel rules. The loans were issued in 2008–2015, mostly a calm period, so I used the Basel values.
+- Late loans: the 88% comes from loans with a late fee or a default. Late loans without a fee are missed, and loans 31 or more days late are worse than loans 15 days late. The two errors pull in opposite directions.
+- The data shows what happened to loans in the United States in 2007–2018. It does not say how the same rules would work for another lender or in another country.
+
+## What's new here
+
+In this case the PD model is only the starting point. The work goes into the lending decision itself: the cut-off from loan economics, how it breaks when the funding cost rises, the bias from only seeing approved loans, and the loss and provision the approved book needs.
+
+## How it was built
+
+The data is loaded and checked in Python with DuckDB. The notebooks are in this order: exploring the data, the default rule and the split, the scorecard, the cut-off, the selection bias, and the stress test with IFRS 9. Every assumption is a parameter at the top of a notebook, so it can be changed and run again. All code is in the [repository](https://github.com/louk-an/data-projects/tree/main/cases/01-credit), so every number on this page can be checked.
+
+::: {.small-label}
+AI log
+:::
+
+::: {.ai-log}
+| What I asked AI | What I kept | What I decided myself, and how I checked it |
+|---|---|---|
+| Help me turn my own idea into a plan: I wanted to study lending from a more analytical side, starting from the question where a lender should draw the line | The four parts: the PD model, the cut-off, the bias from only seeing approved loans, and the stress test with IFRS 9 | The topic is close to my work in banking, so I wanted to understand the analytics behind it better. I chose public Lending Club data and standard textbook methods for it. |
+| Write the notebooks in Python and DuckDB | The scorecard, the loan economics and the stress test | Before the code ran on the real data, it was tested on a small made-up file. I left out every field recorded after the loan was issued, and used Lending Club's own grade only as a comparison, so the model is mine and not a copy of theirs. |
+| Find what looks wrong in the first results | New rules for late loans and for early repayment | Late loans now get the default rate seen for late loans in the data (88%), and interest is counted only while a loan is alive. The risk score in the rejected file goes up to 990 from 2013, so I used only the 2007–2013 applications. |
+| Check every number on the page against the code output | The corrected numbers | All numbers matched except two, which I fixed. The check also showed that my first explanation of the profit gap was wrong: about 2% less interest and 2% more losses explain it. I rewrote that part. |
+:::

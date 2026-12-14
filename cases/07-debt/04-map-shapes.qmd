@@ -1,0 +1,139 @@
+---
+title: "Case 7, step 4: municipality borders as point tables for Tableau"
+---
+
+Working notebook, not part of the website. Tableau draws each municipality as a polygon from a table of points (key, part, point order, x, y). The key is `SE-` or `FI-` plus the official municipality code. Both countries share one coordinate system, so they sit in their real positions on either side of the Gulf of Bothnia. This avoids spatial files in the workbook.
+
+- **Sweden:** SCB, Regionala statistikområden (RegSO) 2025, from SCB's open map service (geodata.scb.se, layer stat:RegSO_2025, no access constraints or fees stated). RegSO areas are joined into the 290 municipalities by removing the borders shared inside a municipality.
+- **Finland:** Statistics Finland, municipalities 2025, 1:1 000 000 (geo.stat.fi, layer tilastointialueet:kunta1000k_2025), 308 municipalities.
+
+Coordinates are longitude and latitude. x is longitude multiplied by cos(62°), so the shapes keep about the right proportions at Nordic latitudes. Lines are simplified with the Douglas–Peucker method to about 300 m, and islands under 2 km² are left out (except when an island is the municipality's largest part), so the file stays small. Holes inside a polygon are not drawn.
+
+```{python}
+import json, math
+from collections import Counter, defaultdict
+import pandas as pd
+from pathlib import Path
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+DEBT = ROOT / "data" / "debt"
+TAB = ROOT / "cases" / "07-debt" / "tableau"
+TOL = 0.003      # degrees, about 300 m
+SCALE = math.cos(math.radians(62))
+
+def rings(geom):
+    polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+    for p in polys:
+        yield p[0]   # outer ring only; holes are not drawn
+
+def simplify(pts, tol):
+    if len(pts) < 3:
+        return pts
+    (x1, y1), (x2, y2) = pts[0], pts[-1]
+    dx, dy = x2 - x1, y2 - y1
+    norm = math.hypot(dx, dy) or 1e-12
+    dmax, idx = 0, 0
+    for i in range(1, len(pts) - 1):
+        x, y = pts[i]
+        d = abs(dy * x - dx * y + x2 * y1 - y2 * x1) / norm if (dx or dy) else math.hypot(x - x1, y - y1)
+        if d > dmax:
+            dmax, idx = d, i
+    if dmax <= tol:
+        return [pts[0], pts[-1]]
+    return simplify(pts[:idx + 1], tol)[:-1] + simplify(pts[idx:], tol)
+
+def ring_simplify(r):
+    # split the closed ring at its middle so both halves keep their ends
+    m = len(r) // 2
+    out = simplify(r[:m + 1], TOL)[:-1] + simplify(r[m:], TOL)
+    return out if len(out) >= 4 else r
+
+def area(r):
+    """Ring area in km², from longitude and latitude (good enough for sorting and filtering)."""
+    s = sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(r, r[1:]))
+    return abs(s) / 2 * SCALE * 111.32 ** 2
+
+MIN_KM2 = 2   # islands smaller than this are left out, except a municipality's largest part
+
+def to_rows(code_rings, country):
+    rows = []
+    for code, rs in code_rings.items():
+        rs = sorted(rs, key=area, reverse=True)
+        rs = [rs[0]] + [r for r in rs[1:] if area(r) >= MIN_KM2]
+        for part, r in enumerate(rs, 1):
+            for i, (x, y) in enumerate(ring_simplify(r), 1):
+                rows.append((f"{ {'Sweden': 'SE', 'Finland': 'FI'}[country]}-{code}", f"{code}-{part}", i, round(x * SCALE, 5), round(y, 5)))
+    return pd.DataFrame(rows, columns=["key", "shape_part", "point", "x", "y"])
+```
+
+## Sweden: join RegSO areas into municipalities
+
+```{python}
+g = json.load(open(DEBT / "se" / "regso_2025.geojson", encoding="utf-8"))
+edges = defaultdict(Counter)
+for f in g["features"]:
+    k = f["properties"]["kommunkod"]
+    geom = f["geometry"]
+    polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+    for r in (ring for p in polys for ring in p):     # holes too, so a town inside a rural area cancels out
+        pts = [(round(x, 7), round(y, 7)) for x, y in r]
+        for a, b in zip(pts, pts[1:]):
+            if a != b:
+                edges[k][(a, b)] += 1
+se = {}
+for k, c in edges.items():
+    keep = [e for e in c if (e[1], e[0]) not in c]      # edges not shared with a neighbour in the same municipality
+    nxt = defaultdict(list)
+    for a, b in keep:
+        nxt[a].append(b)
+    used, rs = set(), []
+    for a, b in keep:
+        if (a, b) in used:
+            continue
+        ring, cur = [a], a
+        while True:
+            cand = [n for n in nxt[cur] if (cur, n) not in used]
+            if not cand:
+                break
+            used.add((cur, cand[0])); cur = cand[0]; ring.append(cur)
+            if cur == a:
+                break
+        rs.append(ring)
+    # a hole left by the join runs in the opposite direction to the outer border: drop it
+    signed = lambda r: sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(r, r[1:]))
+    outer = max(rs, key=lambda r: abs(signed(r)))
+    se[k] = [r for r in rs if signed(r) * signed(outer) > 0]
+print(len(se), "municipalities,", sum(len(v) for v in se.values()), "rings, all closed:",
+      all(r[0] == r[-1] for v in se.values() for r in v))
+se_rows = to_rows(se, "Sweden")
+```
+
+## Finland
+
+```{python}
+gf = json.load(open(DEBT / "fi" / "kunta1000k_2025.geojson", encoding="utf-8"))
+fi = defaultdict(list)
+for f in gf["features"]:
+    fi[f["properties"]["kunta"]].extend(rings(f["geometry"]))
+fi_rows = to_rows(fi, "Finland")
+print(len(fi), "municipalities,", sum(len(v) for v in fi.values()), "parts")
+```
+
+```{python}
+shapes = pd.concat([se_rows, fi_rows])
+shapes.to_csv(TAB / "shapes.csv", index=False)
+shapes.groupby(shapes.key.str[:2]).agg(municipalities=("key", "nunique"), points=("point", "size"))
+```
+
+```{python}
+import matplotlib.pyplot as plt
+fig, axes = plt.subplots(1, 2, figsize=(8, 8))
+for ax, (country, d) in zip(axes, shapes.groupby(shapes.key.str[:2], sort=False)):
+    for _, p in d.groupby("shape_part"):
+        ax.fill(p.x, p.y, facecolor="#b8c2cc", edgecolor="#333", lw=0.2)
+    ax.set_aspect("equal"); ax.axis("off"); ax.set_title(country)
+fig.savefig(ROOT / "data" / "shapes_check.png", dpi=70, bbox_inches="tight")
+plt.show()
+```

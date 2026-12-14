@@ -1,0 +1,139 @@
+---
+title: "Case 2, step 1: explore Finland's exports to Sweden"
+---
+
+Working notebook, not part of the website. Run each chunk with Ctrl+Enter.
+Before you start, unzip the BACI HS17 download into `data/baci/` (the folder `data/` is never uploaded to GitHub).
+
+```{python}
+import duckdb
+import pandas as pd
+
+from pathlib import Path
+
+# Find the repository folder (the one with _quarto.yml), wherever this code is run from.
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+BACI_FILES = (ROOT / "data" / "baci" / "BACI_HS17_Y*.csv").as_posix()
+
+con = duckdb.connect()
+
+# Read every yearly BACI file at once. k must stay text, or product codes lose their leading zero.
+con.sql(f"""
+    CREATE OR REPLACE VIEW baci AS
+    SELECT * FROM read_csv('{BACI_FILES}',
+                           header = true,
+                           types = {{'k': 'VARCHAR'}})
+""")
+con.sql("SELECT * FROM baci LIMIT 5").df()
+```
+
+```{python}
+# Data check 1: how big is it, and which years are there?
+con.sql("""
+    SELECT t AS year, COUNT(*) AS flows, ROUND(SUM(v) / 1e6, 1) AS world_trade_usd_bn
+    FROM baci GROUP BY t ORDER BY t
+""").df()
+```
+
+```{python}
+# Finland (246) to Sweden (752), by HS2 chapter (first two digits of k).
+# v is in thousands of USD, so v / 1000 is millions.
+fi_se = con.sql("""
+    SELECT t AS year,
+           LEFT(LPAD(k, 6, '0'), 2) AS hs2,
+           ROUND(SUM(v) / 1000, 1) AS exports_usd_m
+    FROM baci
+    WHERE i = 246 AND j = 752
+    GROUP BY year, hs2
+    ORDER BY year, exports_usd_m DESC
+""").df()
+fi_se.head(10)
+```
+
+```{python}
+# Top 10 chapters in the latest year
+latest = fi_se["year"].max()
+fi_se[fi_se["year"] == latest].head(10)
+```
+
+Questions I answered while exploring the data:
+
+1. Total Finnish exports to Sweden per year. Is the trend up or down? The trend is increasing. However, this is in US dollars. Finland uses EUR and Sweden uses SEK. With two different currencies and translated to USD, not adjusted to inflation, it could differ from reality.
+2. Sweden's total imports per HS2 chapter from all countries, and Finland's share of each.
+3. Data check: BACI only contains flows larger than zero. How many HS2 chapters have *no* Finnish exports to Sweden at all in a year? Why does that matter for the model? 0–2 chapters per year. It matters because it distorts the averages. If we leave out a chapter with zero value, it makes the average higher than it really is.
+
+
+```{python}
+con.sql("""
+    SELECT t AS year,
+           ROUND(SUM(v) / 1000, 1) AS exports_usd_m
+    FROM baci
+    WHERE i = 246 AND j = 752
+    GROUP BY t
+    ORDER BY t
+""").df()
+```
+
+
+```{python}
+con.sql("""
+    SELECT LEFT(k, 2) AS hs2,
+           ROUND(SUM(v) / 1000, 1) AS se_imports_usd_m,
+           ROUND(SUM(v) FILTER (WHERE i = 246) / 1000, 1) AS from_finland_usd_m,
+           ROUND(100 * SUM(v) FILTER (WHERE i = 246) / SUM(v), 1) AS finland_share_pct
+    FROM baci
+    WHERE j = 752 AND t = 2024
+    GROUP BY hs2
+    HAVING SUM(v) > 100000
+    ORDER BY finland_share_pct ASC
+""").df()
+```
+
+
+```{python}
+gaps = con.sql("""
+    SELECT LEFT(k, 2) AS hs2,
+           ROUND(SUM(v) / 1000, 1) AS fi_exports_usd_m
+    FROM baci
+    WHERE i = 246 AND t = 2024
+    GROUP BY hs2
+    ORDER BY fi_exports_usd_m DESC
+""").df()
+```
+
+
+```{python}
+compare = con.sql("""
+    SELECT LEFT(k, 2) AS hs2,
+           ROUND(SUM(v) FILTER (WHERE j = 752) / 1000, 1)            AS se_imports_usd_m,
+           ROUND(SUM(v) FILTER (WHERE i = 246 AND j = 752) / 1000, 1) AS fi_to_se_usd_m,
+           ROUND(SUM(v) FILTER (WHERE i = 246) / 1000, 1)            AS fi_to_world_usd_m,
+           ROUND(100 * SUM(v) FILTER (WHERE i = 246 AND j = 752)
+                     / SUM(v) FILTER (WHERE i = 246), 1)            AS pct_of_fi_exports_to_se
+    FROM baci
+    WHERE t = 2024 AND (i = 246 OR j = 752)
+    GROUP BY hs2
+    ORDER BY fi_to_world_usd_m DESC
+""").df()
+```
+
+
+```{python}
+names = pd.read_csv(ROOT / "cases" / "02-trade" / "hs2_chapters.csv", dtype={"hs2": str})
+compare = names.merge(compare, on="hs2", how="right")
+```
+
+
+```{python}
+con.sql("""
+    SELECT t AS year,
+           COUNT(DISTINCT LEFT(k, 2)) AS chapters_with_exports,
+           96 - COUNT(DISTINCT LEFT(k, 2)) AS chapters_with_none
+    FROM baci
+    WHERE i = 246 AND j = 752
+    GROUP BY t
+    ORDER BY t
+""").df()
+```

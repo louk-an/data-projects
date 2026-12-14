@@ -1,0 +1,105 @@
+---
+title: "Case 6, step 2: measured sunshine from SMHI"
+---
+
+Working notebook, not part of the website.
+Source: SMHI open data, parameter 10 "Solskenstid" (sunshine duration, seconds per hour), quality-controlled archive.
+The raw files go to `data/light/raw/` (not in git). To download them again:
+
+```
+https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/10/station/{id}/period/corrected-archive/data.csv
+```
+
+Output: `cases/06-light/sunshine.csv`, one row per city and day of 2025, with the 1991-2020 normal range for the same calendar day.
+
+```{python}
+import pandas as pd
+import numpy as np
+from pathlib import Path
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+RAW = ROOT / "data" / "light" / "raw"
+OUT = ROOT / "cases" / "06-light"
+
+stations = pd.DataFrame([
+    ("Malmö",     53445,  "Lund Sol"),
+    ("Stockholm", 98735,  "Stockholm Sol"),
+    ("Umeå",      140615, "Umeå Sol"),
+    ("Luleå",     162015, "Luleå Sol"),
+    ("Kiruna",    180025, "Kiruna Sol"),
+], columns=["city", "station_id", "station"])
+```
+
+## Read the hourly files and sum to days
+
+SMHI gives time in UTC. The day is counted in Swedish local time (CET/CEST), so a sunny evening is not cut into the next day.
+
+```{python}
+def read_smhi(path):
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith("Datum;Tid (UTC)"))
+    rows = [l.split(";")[:4] for l in lines[start + 1:] if l[:4].isdigit()]
+    df = pd.DataFrame(rows, columns=["date", "time", "sun_s", "quality"])
+    df["time_utc"] = pd.to_datetime(df.date + " " + df.time, utc=True)
+    df["sun_s"] = pd.to_numeric(df.sun_s, errors="coerce")
+    return df[["time_utc", "sun_s", "quality"]]
+
+daily = []
+for s in stations.itertuples():
+    h = read_smhi(RAW / f"smhi_sun_{s.station_id}.csv")
+    h["local_date"] = h.time_utc.dt.tz_convert("Europe/Stockholm").dt.date
+    d = h.groupby("local_date").agg(sun_h=("sun_s", lambda x: x.sum() / 3600),
+                                     hours=("sun_s", "count")).reset_index()
+    d["city"] = s.city
+    daily.append(d)
+daily = pd.concat(daily, ignore_index=True)
+daily["local_date"] = pd.to_datetime(daily.local_date)
+daily = daily[daily.hours >= 23]          # keep only complete days (23-25 hours with summer time)
+daily.groupby("city").local_date.agg(["min", "max", "count"])
+```
+
+## 2025 and the normal range
+
+The normal range is the 10th to 90th percentile of the same calendar day in 1991-2020, smoothed over ±7 days.
+This shows how much sunshine varies from year to year, while daylight is the same every year.
+
+```{python}
+daily["doy"] = daily.local_date.dt.day_of_year.clip(upper=365)
+ref = daily[daily.local_date.dt.year.between(1991, 2020)]
+
+normals = []
+for city, g in ref.groupby("city"):
+    for doy in range(1, 366):
+        near = (np.abs(g.doy - doy) <= 7) | (np.abs(g.doy - doy) >= 365 - 7)
+        v = g.loc[near, "sun_h"]
+        normals.append({"city": city, "day_of_year": doy,
+                        "normal_p10_h": v.quantile(.10), "normal_median_h": v.median(),
+                        "normal_p90_h": v.quantile(.90), "normal_years": g.loc[near].local_date.dt.year.nunique()})
+normals = pd.DataFrame(normals)
+
+y2025 = daily[daily.local_date.dt.year == 2025].rename(columns={"local_date": "date", "doy": "day_of_year"})
+sunshine = (normals.merge(y2025[["city", "date", "day_of_year", "sun_h"]], on=["city", "day_of_year"], how="left")
+            .merge(stations[["city", "station"]], on="city"))
+sunshine = sunshine[["city", "station", "date", "day_of_year", "sun_h",
+                     "normal_p10_h", "normal_median_h", "normal_p90_h", "normal_years"]].round(2)
+sunshine.to_csv(OUT / "sunshine.csv", index=False)
+print(len(sunshine), "rows written;", sunshine.sun_h.isna().sum(), "days of 2025 missing")
+```
+
+## Checks
+
+Yearly sunshine hours. SMHI's published normals (1991-2020) are roughly 1,800-1,900 hours for Stockholm and the south, and lower in the north.
+
+```{python}
+yearly = daily.assign(year=daily.local_date.dt.year).groupby(["city", "year"]).sun_h.sum().unstack(0)
+pd.DataFrame({"2025": yearly.loc[2025], "mean_1991_2020": yearly.loc[1991:2020].mean()}).round(0)
+```
+
+```{python}
+# Sunshine can never exceed daylight: check against step 1
+dl = pd.read_csv(OUT / "daylight.csv", parse_dates=["date"])
+m = sunshine.merge(dl[["city", "date", "daylight_min"]], on=["city", "date"])
+print("days where sunshine > daylight:", int((m.sun_h * 60 > m.daylight_min + 1).sum()))
+```

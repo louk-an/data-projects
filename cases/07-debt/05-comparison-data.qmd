@@ -1,0 +1,213 @@
+---
+title: "Case 7, step 5: tables for the Sweden–Finland workbook"
+---
+
+Working notebook, not part of the website. It builds the tables the Tableau workbook reads, in `cases/07-debt/tableau/`.
+
+Definitions used for both countries:
+
+- **Rate:** people with debt in enforcement (any age) per 1,000 adults (18+) living in the municipality on 31 December. People under 18 are a very small part of the debtors (Finland 2025: 357 aged 0–14 of 221,780 open; Sweden 2025: about 0.4 per 1,000 children), so they are kept in the count to treat both countries the same way.
+- **Sweden:** Kronofogden, private persons with debts at the end of the year. "Övrigt" (no known address, abroad, estates) is left out of the municipality rates.
+- **Finland:** StatFin 137z, debtors with an enforcement matter still **open** after the end of the year. This is the closest match to the Swedish year-end count. "Foreign countries" and "Unknown" are left out of the municipality rates.
+- **Debt:** in each country's own currency, in 2025 prices (December consumer price index). Finland: natural persons with open matters (13k1); no euro amount exists for 2020.
+- **Map bands:** the same fixed bands for both countries and all years.
+
+```{python}
+import glob, itertools, json
+import pandas as pd
+from pathlib import Path
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+DEBT = ROOT / "data" / "debt"
+FI = DEBT / "fi"
+TAB = ROOT / "cases" / "07-debt" / "tableau"
+
+def jsonstat(path, codes=False):
+    d = json.load(open(path, encoding="utf-8"))
+    cols = []
+    for k in d["id"]:
+        cat = d["dimension"][k]["category"]
+        keys = sorted(cat["index"], key=cat["index"].get)
+        cols.append([k2 if codes else cat["label"][k2] for k2 in keys])
+    df = pd.DataFrame(list(itertools.product(*cols)), columns=[d["dimension"][k]["label"] for k in d["id"]])
+    df["value"] = d["value"]
+    return df
+
+BANDS = [(0, 25, "Under 25"), (25, 35, "25–35"), (35, 45, "35–45"), (45, 55, "45–55"), (55, 65, "55–65"), (65, 1e9, "65 or more")]
+def band(r):
+    return next(f"{i}. {lab}" for i, (lo, hi, lab) in enumerate(BANDS, 1) if lo <= r < hi)
+```
+
+## Sweden by municipality and year
+
+```{python}
+se = pd.read_csv(DEBT / "debt_by_municipality.csv", dtype={"region": "Int64"})
+se = se[se.key != "ÖVRIGT"]
+se_m = se.groupby(["region", "lan", "kommun", "year"]).agg(
+    debtors=("n", "sum"),
+    adults=("pop", lambda s: s[se.loc[s.index, "age_band"] != "0-17 år"].sum())).reset_index()
+se_m["key"] = "SE-" + se_m.region.astype(int).astype(str).str.zfill(4)
+se_m["country"] = "Sweden"
+se_m["municipality"] = se_m.kommun.str.title().str.replace(" I ", " i ")
+se_m["region_name"] = se_m.lan.str.title() + " county"
+se_m = se_m[["country", "key", "municipality", "region_name", "year", "debtors", "adults"]]
+se_m.head(2)
+```
+
+## Finland by municipality and year
+
+The region of each municipality comes from the order of table 137z, where each region is followed by its municipalities.
+
+```{python}
+t = jsonstat(FI / "uloa_137z.json"); t["code"] = jsonstat(FI / "uloa_137z.json", codes=True).iloc[:, 2]
+region, region_of = None, {}
+for code, area in dict.fromkeys(zip(t.code, t.Area)):
+    if code.startswith("MK"):
+        region = area.split(" ", 1)[1]
+    elif code.startswith("KU"):
+        region_of[code] = region
+names = dict(zip(t.code, t.Area))
+
+parts = []
+for f in sorted(glob.glob(str(FI / "pop_11re_*.json"))):
+    p, c = jsonstat(f), jsonstat(f, codes=True)
+    p["code"], p["agec"] = c.iloc[:, 0], c.iloc[:, 1]
+    parts.append(p)
+pop = pd.concat(parts)
+pop = pop[(pop.agec != "SSS") & pop.code.str.startswith("KU")]
+pop["age"] = pop.agec.str.extract(r"(\d+)")[0].astype(int)
+adults = pop[pop.age >= 18].groupby(["code", "Year"]).value.sum().rename("adults").reset_index()
+
+fi_m = t[(t.Information == "Amount of debtors") & (t.Pendency == "Open") & t.code.str.startswith("KU")]
+fi_m = fi_m.rename(columns={"value": "debtors", "Year": "year"})[["code", "year", "debtors"]]
+fi_m = fi_m.merge(adults.rename(columns={"Year": "year"}), on=["code", "year"])
+fi_m["year"] = fi_m.year.astype(int)
+fi_m["key"] = "FI-" + fi_m.code.str[2:]
+fi_m["country"] = "Finland"
+fi_m["municipality"] = fi_m.code.map(names)
+fi_m["region_name"] = fi_m.code.map(region_of)
+fi_m = fi_m[["country", "key", "municipality", "region_name", "year", "debtors", "adults"]]
+print(fi_m.region_name.isna().sum(), "municipalities without region")
+```
+
+## One table for the map
+
+```{python}
+m = pd.concat([se_m, fi_m])
+m = m[m.year.between(2010, 2025)]
+m["per_1000"] = (1000 * m.debtors / m.adults).round(1)
+m["band"] = m.per_1000.map(band)
+nat = m.groupby(["country", "year"]).apply(lambda d: round(1000 * d.debtors.sum() / d.adults.sum(), 1), include_groups=False)
+m["national_rate"] = [nat[(c, y)] for c, y in zip(m.country, m.year)]
+m["small"] = (m.adults < 1000).map({True: "Fewer than 1,000 adults: the rate moves a lot from year to year", False: ""})
+m[["debtors", "adults"]] = m[["debtors", "adults"]].astype(int)
+m.to_csv(TAB / "map_rates.csv", index=False)
+print(len(m), "rows")
+m.groupby("country").agg(municipalities=("key", "nunique"), small=("small", lambda s: (s != "").sum() // 16))
+```
+
+```{python}
+print("Share of municipalities in each band")
+(m[m.year.isin([2010, 2025])].groupby(["country", "year"]).band.value_counts(normalize=True)
+ .mul(100).round(0).unstack().fillna(0))
+```
+
+## National lines
+
+```{python}
+rate = nat.rename("per_1000_adults").reset_index()
+rate = rate.merge(m.groupby(["country", "year"])[["debtors", "adults"]].sum().reset_index(), on=["country", "year"])
+
+# Sweden: people and debt (2025 prices)
+se_all = pd.read_csv(DEBT / "debt_by_municipality.csv")
+kpi = pd.read_csv(DEBT / "scb_raw" / "kpi_december.csv").melt().dropna()
+kpi = kpi[kpi.variable.str.contains("M12")]
+kpi.index = kpi.variable.str.extract(r"(\d{4})M12")[0].astype(int)
+kpi = kpi.value.astype(float)
+se_n = se_all.groupby("year").agg(people=("n", "sum"), debt=("debt_sek", "sum"))
+se_n["debt_real"] = se_n.debt * (kpi[2025] / kpi.reindex(se_n.index))
+se_n["country"], se_n["currency"] = "Sweden", "SEK"
+
+# Finland: natural persons with open matters (13k1)
+k = jsonstat(FI / "uloa_13k1.json")
+k = k[(k["Type of debtor"] == "Natural person") & (k.Pendency == "Open")]
+fi_n = k.pivot_table(index="Year", columns="Information", values="value", dropna=False)
+fi_n.index = fi_n.index.astype(int)
+fi_n = fi_n.rename(columns={"Amount of debtors": "people", "Total debt in recovery proceedings, euro": "debt"})[["people", "debt"]]
+cpi = jsonstat(FI / "cpi_11xs.json")
+cpi.index = cpi.Month.str[:4].astype(int)
+cpi = cpi.value
+fi_n["debt_real"] = fi_n.debt * (cpi[2025] / cpi.reindex(fi_n.index))
+fi_n["country"], fi_n["currency"] = "Finland", "EUR"
+
+lines = []
+for d in (se_n, fi_n):
+    d = d.loc[2010:2025]
+    for series, col in [("People with debt", "people"), ("Debt, 2025 prices", "debt_real")]:
+        lines.append(pd.DataFrame({"country": d.country, "year": d.index, "series": series,
+                                   "index_2010": (100 * d[col] / d[col].loc[2010]).round(1),
+                                   "value": d[col].round(0), "currency": d.currency}))
+lines = pd.concat(lines)
+lines["note"] = ""
+lines.loc[(lines.country == "Finland") & (lines.year == 2018), "note"] = "Finland 2018: open matters and debt step up in the register this year; the total count of debtors does not."
+lines.loc[(lines.country == "Finland") & (lines.year == 2020) & (lines.series == "Debt, 2025 prices"), "note"] = "Finland 2020: no euro amount was published."
+lines.to_csv(TAB / "national_lines.csv", index=False)
+rate.to_csv(TAB / "national_rate.csv", index=False)
+print(rate.pivot(index="year", columns="country", values="per_1000_adults").loc[[2010, 2015, 2018, 2021, 2025]])
+lines.pivot_table(index="year", columns=["country", "series"], values="index_2010").loc[[2010, 2018, 2020, 2021, 2025]]
+```
+
+## One flat table for the map
+
+Tableau Public needs extracts, and a join between the rates and the border points made the workbook fail to open. So the map reads one flat table: every border point carries the rate of its municipality for each year (`r2010` … `r2025`). A calculated field in Tableau picks the column of the year on the slider.
+
+```{python}
+shapes = pd.read_csv(TAB / "shapes.csv")
+wide = m.pivot(index="key", columns="year", values="per_1000")
+wide.columns = [f"r{c}" for c in wide.columns]
+info = m[m.year == 2025].set_index("key")[["country", "municipality", "region_name", "small"]]
+points = shapes.merge(info, left_on="key", right_index=True).merge(wide, left_on="key", right_index=True)
+points = points[["country", "key", "municipality", "region_name", "small", "shape_part", "point", "x", "y"] + list(wide.columns)]
+points.to_csv(TAB / "map_points.csv", index=False)
+print(len(points), "points,", points.key.nunique(), "municipalities")
+```
+
+## Dots for the stipple map
+
+Each dot stands for 50 people with debt in enforcement. The dots are placed at random inside their own municipality (fixed seed, so the picture is the same every time). Every dot has a number inside its municipality; in a given year the first `round(debtors / 50)` dots are shown, so dots appear and disappear with the year slider. The position of a dot inside a municipality has no meaning.
+
+```{python}
+import numpy as np
+from matplotlib.path import Path as MPath
+
+PER_DOT = 50
+rng = np.random.default_rng(7)
+dots_per_year = m.assign(d=(m.debtors / PER_DOT).round().astype(int)).pivot(index="key", columns="year", values="d")
+rows = []
+for key, shp in shapes.groupby("key"):
+    n = int(dots_per_year.loc[key].max())
+    if n == 0:
+        continue
+    parts = [MPath(p[["x", "y"]].values) for _, p in shp.groupby("shape_part")]
+    x0, y0 = shp.x.min(), shp.y.min()
+    x1, y1 = shp.x.max(), shp.y.max()
+    got = []
+    while len(got) < n:
+        cand = np.column_stack([rng.uniform(x0, x1, 4 * n), rng.uniform(y0, y1, 4 * n)])
+        inside = np.zeros(len(cand), bool)
+        for pp in parts:
+            inside |= pp.contains_points(cand)
+        got.extend(cand[inside].tolist())
+    for i, (x, y) in enumerate(got[:n], 1):
+        rows.append((key, i, round(x, 5), round(y, 5)))
+dots = pd.DataFrame(rows, columns=["key", "dot", "x", "y"])
+show = dots_per_year.copy()
+show.columns = [f"d{c}" for c in show.columns]
+dots = dots.merge(info, left_on="key", right_index=True).merge(show, left_on="key", right_index=True).merge(wide, left_on="key", right_index=True)
+dots = dots[["country", "key", "municipality", "region_name", "dot", "x", "y"] + list(show.columns) + list(wide.columns)]
+dots.to_csv(TAB / "map_dots.csv", index=False)
+print(len(dots), "dots;", "shown in 2010:", int(show.d2010.sum()), " in 2025:", int(show.d2025.sum()))
+dots.groupby("country").dot.size()
+```

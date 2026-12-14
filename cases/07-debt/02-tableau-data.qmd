@@ -1,0 +1,124 @@
+---
+title: "Case 7, step 2: tables for the Tableau workbook"
+---
+
+Working notebook, not part of the website. It reads `data/debt/debt_by_municipality.csv` from step 1 and writes three small tables into `cases/07-debt/tableau/`.
+
+Debt amounts are at the end of each year, so they are adjusted to 2025 prices with SCB's consumer price index (KPI, table TAB6596, the series rebased to 2020 = 100) for December of each year.
+
+```{python}
+import json, urllib.request
+import pandas as pd
+from pathlib import Path
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+CASE = ROOT / "cases" / "07-debt"
+TAB = CASE / "tableau"; TAB.mkdir(exist_ok=True)
+RAW = ROOT / "data" / "debt" / "scb_raw"; RAW.mkdir(parents=True, exist_ok=True)
+
+df = pd.read_csv(ROOT / "data" / "debt" / "debt_by_municipality.csv")
+```
+
+## Consumer prices
+
+```{python}
+cache = RAW / "kpi_december.csv"
+if not cache.exists():
+    body = {"selection": [{"variableCode": "ContentsCode", "valueCodes": ["00000807"]},
+                          {"variableCode": "Tid", "valueCodes": [f"{y}M12" for y in range(2010, 2026)]}]}
+    req = urllib.request.Request("https://statistikdatabasen.scb.se/api/v2/tables/TAB6596/data?lang=sv&outputFormat=csv&outputFormatParams=UseCodes",
+                                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    cache.write_text(urllib.request.urlopen(req, timeout=120).read().decode("utf-8-sig"), encoding="utf-8")
+kpi = pd.read_csv(cache)
+kpi = kpi.melt(var_name="col", value_name="kpi").dropna()
+kpi = kpi[kpi.col.str.contains("M12")]
+kpi["year"] = kpi.col.str.extract(r"(\d{4})M12").astype(int)
+kpi = kpi.set_index("year").kpi.astype(float)
+to_2025 = kpi[2025] / kpi
+print("Prices Dec 2025 / Dec 2010:", round(to_2025[2010], 3))
+```
+
+## 1. More debt, not more people (index 2010 = 100)
+
+People: everyone with debt at Kronofogden, including `ÖVRIGT`. Debt: total amount in 2025 prices.
+
+```{python}
+nat = df.groupby("year").agg(persons=("n", "sum"), debt_sek=("debt_sek", "sum"))
+nat["debt_real_bn"] = nat.debt_sek * nat.index.map(to_2025) / 1e9
+adults = df[(df.age_band != "0-17 år") & (df.key != "ÖVRIGT")].groupby("year").agg(n=("n", "sum"), pop=("pop", "sum"))
+nat["per_1000_adults"] = 1000 * adults.n / adults["pop"]
+nat["avg_debt_real_ksek"] = nat.debt_real_bn * 1e9 / nat.persons / 1000
+
+series = pd.concat([
+    pd.DataFrame({"year": nat.index, "series": "People with debt", "index_2010": 100 * nat.persons / nat.persons[2010],
+                  "value": nat.persons, "unit": "people"}),
+    pd.DataFrame({"year": nat.index, "series": "Total debt, 2025 prices", "index_2010": 100 * nat.debt_real_bn / nat.debt_real_bn[2010],
+                  "value": nat.debt_real_bn, "unit": "bn SEK"}),
+])
+series["index_2010"] = series.index_2010.round(1); series["value"] = series.value.round(1)
+series.to_csv(TAB / "national_index.csv", index=False)
+nat.round(1)
+```
+
+## 2. Average debt by age, 2010 and 2025 (2025 prices)
+
+```{python}
+muni = df[df.key != "ÖVRIGT"]
+age = muni[muni.year.isin([2010, 2025])].groupby(["year", "age_band"]).agg(n=("n", "sum"), debt=("debt_sek", "sum"), pop=("pop", "sum")).reset_index()
+age["avg_debt_ksek"] = (age.debt * age.year.map(to_2025) / age.n / 1000).round(0)
+age["per_1000"] = (1000 * age.n / age["pop"]).round(1)
+age = age[age.age_band != "0-17 år"]
+age["age_band"] = age.age_band.str.replace(" år", "")
+age["n"] = age.n.astype(int)
+age["year"] = age.year.astype(str)
+age[["year", "age_band", "avg_debt_ksek", "per_1000", "n"]].to_csv(TAB / "age_2010_2025.csv", index=False)
+age.pivot(index="age_band", columns="year", values=["avg_debt_ksek", "per_1000"])
+```
+
+## 3. All municipalities, 2025
+
+Adults 18+. Rate per 1,000 adults. The five lowest and five highest get a label.
+
+```{python}
+a = muni[(muni.year == 2025) & (muni.age_band != "0-17 år")]
+m = a.groupby(["lan", "kommun"]).agg(n=("n", "sum"), pop=("pop", "sum"), debt=("debt_sek", "sum")).reset_index()
+m["per_1000"] = (1000 * m.n / m["pop"]).round(1)
+m = m.sort_values("per_1000").reset_index(drop=True)
+m["rank"] = m.index + 1
+national = round(1000 * m.n.sum() / m["pop"].sum(), 1)
+m["vs_national"] = m.per_1000.map(lambda r: "Above national rate" if r > national else "At or below national rate")
+m["kommun"] = m.kommun.str.title().str.replace(" I ", " i ").str.replace("-", "-")
+m["lan"] = m.lan.str.title()
+m["label"] = ""
+m.loc[(m["rank"] <= 5) | (m["rank"] > len(m) - 5), "label"] = m.kommun
+m["national_rate"] = national
+m[["n", "pop"]] = m[["n", "pop"]].astype(int)
+m[["rank", "kommun", "lan", "per_1000", "n", "pop", "vs_national", "label", "national_rate"]].to_csv(TAB / "municipalities_2025.csv", index=False)
+print("national rate:", national, "| municipalities:", len(m))
+pd.concat([m.head(5), m.tail(5)])[["rank", "kommun", "lan", "per_1000"]]
+```
+
+## 4. Every municipality and year (for the map)
+
+Adults 18+, rate per 1,000 adults, with SCB's four-digit municipality code for joining to a boundary file. The map uses fixed bands, so the colours mean the same in every year. The national rate was between 37 and 46 in all years, so the middle band (35–45) is close to the national level.
+
+```{python}
+my = (muni[muni.age_band != "0-17 år"].groupby(["region", "lan", "kommun", "year"])
+      .agg(n=("n", "sum"), pop=("pop", "sum")).reset_index())
+my["region"] = my.region.astype(int).astype(str).str.zfill(4)
+my["per_1000"] = (1000 * my.n / my["pop"]).round(1)
+nat_rate = my.groupby("year").apply(lambda d: round(1000 * d.n.sum() / d["pop"].sum(), 1), include_groups=False)
+my["national_rate"] = my.year.map(nat_rate)
+my["kommun"] = my.kommun.str.title().str.replace(" I ", " i ")
+my["lan"] = my.lan.str.title()
+my[["n", "pop"]] = my[["n", "pop"]].astype(int)
+bands = [(0, 25, "1. Under 25"), (25, 35, "2. 25–35"), (35, 45, "3. 35–45"), (45, 55, "4. 45–55"), (55, 65, "5. 55–65"), (65, 999, "6. 65 or more")]
+my["rate_band"] = my.per_1000.map(lambda r: next(lab for lo, hi, lab in bands if lo <= r < hi))
+my = my.rename(columns={"region": "kommun_code"})
+my.to_csv(TAB / "municipality_year.csv", index=False)
+print(len(my), "rows,", my.kommun_code.nunique(), "municipalities")
+nat_rate.rename("per_1000_adults").reset_index().to_csv(TAB / "national_rate.csv", index=False)
+nat_rate
+```

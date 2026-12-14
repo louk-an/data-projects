@@ -1,0 +1,153 @@
+---
+title: "Case 1, step 2: the loans with a known outcome, and the default rule"
+---
+
+Working notebook, not part of the website. Run `01-explore.qmd` first.
+
+Rules used in this step:
+
+- **Loans:** 36-month loans issued 2007–2015, individual applications. A 36-month loan issued in December 2015 ends in December 2018, the last month of the data, so all of these loans have had their full time.
+- **Default (bad = 1):** final status Charged Off, Default or Late (31–120 days), also the older "Does not meet the credit policy. Status: Charged Off". Late (31–120 days) at the end of the term counts as bad, because the loan is more than 30 days late after its last scheduled payment.
+- **Good (bad = 0):** Fully Paid, also "Does not meet the credit policy. Status: Fully Paid".
+- **Left out:** Current, In Grace Period and Late (16–30 days). These loans have no final outcome. The number is shown below.
+- **Split by time:** the model learns from loans issued 2007–2013 and is tested on loans issued 2014–2015 (out-of-time test).
+
+```{python}
+import sys, pandas as pd, numpy as np
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd()))
+from credit import connect, PQ, FEATURES_SQL, BAD_STATUS, GOOD_STATUS, sql_list, num
+
+con = connect()
+
+TRAIN_YEARS = (2007, 2013)
+TEST_YEARS = (2014, 2015)
+```
+
+```{python}
+# Fields recorded after the loan was issued. They describe what happened to the loan, so a model that
+# uses them would "know the answer". They are never used as features, only for the loan economics in step 4.
+leakage = pd.DataFrame([
+    ("loan_status", "the outcome itself"),
+    ("out_prncp, out_prncp_inv", "principal still owed today"),
+    ("total_pymnt, total_pymnt_inv", "everything paid so far"),
+    ("total_rec_prncp, total_rec_int, total_rec_late_fee", "principal, interest and fees paid so far"),
+    ("recoveries, collection_recovery_fee", "money collected after charge-off"),
+    ("last_pymnt_d, last_pymnt_amnt, next_pymnt_d", "payment dates and amounts after issue"),
+    ("last_credit_pull_d, last_fico_range_high, last_fico_range_low", "credit report pulled after issue"),
+    ("hardship_* (15 fields), payment_plan_start_date", "hardship plans during the loan"),
+    ("debt_settlement_flag, settlement_* (6 fields)", "settlements after default"),
+    ("pymnt_plan", "payment plan after issue"),
+    ("funded_amnt_inv", "how much investors funded, known only after listing"),
+], columns=["fields", "why left out"])
+
+# Fields that are Lending Club's own risk grading. They are known at issue, but they are the output of
+# Lending Club's model. My scorecard does not use them; the grade is used only as a benchmark.
+lc_own = ["grade", "sub_grade", "int_rate", "installment"]
+
+# Fields that only exist for later years (for example open_acc_6m, il_util, mths_since_rcnt_il, all_util),
+# or only for joint applications (annual_inc_joint, dti_joint, sec_app_*). They are empty for most of 2007-2013.
+leakage
+```
+
+```{python}
+# Status of the loans in scope, before the rule. "kept" says whether the status has a final outcome.
+status = con.sql(f"""
+    SELECT loan_status, COUNT(*) AS loans,
+           CASE WHEN loan_status IN ({sql_list(BAD_STATUS)}) THEN 'bad'
+                WHEN loan_status IN ({sql_list(GOOD_STATUS)}) THEN 'good'
+                ELSE 'left out' END AS outcome
+    FROM accepted
+    WHERE TRIM(term) = '36 months' AND issue_year BETWEEN {TRAIN_YEARS[0]} AND {TEST_YEARS[1]}
+      AND COALESCE(application_type, 'Individual') = 'Individual'
+    GROUP BY ALL ORDER BY loans DESC
+""").df()
+status
+```
+
+```{python}
+# The modelling table: one row per loan, features at application, the outcome and the money that came back.
+con.sql(f"""
+    CREATE OR REPLACE TABLE base AS
+    SELECT id, issue_date, issue_year,
+           CASE WHEN issue_year <= {TRAIN_YEARS[1]} THEN 'train' ELSE 'test' END AS sample,
+           CASE WHEN loan_status IN ({sql_list(BAD_STATUS)}) THEN 1 ELSE 0 END AS bad,
+           loan_status,
+           {FEATURES_SQL},
+           -- Lending Club's own grading, for the benchmark and the pricing
+           grade, sub_grade, {num('int_rate')} / 100 AS int_rate, installment,
+           -- outcome money, only for the loan economics (never a feature)
+           funded_amnt, total_pymnt, total_rec_prncp, total_rec_int, recoveries, collection_recovery_fee,
+           DATE_DIFF('month', issue_date, STRPTIME(last_pymnt_d, '%b-%Y')::DATE) AS months_to_last_payment
+    FROM accepted
+    WHERE TRIM(term) = '36 months' AND issue_year BETWEEN {TRAIN_YEARS[0]} AND {TEST_YEARS[1]}
+      AND COALESCE(application_type, 'Individual') = 'Individual'
+      AND loan_status IN ({sql_list(BAD_STATUS + GOOD_STATUS)})
+""")
+con.sql("SELECT sample, COUNT(*) AS loans, ROUND(100 * AVG(bad), 2) AS default_pct FROM base GROUP BY 1").df()
+```
+
+```{python}
+# Default rate by issue year. The model is tested on 2014-2015, so a change in level shows up here first.
+con.sql("""
+    SELECT issue_year, sample, COUNT(*) AS loans, ROUND(100 * AVG(bad), 2) AS default_pct,
+           ROUND(AVG(fico)) AS avg_fico, ROUND(100 * AVG(int_rate), 2) AS avg_rate_pct
+    FROM base GROUP BY ALL ORDER BY 1
+""").df()
+```
+
+```{python}
+# When does a default happen? The charge-off comes about 150 days after the last payment. I count the default
+# month as the month of the last payment + 3 (90 days past due, the usual definition), and month 1 if the
+# borrower never paid. This timing is used for the 12-month PD in step 6 and the interest earned before default.
+con.sql("""
+    CREATE OR REPLACE TABLE base AS
+    SELECT *, CASE WHEN bad = 1 THEN LEAST(GREATEST(COALESCE(months_to_last_payment, 0) + 3, 1), 36) END AS default_month
+    FROM base
+""")
+timing = con.sql("""
+    SELECT default_month, COUNT(*) AS defaults FROM base WHERE bad = 1 GROUP BY 1 ORDER BY 1
+""").df()
+timing["cum_share"] = timing.defaults.cumsum() / timing.defaults.sum()
+timing.to_csv(PQ.parent / "out" / "default_timing.csv", index=False)
+timing.set_index("default_month").cum_share.round(3).to_frame().T
+```
+
+```{python}
+# When are repaid loans paid off? Many borrowers pay back early. Payoff month = month of the last payment,
+# capped at 36 (a few loans make their last payment a little after month 36).
+payoff = con.sql("""
+    SELECT LEAST(GREATEST(COALESCE(months_to_last_payment, 36), 0), 36) AS payoff_month, COUNT(*) AS loans
+    FROM base WHERE bad = 0 GROUP BY 1 ORDER BY 1
+""").df()
+payoff["cum_share"] = payoff.loans.cumsum() / payoff.loans.sum()
+payoff.to_csv(PQ.parent / "out" / "payoff_timing.csv", index=False)
+print("share of repaid loans paid off before month 36:", round(1 - payoff.loans[payoff.payoff_month == 36].sum() / payoff.loans.sum(), 3))
+payoff.set_index("payoff_month").cum_share.round(3).to_frame().T
+```
+
+```{python}
+# Exposure and loss when a loan defaults, from the loans that did default.
+# EAD = principal not yet paid back. LGD = share of that not recovered (recoveries after the collection fee).
+loss = con.sql("""
+    SELECT issue_year,
+           COUNT(*) AS defaults,
+           SUM(funded_amnt - total_rec_prncp) / SUM(funded_amnt)                                   AS ead_share,
+           1 - SUM(recoveries - collection_recovery_fee) / SUM(funded_amnt - total_rec_prncp)    AS lgd
+    FROM base WHERE bad = 1 GROUP BY ROLLUP (issue_year) ORDER BY issue_year NULLS LAST
+""").df()
+loss.round(3)
+```
+
+```{python}
+# Data check: no feature should be empty for more than a few percent of loans.
+feat = ["fico", "dti", "log_income", "loan_to_income", "emp_years", "inq_6m", "revol_util", "delinq_2y",
+        "pub_rec", "open_acc", "total_acc", "history_years", "home_ownership", "purpose", "verification_status"]
+sel = ", ".join(f"ROUND(100.0 * AVG(CASE WHEN {c} IS NULL THEN 1 ELSE 0 END), 2) AS {c}" for c in feat)
+con.sql(f"SELECT sample, {sel} FROM base GROUP BY 1").df().set_index("sample").T
+```
+
+```{python}
+con.sql(f"COPY base TO '{(PQ / 'model_base.parquet').as_posix()}' (FORMAT parquet)")
+print("saved", con.sql("SELECT COUNT(*) FROM base").fetchall()[0][0], "loans")
+```

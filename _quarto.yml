@@ -1,0 +1,29 @@
+project:
+  type: website
+  output-dir: docs          # GitHub Pages will publish from this folder later
+  render:                   # only these files become web pages; working notebooks stay private
+    - index.qmd
+    - about.qmd
+    - cases/*/index.qmd
+
+website:
+  title: "Pricing the cost of being wrong"
+  navbar:
+    left:
+      - href: index.qmd#cases
+        text: Cases
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/louk-an/data-projects
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    toc: true
+    toc-location: left
+    include-in-header: noindex.html   # keeps the site out of search engines; people with the link still see it
+
+execute:
+  freeze: auto              # results are saved, so the site builds without re-running heavy data work

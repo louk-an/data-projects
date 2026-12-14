@@ -1,0 +1,62 @@
+---
+title: "One-time step: convert the raw CSV files to Parquet"
+---
+
+Run this once (Run Cell on each chunk). It takes about 5-10 minutes and writes `data/parquet/`.
+After that, the case notebooks read the Parquet files, and queries take seconds instead of minutes.
+Parquet stores data by column and compressed, so DuckDB only reads the columns a query needs.
+Run it again only if you download a new version of BACI or Gravity.
+
+```{python}
+import duckdb
+from pathlib import Path
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+DATA = ROOT / "data"
+OUT = DATA / "parquet"
+OUT.mkdir(exist_ok=True)
+
+con = duckdb.connect()
+```
+
+```{python}
+# BACI: all years in one file. k stays text (leading zeros), hs2 is added for convenience,
+# q (tons) can contain "NA", so it is converted safely.
+baci_csv = (DATA / "baci" / "BACI_HS17_Y*.csv").as_posix()
+con.sql(f"""
+    COPY (
+        SELECT t, i, j,
+               LPAD(TRIM(k), 6, '0')          AS k,
+               LEFT(LPAD(TRIM(k), 6, '0'), 2) AS hs2,
+               v,
+               TRY_CAST(TRIM(q) AS DOUBLE)    AS q
+        FROM read_csv('{baci_csv}', header = true,
+                      types = {{'k': 'VARCHAR', 'q': 'VARCHAR'}})
+    ) TO '{(OUT / "baci.parquet").as_posix()}' (FORMAT parquet)
+""")
+print("BACI done")
+```
+
+```{python}
+# Gravity: only the columns and years the case uses (the full file has 87 columns back to 1948).
+grav_csv = (DATA / "gravity" / "Gravity_V202211.csv").as_posix()
+con.sql(f"""
+    COPY (
+        SELECT year, iso3_o, iso3_d, country_exists_o, country_exists_d,
+               dist, contig, comlang_off, eu_o, eu_d, fta_wto
+        FROM read_csv('{grav_csv}', sample_size = -1)
+        WHERE year >= 2015
+    ) TO '{(OUT / "gravity.parquet").as_posix()}' (FORMAT parquet)
+""")
+print("Gravity done")
+```
+
+```{python}
+# Data check: same totals as the CSV? Compare one year with the totals in 01-explore.
+con.sql(f"""
+    SELECT t AS year, COUNT(*) AS flows, ROUND(SUM(v) / 1e6, 1) AS world_trade_usd_bn
+    FROM '{(OUT / "baci.parquet").as_posix()}' GROUP BY t ORDER BY t
+""").df()
+```

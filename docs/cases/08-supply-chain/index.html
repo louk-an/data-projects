@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Cash tied up in the supply chain during the chip shortage – Pricing the cost of being wrong</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-9f74dab1d7260e5c009d55aa915c7361.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-1074e5c32f44af991e59e1472edd2a05.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+
+</head>
+
+<body class="floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Pricing the cost of being wrong</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#cases"> 
+<span class="menu-text">Cases</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/louk-an/data-projects"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-data-in-brief" id="toc-the-data-in-brief" class="nav-link active" data-scroll-target="#the-data-in-brief">The data in brief</a></li>
+  <li><a href="#inventory-before-during-and-after-the-shortage" id="toc-inventory-before-during-and-after-the-shortage" class="nav-link" data-scroll-target="#inventory-before-during-and-after-the-shortage">Inventory before, during and after the shortage</a></li>
+  <li><a href="#inventory-against-sales" id="toc-inventory-against-sales" class="nav-link" data-scroll-target="#inventory-against-sales">Inventory against sales</a></li>
+  <li><a href="#customers-and-suppliers" id="toc-customers-and-suppliers" class="nav-link" data-scroll-target="#customers-and-suppliers">Customers and suppliers</a></li>
+  <li><a href="#a-simulated-drop-in-demand" id="toc-a-simulated-drop-in-demand" class="nav-link" data-scroll-target="#a-simulated-drop-in-demand">A simulated drop in demand</a></li>
+  <li><a href="#whats-new-here" id="toc-whats-new-here" class="nav-link" data-scroll-target="#whats-new-here">What’s new here</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Cash tied up in the supply chain during the chip shortage</h1>
+<p class="subtitle lead">Six European industrial tech companies, 2017–2025</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="meta">
+<p>Python · SEC XBRL · Financial statement analysis · Monte Carlo</p>
+</div>
+<div class="lead">
+<p>In my studies, I have courses in supply chain management, operations strategy and finance, to name a few. I wanted to take on a bigger project that combines these, by studying how much cash companies have tied up in their supply chains. The chip and component shortage of 2021–22 was a good test for this, since many companies then bought parts in advance so they would not run out. I took data from official sources: the annual reports that six European industrial tech companies file with the US SEC. With these, I measured how many days of costs and sales each company has tied up in stock, customer payments and supplier payments, and how this changed during and after the shortage.</p>
+<p>In short, this is what I found. Four of the six companies built up clearly more inventory in 2021–22. Philips added 37 days of inventory, Ericsson 32, ABB 22 and Nokia 21. By 2025 Ericsson had released all of it and Philips most of it, but Nokia only 9 of its 21 days. The chip maker STMicroelectronics went the other way, and its inventory days rose from 111 in 2022 to 147 in 2025.</p>
+</div>
+<section id="the-data-in-brief" class="level2">
+<h2 class="anchored" data-anchor-id="the-data-in-brief">The data in brief</h2>
+<div class="stats">
+<div>
+<p><span class="num">21–37 days</span> <span class="lbl">more inventory at four companies, 2020–22</span></p>
+</div>
+<div>
+<p><span class="num accent">EUR 0.9 bn</span> <span class="lbl">released by Philips since 2022</span></p>
+</div>
+<div>
+<p><span class="num">147 days</span> <span class="lbl">STMicro inventory, 2025</span></p>
+</div>
+<div>
+<p><span class="num">16 days</span> <span class="lbl">extra stock in a simulated demand drop</span></p>
+</div>
+</div>
+<p>The six companies are ABB, Autoliv, Ericsson, Nokia, Philips and STMicroelectronics. All of them file annual reports with the US SEC, which publishes the numbers in a machine-readable form (XBRL). For each company and year I took inventory, trade receivables, trade payables, revenue and cost of sales. I used the numbers as they were first reported in each year’s own annual report.</p>
+<p>From these I calculated four measures. Days of inventory (DIO) is inventory divided by cost of sales, times 365. Days of sales outstanding (DSO) is the same for trade receivables against revenue, and days of payables (DPO) for trade payables against cost of sales. The cash conversion cycle is CCC = DIO + DSO − DPO. It tells how many days the money is tied up between paying the supplier and being paid by the customer.</p>
+</section>
+<section id="inventory-before-during-and-after-the-shortage" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="inventory-before-during-and-after-the-shortage">Inventory before, during and after the shortage</h2>
+<div class="figure-box column-body-outset">
+<div class="fig-title">
+<p><span class="fig-label">Fig. 1</span> Four of six companies built up inventory in 2021–22. Days at year end, 2017–2025, shortage years shaded</p>
+</div>
+<p><img src="fig1-ccc.png" class="img-fluid"></p>
+</div>
+<p>At Philips and Ericsson the inventory days moved the cash conversion cycle up and down with them. At Autoliv the cycle fell from 73 days in 2017 to 33 in 2025, mostly because it paid its suppliers later (see below).</p>
+<p>To put the days into money, I multiplied them by one day of cost of sales in 2025. One day of inventory is about EUR 27 million for Philips and SEK 340 million for Ericsson. Philips’ release of 32 days since 2022 is therefore worth about EUR 0.9 billion, and Ericsson’s 37 days about SEK 12.5 billion. For Nokia the 9 days are about EUR 0.3 billion. ABB’s data ends in 2023, when its inventory days were still near the peak.</p>
+</section>
+<section id="inventory-against-sales" class="level2">
+<h2 class="anchored" data-anchor-id="inventory-against-sales">Inventory against sales</h2>
+<p>In a supply chain, orders and stock often swing more than the demand behind them. This is called the bullwhip effect. To check it, I compared how much inventory and revenue changed from year to year in 2019–2024. At Ericsson the inventory changed three times as much as the revenue, and at Nokia 2.3 times. STMicroelectronics was the only company where revenue changed more than inventory.</p>
+<div class="figure-box">
+<div class="fig-title">
+<p><span class="fig-label">Fig. 2</span> Inventory changed more than revenue at five of six companies. Standard deviation of the yearly change, %, 2019–2024</p>
+</div>
+<p><img src="fig2-bullwhip.png" class="img-fluid"></p>
+</div>
+</section>
+<section id="customers-and-suppliers" class="level2">
+<h2 class="anchored" data-anchor-id="customers-and-suppliers">Customers and suppliers</h2>
+<p>The difference between DPO and DSO shows who waits for the money. When DPO is higher, suppliers wait longer to be paid than the company waits for its customers. Autoliv changed the most. Its payable days went from 49 in 2019 to 84 in 2025, while its customer days stayed around 70. Philips went from 80 to 68 customer days, so it is now paid 12 days faster than in 2019.</p>
+<div class="figure-box">
+<div class="fig-title">
+<p><span class="fig-label">Fig. 3</span> Autoliv moved furthest towards being financed by its suppliers. Customer days and supplier days, 2019 (circle) to the latest year (arrow)</p>
+</div>
+<p><img src="fig3-power.png" class="img-fluid"></p>
+</div>
+</section>
+<section id="a-simulated-drop-in-demand" class="level2">
+<h2 class="anchored" data-anchor-id="a-simulated-drop-in-demand">A simulated drop in demand</h2>
+<p>I also wanted to know how much extra stock a normal demand drop would leave behind, to compare with what the companies really did. I ran a small Monte Carlo simulation with 10,000 runs. Demand falls by 10–20%, most likely 15%. Purchases for one lead time are already ordered and cannot be cancelled. The lead time is 60–180 days, most likely 90, as lead times were long in 2021–22. Everything that was ordered arrives, and the part that is not needed stays in stock.</p>
+<p>In the middle case this leaves 16 extra days of inventory, and 25 days in the worst 5% of the runs. Because the result is in days, it is the same for every company. In money it is, for example, about EUR 0.4 billion for Philips and SEK 5.4 billion for Ericsson in the middle case.</p>
+<div class="figure-box">
+<div class="fig-title">
+<p><span class="fig-label">Fig. 4</span> A 10–20% drop in demand leaves about 16 extra days of inventory. 10,000 simulated runs</p>
+</div>
+<p><img src="fig4-montecarlo.png" class="img-fluid"></p>
+</div>
+<p>The build-ups at Philips (37 days) and Ericsson (32 days) were larger than even the worst 5% of the runs. I read them as at least partly chosen, and not only as the result of falling demand.</p>
+<p>Holding extra stock is not always a mistake. If one missing component can stop a whole delivery, it can be cheaper to keep some extra stock than to lose the sale. This is the trade-off between lean operations and buffer stock, which has been one of the topics in my operations strategy studies. However, when the shortage is over, the extra stock should be turned back into cash, and the six companies have done this at very different speeds.</p>
+</section>
+<section id="whats-new-here" class="level2">
+<h2 class="anchored" data-anchor-id="whats-new-here">What’s new here</h2>
+<p>Most public comparisons of these companies look at margins. This case looks at how much cash is tied up in their operations before, during and after the shortage, and who in the chain carried it.</p>
+<div class="small-label">
+<p>Limitations</p>
+</div>
+<ul>
+<li>I first planned ABB, Autoliv, Ericsson, Nokia and Philips, and all five had the needed data. I added STMicroelectronics to have one chip maker. ABB stopped filing with the SEC after its 2023 annual report, so its series ends there.</li>
+<li>Ericsson, Nokia and Philips report under IFRS, the other three under US GAAP. The lines are close but not identical. For Nokia the receivables and payables, and for ABB the receivables, also include some other items.</li>
+<li>IFRS 15 in 2018 moved part of the receivables to contract assets, so DSO before 2018 is not fully comparable. The SEC data for IFRS companies starts in 2017.</li>
+<li>All numbers are snapshots at year end. A company can look better on 31 December than during the year.</li>
+<li>Each company is in its own currency (SEK, EUR or USD). Days do not depend on the currency, but the amounts cannot be added together.</li>
+</ul>
+<p>All code is in the <a href="https://github.com/louk-an/data-projects/tree/main/cases/08-supply-chain">repository</a>, so every number on this page can be checked and run again.</p>
+<div class="small-label">
+<p>AI log</p>
+</div>
+<div class="ai-log">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What I asked AI</th>
+<th>What I kept</th>
+<th>What I decided myself, and how I checked it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Find an interesting angle for my own topic: the operations and supply chain finance of industrial tech companies</td>
+<td>The chip shortage angle and the specific measures to study: inventory, customer and supplier days, and the cash conversion cycle</td>
+<td>I wanted to compare several companies instead of one, so the results show a pattern across the industry and not just one company’s story.</td>
+</tr>
+<tr class="even">
+<td>Get the numbers from the companies’ SEC filings and pick the right lines for each company</td>
+<td>The line choices and the rule to use the numbers as first reported in each year’s own annual report</td>
+<td>The data was checked before use: every company has all the lines it needs, Philips’ 2016 numbers mixed a sold business with the rest so the series starts in 2017, and I wrote the IFRS 15 change and ABB’s missing years on the page as limitations.</td>
+</tr>
+<tr class="odd">
+<td>A small Monte Carlo simulation of a demand drop while purchases are already ordered</td>
+<td>The simple model with plain assumptions (demand −10 to −20%, lead time 60–180 days)</td>
+<td>I kept it simple on purpose, so every assumption is written on the page and can be changed in the code.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

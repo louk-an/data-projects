@@ -1,0 +1,146 @@
+---
+title: "Case 2, step 2: the gravity model"
+---
+
+Working notebook, not part of the website.
+Before you start, run `prep/00-to-parquet.qmd` once.
+
+```{python}
+import duckdb
+import pandas as pd
+import numpy as np
+from pathlib import Path
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+DATA = ROOT / "data"
+
+con = duckdb.connect()
+PARQUET = DATA / "parquet"     # made once by prep/00-to-parquet.qmd
+
+con.sql(f"CREATE OR REPLACE VIEW baci AS SELECT * FROM '{(PARQUET / 'baci.parquet').as_posix()}'")
+con.sql(f"CREATE OR REPLACE VIEW gravity AS SELECT * FROM '{(PARQUET / 'gravity.parquet').as_posix()}'")
+con.sql(f"""
+    CREATE OR REPLACE VIEW countries AS
+    SELECT * FROM read_csv('{(DATA / "baci" / "country_codes_V202601.csv").as_posix()}')
+""")
+```
+
+```{python}
+# Data check: what columns do the two lookup sources have?
+con.sql("SELECT * FROM countries LIMIT 3").df()
+```
+
+```{python}
+# The gravity columns kept for the model, with their types.
+con.sql("DESCRIBE gravity").df()
+```
+
+```{python}
+# Which years does it cover, and how many rows per year?
+con.sql("SELECT year, COUNT(*) AS rows FROM gravity GROUP BY year ORDER BY year DESC LIMIT 8").df()
+```
+
+## Build the model dataset
+
+One row per chapter, exporter and European importer, using the 2022-2024 average (smooths one-off deals like a cruise ship).
+Zeros are added on purpose: every exporter that sells the chapter somewhere is paired with every importer, and pairs with no trade get 0.
+
+```{python}
+EUROPE = ['AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC','HUN','IRL',
+          'ITA','LVA','LTU','LUX','MLT','NLD','POL','PRT','ROU','SVK','SVN','ESP','SWE',
+          'NOR','GBR','CHE','ISL']
+
+model_data = con.sql(f"""
+    WITH flows AS (                       -- average yearly trade 2022-2024, thousands USD
+        SELECT hs2, i, j, SUM(v) / 3 AS v
+        FROM baci WHERE t BETWEEN 2022 AND 2024
+        GROUP BY hs2, i, j
+    ),
+    named AS (                            -- swap BACI number codes for ISO3 letters
+        SELECT f.hs2, ci.country_iso3 AS iso_o, cj.country_iso3 AS iso_d, f.v
+        FROM flows f
+        JOIN countries ci ON f.i = ci.country_code
+        JOIN countries cj ON f.j = cj.country_code
+    ),
+    supply AS (SELECT hs2, iso_o, SUM(v) AS supply FROM named GROUP BY hs2, iso_o),
+    demand AS (SELECT hs2, iso_d, SUM(v) AS demand FROM named GROUP BY hs2, iso_d),
+    grid AS (                             -- every exporter x every European importer
+        SELECT s.hs2, s.iso_o, d.iso_d, s.supply, d.demand
+        FROM supply s JOIN demand d ON s.hs2 = d.hs2
+        WHERE d.iso_d IN {tuple(EUROPE)} AND s.iso_o <> d.iso_d
+    ),
+    grav AS (                             -- distance and ties, latest year in the file
+        SELECT iso3_o, iso3_d, dist, contig, comlang_off, eu_o * eu_d AS both_eu, fta_wto
+        FROM gravity
+        WHERE year = 2021 AND country_exists_o = 1 AND country_exists_d = 1
+    )
+    SELECT g.*, COALESCE(n.v, 0) AS trade,
+           gr.dist, gr.contig, gr.comlang_off, gr.both_eu, gr.fta_wto
+    FROM grid g
+    LEFT JOIN named n ON n.hs2 = g.hs2 AND n.iso_o = g.iso_o AND n.iso_d = g.iso_d
+    JOIN grav gr ON gr.iso3_o = g.iso_o AND gr.iso3_d = g.iso_d
+""").df().dropna()
+
+print(len(model_data), "rows")
+print(f"Share of zero flows: {(model_data.trade == 0).mean():.1%}")
+```
+
+## Fit PPML and the log shortcut, chapter by chapter
+
+```{python}
+import statsmodels.api as sm
+import warnings
+warnings.filterwarnings("ignore")
+
+def design(df):
+    X = pd.DataFrame({
+        "ln_supply": np.log(df.supply),
+        "ln_demand": np.log(df.demand),
+        "ln_dist":   np.log(df.dist),
+        "contig":    df.contig,
+        "comlang":   df.comlang_off,
+        "both_eu":   df.both_eu,
+        "fta":       df.fta_wto,
+    })
+    return sm.add_constant(X.astype(float), has_constant="add")   # plain numbers, so the maths functions work
+
+rows = []
+for hs2, df in model_data.groupby("hs2"):
+    if df.trade.gt(0).sum() < 50:          # too little data to say anything
+        continue
+    X = design(df)
+    y = (df.trade / 1000).astype(float)     # millions USD
+    ppml = sm.GLM(y, X, family=sm.families.Poisson()).fit(cov_type="HC1")
+    pos = y > 0
+    ols = sm.OLS(np.log(y[pos]), X[pos]).fit()
+
+    fi_se = (df.iso_o == "FIN") & (df.iso_d == "SWE")
+    rows.append({
+        "hs2": hs2,
+        "dist_ppml": ppml.params["ln_dist"],
+        "dist_ols": ols.params["ln_dist"],
+        "fi_se_actual": y[fi_se].sum(),
+        "fi_se_predicted": ppml.predict(X[fi_se]).sum(),
+    })
+
+results = pd.DataFrame(rows)
+results["gap_usd_m"] = results.fi_se_predicted - results.fi_se_actual
+results["actual_vs_predicted"] = results.fi_se_actual / results.fi_se_predicted
+names = pd.read_csv(ROOT / "cases" / "02-trade" / "hs2_chapters.csv", dtype={"hs2": str})
+results = names.merge(results, on="hs2", how="right")
+results.sort_values("gap_usd_m", ascending=False).round(2)
+```
+
+## First questions to answer from the results
+
+1. Compare `dist_ppml` with `dist_ols`. Which one says distance matters more? Does that fit what I wrote about dropped zeros?
+2. Which chapters have the biggest gap (Finland sells less to Sweden than predicted)? Which ones sell *more* than predicted (`actual_vs_predicted` above 1)?
+3. Pick the top three gaps. For each, one sentence: real opportunity, or something the model can't see?
+
+My answers:
+
+1. dist_ols says distance matters more (for example wood -1.29 against -0.66 with PPML). Leaving out the zeros could affect this result.
+2. Wood, nickel, fish and wood pulp sell less to Sweden than predicted. Mineral fuels, iron and steel, machinery and vehicles sell more.
+3. Wood: many wood companies own forests and mills on both sides of the border, which probably explains a big part of the gap. Nickel: most of it goes to battery makers in China, Korea and Norway, so Sweden is not the natural buyer. Fish: Norwegian salmon already dominates imports in both Sweden and Finland.

@@ -1,0 +1,220 @@
+---
+title: "Case 2, step 3: how sure are we, and does potential come true?"
+---
+
+Working notebook, not part of the website. Needs `prep/00-to-parquet.qmd` to have run once.
+
+Two questions:
+
+1. **Certainty.** A gap is only worth backing if it is real. We refit the model many times on resampled data (a bootstrap) and count how often Finland still comes out below its prediction.
+2. **Back-test.** We fit the model on 2017-2019 only, then check whether the chapters it flagged as "below potential" actually grew faster by 2022-2024.
+
+```{python}
+import duckdb
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+import warnings
+from pathlib import Path
+warnings.filterwarnings("ignore")
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+DATA = ROOT / "data"
+PARQUET = DATA / "parquet"
+
+con = duckdb.connect()
+con.sql(f"CREATE OR REPLACE VIEW baci AS SELECT * FROM '{(PARQUET / 'baci.parquet').as_posix()}'")
+con.sql(f"CREATE OR REPLACE VIEW gravity AS SELECT * FROM '{(PARQUET / 'gravity.parquet').as_posix()}'")
+con.sql(f"""
+    CREATE OR REPLACE VIEW countries AS
+    SELECT * FROM read_csv('{(DATA / "baci" / "country_codes_V202601.csv").as_posix()}')
+""")
+names = pd.read_csv(ROOT / "cases" / "02-trade" / "hs2_chapters.csv", dtype={"hs2": str})
+
+EUROPE = ['AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC','HUN','IRL',
+          'ITA','LVA','LTU','LUX','MLT','NLD','POL','PRT','ROU','SVK','SVN','ESP','SWE',
+          'NOR','GBR','CHE','ISL']
+```
+
+## Reusable pieces
+
+The same model as in step 2, written as functions so we can run it for any period.
+
+```{python}
+def build(first_year, last_year, gravity_year):
+    """Exporter x European importer x chapter, average trade over the period, zeros included."""
+    n_years = last_year - first_year + 1
+    return con.sql(f"""
+        WITH flows AS (
+            SELECT hs2, i, j, SUM(v) / {n_years} AS v
+            FROM baci WHERE t BETWEEN {first_year} AND {last_year}
+            GROUP BY hs2, i, j
+        ),
+        named AS (
+            SELECT f.hs2, ci.country_iso3 AS iso_o, cj.country_iso3 AS iso_d, f.v
+            FROM flows f
+            JOIN countries ci ON f.i = ci.country_code
+            JOIN countries cj ON f.j = cj.country_code
+        ),
+        supply AS (SELECT hs2, iso_o, SUM(v) AS supply FROM named GROUP BY hs2, iso_o),
+        demand AS (SELECT hs2, iso_d, SUM(v) AS demand FROM named GROUP BY hs2, iso_d),
+        grid AS (
+            SELECT s.hs2, s.iso_o, d.iso_d, s.supply, d.demand
+            FROM supply s JOIN demand d ON s.hs2 = d.hs2
+            WHERE d.iso_d IN {tuple(EUROPE)} AND s.iso_o <> d.iso_d
+        ),
+        grav AS (
+            SELECT iso3_o, iso3_d, dist, contig, comlang_off, eu_o * eu_d AS both_eu, fta_wto
+            FROM gravity
+            WHERE year = {gravity_year} AND country_exists_o = 1 AND country_exists_d = 1
+        )
+        SELECT g.*, COALESCE(n.v, 0) AS trade,
+               gr.dist, gr.contig, gr.comlang_off, gr.both_eu, gr.fta_wto
+        FROM grid g
+        LEFT JOIN named n ON n.hs2 = g.hs2 AND n.iso_o = g.iso_o AND n.iso_d = g.iso_d
+        JOIN grav gr ON gr.iso3_o = g.iso_o AND gr.iso3_d = g.iso_d
+    """).df().dropna()
+
+
+def design(df):
+    X = pd.DataFrame({
+        "ln_supply": np.log(df.supply), "ln_demand": np.log(df.demand),
+        "ln_dist": np.log(df.dist), "contig": df.contig, "comlang": df.comlang_off,
+        "both_eu": df.both_eu, "fta": df.fta_wto,
+    })
+    return sm.add_constant(X.astype(float), has_constant="add")
+
+
+def fit_and_predict_fi_se(df):
+    """Fit PPML on one chapter; return (actual, predicted) Finland -> Sweden in millions USD."""
+    X, y = design(df), (df.trade / 1000).astype(float)
+    model = sm.GLM(y, X, family=sm.families.Poisson()).fit()
+    fi_se = ((df.iso_o == "FIN") & (df.iso_d == "SWE")).to_numpy()
+    return y[fi_se].sum(), model.predict(X[fi_se]).sum()
+```
+
+## 1. Certainty: bootstrap the gaps
+
+For each chapter where Finland sells less than predicted, we redraw the exporting countries at random (with replacement) 200 times, refit, and record the prediction each time.
+The Finland-Sweden row itself is always kept. `p_gap_real` is the share of refits where the prediction is still above the actual value.
+This takes a few minutes.
+
+```{python}
+data_now = build(2022, 2024, 2021)
+
+base = []
+for hs2, df in data_now.groupby("hs2"):
+    if df.trade.gt(0).sum() < 50:
+        continue
+    actual, predicted = fit_and_predict_fi_se(df)
+    base.append({"hs2": hs2, "actual": actual, "predicted": predicted})
+base = pd.DataFrame(base)
+base["gap_usd_m"] = base.predicted - base.actual
+candidates = base[base.gap_usd_m > 0].sort_values("gap_usd_m", ascending=False).head(15)
+candidates
+```
+
+```{python}
+rng = np.random.default_rng(42)          # fixed seed: same result every run
+N_BOOT = 200
+
+rows = []
+for hs2 in candidates.hs2:
+    df = data_now[data_now.hs2 == hs2]
+    fi_row = df[(df.iso_o == "FIN") & (df.iso_d == "SWE")]
+    exporters = df.iso_o.unique()
+    preds = []
+    for _ in range(N_BOOT):
+        drawn = rng.choice(exporters, size=len(exporters), replace=True)
+        sample = pd.concat([df[df.iso_o == e] for e in drawn] + [fi_row])
+        try:
+            preds.append(fit_and_predict_fi_se(sample)[1])
+        except Exception:
+            continue                      # a rare resample the model cannot fit
+    preds = np.array(preds)
+    actual = fi_row.trade.sum() / 1000
+    rows.append({
+        "hs2": hs2,
+        "actual": actual,
+        "predicted_low": np.percentile(preds, 5),
+        "predicted_mid": np.median(preds),
+        "predicted_high": np.percentile(preds, 95),
+        "p_gap_real": (preds > actual).mean(),
+    })
+
+certainty = names.merge(pd.DataFrame(rows), on="hs2", how="right")
+certainty.sort_values("p_gap_real", ascending=False).round(2)
+```
+
+Questions:
+
+1. Which gaps are real in at least 90% of the refits? Which big gaps turn out to be noise?
+2. Does ranking by certainty change my top three compared with ranking by size?
+
+My answers:
+
+1. Wood, nickel and fish were below the prediction in all 200 refits, so I think those gaps are real. Zinc, wood pulp, photographic goods and basketwork also pass 90%. But wood pulp's low estimate is already under the actual value, and the last two are so small they don't really matter. Railway equipment and tobacco stay under 90%, so I would count them as noise.
+2. Not much. The top three are still wood, nickel and fish. What changes is how sure I can be about the size. For wood the range goes from about 330 to over 1,400 million USD predicted, so I would rather give a range than one number.
+
+## 2. Back-test: does "potential" come true?
+
+Fit on 2017-2019 (gravity year 2019), find each chapter's gap, then look at how Finland's sales to Sweden grew from 2017-2019 to 2022-2024.
+To compare fairly, growth is measured relative to Sweden's total imports of the chapter (did Finland gain or lose share?).
+
+```{python}
+data_then = build(2017, 2019, 2019)
+
+then = []
+for hs2, df in data_then.groupby("hs2"):
+    if df.trade.gt(0).sum() < 50:
+        continue
+    actual, predicted = fit_and_predict_fi_se(df)
+    then.append({"hs2": hs2, "actual_then": actual, "predicted_then": predicted,
+                 "se_demand_then": df[df.iso_d == "SWE"].demand.iloc[0] / 1000})
+then = pd.DataFrame(then)
+
+fi_now = (data_now[(data_now.iso_o == "FIN") & (data_now.iso_d == "SWE")]
+          .set_index("hs2").trade / 1000)
+now = (data_now[data_now.iso_d == "SWE"].groupby("hs2").demand.first() / 1000).rename("se_demand_now").reset_index()
+now["actual_now"] = now.hs2.map(fi_now).fillna(0.0)
+
+bt = then.merge(now, on="hs2")
+bt = bt[(bt.actual_then > 0) & (bt.actual_now > 0)]
+bt["gap_ratio_then"] = np.log(bt.predicted_then / bt.actual_then)      # > 0: below potential in 2017-19
+bt["share_change"] = np.log((bt.actual_now / bt.se_demand_now) /
+                            (bt.actual_then / bt.se_demand_then))      # > 0: Finland gained share
+bt = names.merge(bt, on="hs2", how="right")
+
+print("Chapters:", len(bt))
+print("Rank correlation, gap then vs share gain later:",
+      round(bt.gap_ratio_then.corr(bt.share_change, method="spearman"), 2))
+```
+
+```{python}
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(7, 5))
+ax.scatter(bt.gap_ratio_then, bt.share_change, s=18, color="#132238", alpha=.7)
+ax.axhline(0, color="#E5E2DC"); ax.axvline(0, color="#E5E2DC")
+ax.set_xlabel("Gap in 2017-19 (log predicted / actual; right = below potential)")
+ax.set_ylabel("Change in Finland's share of Swedish imports, to 2022-24 (log)")
+ax.set_title("Did chapters below potential catch up?", loc="left")
+for _, r in bt.reindex(bt.gap_ratio_then.abs().sort_values().index[-6:]).iterrows():
+    ax.annotate(r.chapter, (r.gap_ratio_then, r.share_change), fontsize=7, color="#4B5563")
+plt.show()
+```
+
+How to read it: if points to the right (below potential) tend to sit above zero (gained share), the correlation is positive and "potential" predicted real catch-up.
+If there is no pattern, the gaps reflect lasting reasons the model cannot see, which is just as worth reporting.
+
+Questions:
+
+1. Is the correlation positive, zero or negative? How strong?
+2. Which chapter is the clearest catch-up story, and which flagged chapter never caught up? One sentence each on why.
+
+My answers:
+
+1. Basically zero (0.04). Of the 14 chapters that were below potential in 2017–2019, 7 gained share in Sweden later and 7 lost share. So the gap alone did not tell which ones would catch up.
+2. Photographic goods caught up the most, but it's a small market so one bigger deal can move it a lot. Nickel never caught up and even lost share. Finnish nickel mostly goes to battery producers in China, Korea and Norway, not to Sweden.

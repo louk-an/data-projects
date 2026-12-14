@@ -1,0 +1,112 @@
+---
+title: "Case 6, step 1: daylight by city and day"
+---
+
+Working notebook, not part of the website.
+Daylight is calculated from astronomy (NOAA solar position formulas), so no download is needed.
+Output: `cases/06-light/daylight.csv`, one row per city and day of 2025, ready for Tableau.
+
+```{python}
+import numpy as np
+import pandas as pd
+from pathlib import Path
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+OUT = ROOT / "cases" / "06-light"
+
+# City, country, latitude, longitude, standard UTC offset (hours)
+cities = pd.DataFrame([
+    ("Malmö",     "Sweden", 55.605, 13.003, 1),
+    ("Stockholm", "Sweden", 59.329, 18.069, 1),
+    ("Umeå",      "Sweden", 63.826, 20.263, 1),
+    ("Luleå",     "Sweden", 65.584, 22.154, 1),
+    ("Kiruna",    "Sweden", 67.856, 20.225, 1),
+], columns=["city", "country", "lat", "lon", "utc_offset"])
+
+# The rings in the art piece: south to north, about 4 degrees apart.
+# Every place has an SMHI sunshine station (Malmö uses Lund, 17 km away).
+# Luleå stays in the file as an option to test in Tableau.
+IN_PIECE = ["Malmö", "Stockholm", "Umeå", "Kiruna"]
+```
+
+## Sun position for every day
+
+NOAA's approximation: declination and equation of time from the day of the year.
+Sunrise and sunset use the standard −0.833° (sun's upper edge plus refraction).
+
+```{python}
+days = pd.date_range("2025-01-01", "2025-12-31", freq="D")
+doy = days.day_of_year.to_numpy()
+g = 2 * np.pi / 365 * (doy - 1)              # fractional year at noon (radians)
+
+decl = (0.006918 - 0.399912*np.cos(g) + 0.070257*np.sin(g) - 0.006758*np.cos(2*g)
+        + 0.000907*np.sin(2*g) - 0.002697*np.cos(3*g) + 0.00148*np.sin(3*g))
+eqtime = 229.18 * (0.000075 + 0.001868*np.cos(g) - 0.032077*np.sin(g)
+                   - 0.014615*np.cos(2*g) - 0.040849*np.sin(2*g))   # minutes
+
+def last_sunday(year, month):
+    d = pd.Timestamp(year, month, 1) + pd.offsets.MonthEnd(0)
+    return d - pd.Timedelta(days=(d.weekday() + 1) % 7)
+
+# EU summer time: last Sunday of March to last Sunday of October
+dst = ((days >= last_sunday(2025, 3)) & (days < last_sunday(2025, 10))).astype(int)
+
+rows = []
+for c in cities.itertuples():
+    lat = np.radians(c.lat)
+    cos_ha = (np.sin(np.radians(-0.833)) - np.sin(lat)*np.sin(decl)) / (np.cos(lat)*np.cos(decl))
+    ha = np.degrees(np.arccos(np.clip(cos_ha, -1, 1)))        # half-day arc, degrees
+    clock = c.utc_offset + dst                                # local clock offset
+    noon = 720 - 4*c.lon - eqtime + 60*clock                  # solar noon, minutes after midnight
+    daylight = 8 * ha                                         # minutes (2 * ha / 15 * 60)
+    rows.append(pd.DataFrame({
+        "city": c.city, "country": c.country, "lat": c.lat, "lon": c.lon,
+        "in_piece": int(c.city in IN_PIECE),
+        "date": days, "day_of_year": doy,
+        "daylight_min": daylight.round(1),
+        "sunrise_min": np.where((cos_ha > -1) & (cos_ha < 1), (noon - 4*ha).round(1), np.nan),
+        "sunset_min":  np.where((cos_ha > -1) & (cos_ha < 1), (noon + 4*ha).round(1), np.nan),
+        "solar_noon_min": noon.round(1),
+        "midnight_sun": (cos_ha <= -1).astype(int),
+        "polar_night":  (cos_ha >= 1).astype(int),
+    }))
+daylight = pd.concat(rows, ignore_index=True)
+daylight.to_csv(OUT / "daylight.csv", index=False)
+print(len(daylight), "rows written")
+```
+
+## Checks
+
+Shortest and longest day per city, and the number of midnight-sun and polar-night days.
+
+```{python}
+summary = daylight.groupby("city", sort=False).agg(
+    lat=("lat", "first"),
+    shortest_h=("daylight_min", lambda s: round(s.min() / 60, 1)),
+    longest_h=("daylight_min", lambda s: round(s.max() / 60, 1)),
+    midnight_sun_days=("midnight_sun", "sum"),
+    polar_night_days=("polar_night", "sum"),
+)
+summary
+```
+
+```{python}
+# Kiruna: periods of midnight sun and polar night
+u = daylight[daylight.city == "Kiruna"].reset_index(drop=True)
+for col in ["midnight_sun", "polar_night"]:
+    on = u[col].to_numpy()
+    starts = [i for i in range(len(on)) if on[i] and (i == 0 or not on[i-1])]
+    ends = [i for i in range(len(on)) if on[i] and (i == len(on)-1 or not on[i+1])]
+    for a, b in zip(starts, ends):
+        print(col, u.date[a].date(), "to", u.date[b].date())
+```
+
+```{python}
+# Sanity check against published times: sunrise and sunset in Stockholm and Malmö at midsummer and midwinter
+def hhmm(m): return f"{int(m // 60):02d}:{int(m % 60):02d}"
+chk = daylight[daylight.city.isin(["Stockholm", "Malmö"]) & daylight.date.isin(pd.to_datetime(["2025-06-21", "2025-12-21"]))]
+for r in chk.itertuples():
+    print(r.city, r.date.date(), "sunrise", hhmm(r.sunrise_min), "sunset", hhmm(r.sunset_min))
+```

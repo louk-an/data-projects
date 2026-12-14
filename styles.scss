@@ -1,0 +1,49 @@
+/*-- scss:defaults --*/
+// "Stockholm Research Note" design tokens (from the Stitch design system)
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+
+$body-bg: #FAF9F6;
+$body-color: #132238;
+$primary: #132238;
+$secondary: #4B5563;
+$link-color: #132238;
+$border-color: #E5E2DC;
+$font-family-sans-serif: "IBM Plex Sans", system-ui, sans-serif;
+$font-family-monospace: "JetBrains Mono", monospace;
+$headings-font-family: "Newsreader", Georgia, serif;
+$headings-font-weight: 500;
+$border-radius: 0;
+$navbar-bg: #FAF9F6;
+$navbar-fg: #132238;
+
+/*-- scss:rules --*/
+h1, h2, h3 { letter-spacing: -0.01em; }
+hr { border-top: 1px solid #E5E2DC; opacity: 1; margin: 5rem 0; }
+.fig-label { font-family: "JetBrains Mono", monospace; font-size: .75rem; letter-spacing: .08em; color: #B45309; text-transform: uppercase; }
+.tag { font-family: "JetBrains Mono", monospace; font-size: .75rem; border: 1px solid #E5E2DC; padding: .1rem .4rem; margin-right: .3rem; }
+.lead { font-size: 1.25rem; color: #4B5563; max-width: 42rem; }
+table { font-variant-numeric: tabular-nums; }
+
+// Case page pieces (layout taken from the Stitch case-page draft)
+.meta { font-family: "JetBrains Mono", monospace; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #B45309; margin-bottom: 1.5rem; }
+main h2 { border-top: 1px solid #E5E2DC; padding-top: 2rem; margin-top: 3rem; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; border-top: 1px solid #E5E2DC; border-bottom: 1px solid #E5E2DC; padding: 1rem 0; margin: 1.5rem 0; }
+.stats p { margin: 0; }
+.stats .num { display: block; font-family: "JetBrains Mono", monospace; font-size: 1.1rem; font-weight: 500; }
+.stats .num.accent { color: #B45309; }
+.stats .lbl { font-family: "JetBrains Mono", monospace; font-size: .72rem; color: #4B5563; }
+@media (max-width: 576px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.formula { border-top: 1px solid #E5E2DC; border-bottom: 1px solid #E5E2DC; padding: .5rem 0; margin: 1.5rem 0; }
+.column-margin .margin-label, .margin-label { font-family: "JetBrains Mono", monospace; font-size: .72rem; text-transform: uppercase; color: #B45309; }
+.figure-box { background: #FFFFFF; border: 1px solid #E5E2DC; padding: 1.25rem; margin: 2rem 0; }
+.figure-box .fig-title { font-family: "JetBrains Mono", monospace; font-size: .75rem; margin-bottom: .75rem; }
+.figure-box .fig-title .fig-label { margin-right: .4rem; }
+.figure-box figcaption, .figure-box .figure-caption { display: none; }
+blockquote.pull, .pull { border-left: 2px solid #B45309; padding: .25rem 0 .25rem 1.25rem; margin: 2.5rem 0; font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 1.6rem; line-height: 1.3; color: #B45309; }
+.pull p { margin: 0; }
+.small-label { font-family: "JetBrains Mono", monospace; font-size: .72rem; text-transform: uppercase; color: #4B5563; margin: 1.5rem 0 .5rem; }
+.ai-log { font-size: .85rem; color: #4B5563; }
+main h2 { border-bottom: 0; }
+.figure-box img { max-width: 100%; height: auto; }
+.figure-box .cell-output-display, .figure-box .cell { overflow: visible; margin: 0; }
+tableau-viz { display: block; width: 100%; max-width: 1000px; margin: 1.5rem auto .5rem; }

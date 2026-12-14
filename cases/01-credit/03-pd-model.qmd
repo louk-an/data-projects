@@ -1,0 +1,106 @@
+---
+title: "Case 1, step 3: a scorecard for the probability of default"
+---
+
+Working notebook, not part of the website. Run `02-clean.qmd` first.
+
+A logistic regression on weight-of-evidence (WoE) bins, the standard scorecard in consumer credit.
+Every field is cut into bins, each bin gets a WoE value, and the model is a weighted sum of these values.
+The result can be read as a points table, so every decision can be explained.
+The PD here is the probability that a 36-month loan defaults at some point during its term.
+
+```{python}
+import sys, pandas as pd, numpy as np
+import matplotlib.pyplot as plt
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd()))
+from credit import (connect, PQ, OUT, Scorecard, NUMERIC_FEATURES, CATEGORICAL_FEATURES,
+                    auc, ks, calibration)
+
+con = connect()
+base = con.sql("SELECT * FROM model_base").df()
+train, test = base[base["sample"] == "train"].copy(), base[base["sample"] == "test"].copy()
+len(train), len(test), round(train.bad.mean(), 4), round(test.bad.mean(), 4)
+```
+
+```{python}
+# State is left out of the main model: 50 categories, and the effect can change when Lending Club
+# enters new states. It is tested in the IV table only.
+sc = Scorecard(n_bins=10, min_share=0.02).fit(train, train.bad, NUMERIC_FEATURES, CATEGORICAL_FEATURES)
+sc.iv_table().round(3)
+```
+
+```{python}
+# Coefficients. All should be negative (higher WoE = lower risk). Fields with the wrong sign were removed.
+sc.result.summary2().tables[1].round(3)
+```
+
+```{python}
+# The scorecard as points. Base 600 points at odds 50:1, and 20 more points double the odds.
+sc.table().round(3)
+```
+
+```{python}
+# How well does the model rank loans? AUC 0.5 is a coin flip, 1.0 is perfect. Gini = 2 x AUC - 1.
+# Benchmark: Lending Club's own sub-grade (A1 = 1 ... G5 = 35), which also uses information I do not have.
+for d in (train, test):
+    d["pd"] = sc.predict_pd(d)
+test_grade = test.sub_grade.map({f"{g}{i}": k * 5 + i for k, g in enumerate("ABCDEFG") for i in range(1, 6)})
+
+checks = pd.DataFrame({
+    "AUC": [auc(train.bad, train.pd), auc(test.bad, test.pd), auc(test.bad, test_grade)],
+    "KS": [ks(train.bad, train.pd), ks(test.bad, test.pd), ks(test.bad, test_grade)],
+}, index=["scorecard, train 2007-13", "scorecard, test 2014-15", "LC sub-grade, test 2014-15"])
+checks["Gini"] = 2 * checks.AUC - 1
+checks.round(3)
+```
+
+```{python}
+# Calibration: in each tenth of the test loans, from lowest to highest PD, is the predicted PD close to what happened?
+cal = calibration(test.bad, test.pd)
+cal["ratio"] = cal.observed_rate / cal.predicted_pd
+cal.round(4)
+```
+
+```{python}
+fig, ax = plt.subplots(figsize=(5, 4))
+for d, name in [(train, "train 2007-13"), (test, "test 2014-15")]:
+    c = calibration(d.bad, d.pd)
+    ax.plot(c.predicted_pd, c.observed_rate, "o-", label=name)
+m = max(cal.max())
+ax.plot([0, m], [0, m], color="grey", lw=0.8)
+ax.set_xlabel("Predicted PD"); ax.set_ylabel("Observed default rate"); ax.legend(frameon=False)
+plt.show()
+```
+
+```{python}
+# Default rate by year, predicted against observed. If the test years have more defaults than the model
+# expects, the level must be adjusted before the PD is used for money (steps 4 and 6).
+by_year = pd.concat([train, test]).groupby("issue_year").agg(loans=("bad", "size"), observed=("bad", "mean"),
+                                                             predicted=("pd", "mean"))
+by_year.round(4)
+```
+
+```{python}
+# Calibration of the level: one number, the log-odds shift that makes the average PD on the most recent
+# year (2015) equal to its observed default rate. The ranking stays the same. Used in later steps as PD_ADJ.
+from scipy.optimize import brentq
+recent = test[test.issue_year == test.issue_year.max()]
+logit = np.log(recent.pd / (1 - recent.pd))
+shift = brentq(lambda s: (1 / (1 + np.exp(-(logit + s)))).mean() - recent.bad.mean(), -3, 3)
+print("log-odds shift:", round(shift, 3))
+```
+
+```{python}
+# Save the scorecard, the shift and the PD for every loan, for the next steps.
+sc.save(OUT / "scorecard.json")
+pd.Series({"log_odds_shift": shift}).to_json(OUT / "calibration.json")
+
+scored = pd.concat([train, test])
+z = np.log(scored.pd / (1 - scored.pd)) + shift
+scored["pd_adj"] = 1 / (1 + np.exp(-z))
+scored["score"] = sc.score(scored.pd)
+con.register("scored_df", scored)       # written with DuckDB (pandas would need pyarrow, which is not installed)
+con.sql(f"COPY scored_df TO '{(PQ / 'scored.parquet').as_posix()}' (FORMAT parquet)")
+scored.groupby("sample")[["pd", "pd_adj", "bad"]].mean().round(4)
+```

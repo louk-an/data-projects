@@ -1,0 +1,205 @@
+---
+title: "Case 1, step 5: the applicants the lender never saw repay"
+---
+
+Working notebook, not part of the website. Run `04-cutoff.qmd` first.
+
+A PD model can only learn from loans that were approved. The applicants who were rejected never got a loan,
+so nobody knows if they would have repaid. If the model is used on all applicants, it has to guess for a
+group it has never seen. This step does three things:
+
+1. compares all applicants ("through the door") with the approved loans, on the fields both files have
+2. shows the bias with a test where the answer is known: a stricter past policy is simulated inside the approved loans
+3. gives the rejected applicants a PD of 1, 2 and 3 times the model PD (a simple bound, not a true estimate) and shows how many of them would pass the cut-off from step 4
+
+The rejected file has only amount, risk score, DTI, employment length, state and zip. So the model in this step
+uses only these fields, and it is weaker than the scorecard in step 3.
+
+```{python}
+import sys, json, pandas as pd, numpy as np
+import matplotlib.pyplot as plt
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd()))
+import credit
+from credit import connect, OUT, Scorecard, auc, calibration, timing_weights
+
+# ---- assumptions ----------------------------------------------------------------
+FICO_YEARS = (2007, 2013)   # years when the rejected file's risk score is FICO (check in step 1, data check 2)
+TIGHT_FICO = 700            # the stricter past policy in the test of part 2
+K_VALUES = [1, 2, 3]        # rejected PD = k x model PD
+DTI_CAP = 60                # DTI above this (or below 0) is treated as missing
+# -----------------------------------------------------------------------------------
+
+con = connect()
+cut = json.load(open(OUT / "cutoff.json"))
+w = timing_weights(OUT / "default_timing.csv")
+cut
+```
+
+## 1. All applicants against the approved loans
+
+```{python}
+# One table of all applicants in the FICO years, with the fields both files share.
+emp = """CASE WHEN {c} IS NULL OR {c} = 'n/a' THEN NULL WHEN {c} LIKE '<%' THEN 0
+              ELSE TRY_CAST(REGEXP_REPLACE({c}, '[^0-9]', '', 'g') AS DOUBLE) END"""
+con.sql(f"""
+    CREATE OR REPLACE TABLE ttd AS
+    SELECT 'accepted' AS file, issue_year AS year, loan_amnt AS amount,
+           (fico_range_low + fico_range_high) / 2 AS fico,
+           CASE WHEN dti BETWEEN 0 AND {DTI_CAP} THEN dti END AS dti,
+           {emp.format(c='emp_length')} AS emp_years, addr_state AS state
+    FROM accepted WHERE issue_year BETWEEN {FICO_YEARS[0]} AND {FICO_YEARS[1]}
+    UNION ALL
+    SELECT 'rejected', app_year, amount,
+           CASE WHEN risk_score BETWEEN 300 AND 850 THEN risk_score END,   -- 0 means no score
+           CASE WHEN dti BETWEEN 0 AND {DTI_CAP} THEN dti END,
+           {emp.format(c='emp_length')}, state
+    FROM rejected WHERE app_year BETWEEN {FICO_YEARS[0]} AND {FICO_YEARS[1]}
+""")
+con.sql("""
+    SELECT file, COUNT(*) AS applications, ROUND(100.0 * AVG(CASE WHEN fico IS NULL THEN 1 ELSE 0 END), 1) AS pct_no_score,
+           MEDIAN(fico) AS median_fico, MEDIAN(dti) AS median_dti, MEDIAN(amount) AS median_amount,
+           MEDIAN(emp_years) AS median_emp_years
+    FROM ttd GROUP BY 1
+""").df()
+```
+
+```{python}
+# Share accepted by FICO band. Below the lowest band with approvals, the model has no data at all.
+fico_band = con.sql("""
+    SELECT FLOOR(fico / 20) * 20 AS fico_band,
+           COUNT(*) AS applications,
+           SUM(CASE WHEN file = 'accepted' THEN 1 ELSE 0 END) AS accepted,
+           ROUND(100.0 * AVG(CASE WHEN file = 'accepted' THEN 1 ELSE 0 END), 2) AS accept_pct
+    FROM ttd WHERE fico IS NOT NULL GROUP BY 1 ORDER BY 1
+""").df()
+fico_band
+```
+
+```{python}
+# The same by DTI band.
+con.sql("""
+    SELECT FLOOR(dti / 5) * 5 AS dti_band, COUNT(*) AS applications,
+           ROUND(100.0 * AVG(CASE WHEN file = 'accepted' THEN 1 ELSE 0 END), 2) AS accept_pct
+    FROM ttd WHERE dti IS NOT NULL GROUP BY 1 ORDER BY 1
+""").df()
+```
+
+```{python}
+fig, ax = plt.subplots(1, 2, figsize=(9, 3.2))
+f = fico_band[(fico_band.fico_band >= 500) & (fico_band.fico_band <= 840)]
+ax[0].bar(f.fico_band, f.applications - f.accepted, width=18, color="#BBBBBB", label="rejected")
+ax[0].bar(f.fico_band, f.accepted, width=18, color="#333333", label="accepted")
+ax[0].set_title("Applications by FICO band", fontsize=10); ax[0].legend(frameon=False)
+ax[1].plot(f.fico_band, f.accept_pct, "o-", color="#333333")
+ax[1].set_title("Share accepted, %", fontsize=10)
+plt.show()
+```
+
+## 2. The bias, shown where the answer is known
+
+```{python}
+# Inside the approved 36-month loans, pretend the lender had only approved FICO >= TIGHT_FICO in 2007-2013.
+# A model trained on those loans is then used on the loans below TIGHT_FICO in 2014-2015, where the outcome is known.
+SHARED_NUM, SHARED_CAT = ["fico", "dti", "emp_years", "loan_amnt"], ["addr_state"]
+base = con.sql("SELECT * FROM model_base").df()
+base["dti"] = base.dti.where(base.dti.between(0, DTI_CAP))
+train, test = base[base["sample"] == "train"], base[base["sample"] == "test"].copy()
+
+seen = train[train.fico >= TIGHT_FICO]
+sc_narrow = Scorecard().fit(seen, seen.bad, SHARED_NUM, SHARED_CAT)
+sc_full = Scorecard().fit(train, train.bad, SHARED_NUM, SHARED_CAT)
+
+test["pd_narrow"], test["pd_full"] = sc_narrow.predict_pd(test), sc_full.predict_pd(test)
+test["group"] = np.where(test.fico >= TIGHT_FICO, f"FICO {TIGHT_FICO}+ (seen)", f"FICO under {TIGHT_FICO} (never seen)")
+test.groupby("group").agg(loans=("bad", "size"), observed=("bad", "mean"),
+                          model_from_narrow_policy=("pd_narrow", "mean"),
+                          model_from_all_loans=("pd_full", "mean")).round(4)
+```
+
+```{python}
+# The same by FICO band: where does the narrow model go wrong, and by how much?
+test["fico_band"] = (test.fico // 20) * 20
+t = test.groupby("fico_band").agg(loans=("bad", "size"), observed=("bad", "mean"),
+                                  narrow=("pd_narrow", "mean"), full=("pd_full", "mean"))
+t["narrow_error_pct"] = (t.narrow / t.observed - 1) * 100
+t.round(4)
+```
+
+```{python}
+# The bias also changes the cut-off: approve the loans whose expected profit is above zero, with each model's PD.
+lgd, fund = cut["lgd"], cut["funding"]
+for col in ["pd_narrow", "pd_full"]:
+    test[f"profit_{col}"] = credit.expected_profit(test, test[col], lgd, fund, w, cut["prepay"], cut["opex_fixed"], cut["service"])
+pd.DataFrame({
+    m: {"approved_pct": (test[f"profit_{m}"] > 0).mean() * 100,
+        "approved_under_tight_fico_pct": (test[f"profit_{m}"] > 0)[test.fico < TIGHT_FICO].mean() * 100,
+        "default_rate_of_approved": test.bad[test[f"profit_{m}"] > 0].mean()}
+    for m in ["pd_narrow", "pd_full"]}).round(3)
+```
+
+## 3. Rejected applicants: a bound, not an estimate
+
+```{python}
+# Model on the shared fields, trained on all approved 36-month loans 2007-2013, used on the rejected applicants.
+rej = con.sql(f"""
+    SELECT amount AS loan_amnt, amount AS funded_amnt, fico, dti, emp_years, state AS addr_state, year
+    FROM ttd WHERE file = 'rejected' AND fico IS NOT NULL AND amount > 0
+""").df()
+rej["pd_model"] = sc_full.predict_pd(rej)
+
+# The model cannot say anything about applicants outside the range of the approved loans: below the lowest
+# approved FICO, above the highest approved DTI, or asking for more than Lending Club lent. WoE bins put all of
+# them in the edge bin, so their PD would look like that of the riskiest approved loans. They are counted, not priced.
+FICO_MIN = train.fico.min()
+DTI_MAX = train.dti.max()
+AMT_MAX = train.loan_amnt.max()
+rej["in_range"] = (rej.fico >= FICO_MIN) & (rej.dti.isna() | (rej.dti <= DTI_MAX)) & (rej.loan_amnt <= AMT_MAX)
+print(f"in range: FICO >= {FICO_MIN:.0f}, DTI <= {DTI_MAX:.1f}, amount <= {AMT_MAX:,.0f}")
+rej.groupby("in_range").agg(applicants=("fico", "size"), median_fico=("fico", "median"), mean_pd_model=("pd_model", "mean"))
+
+# The rejected applicants have no interest rate. I give them the rate Lending Club charged approved loans
+# with a similar PD; above the highest PD in the approved loans, the highest rate.
+train_pd = sc_full.predict_pd(train)
+bins = np.unique(np.quantile(train_pd, np.linspace(0, 1, 21)))
+rate_by_bin = train.groupby(pd.cut(train_pd, bins, include_lowest=True), observed=False).int_rate.median()
+idx = np.clip(np.searchsorted(bins, rej.pd_model, side="right") - 1, 0, len(rate_by_bin) - 1)
+rej["int_rate"] = rate_by_bin.values[idx]
+
+rej[["loan_amnt", "fico", "dti", "pd_model", "int_rate"]].describe().round(3)
+```
+
+```{python}
+# For each k: the rejected applicants' PD, how many would pass the cut-off (expected profit > 0),
+# and what that would add to the approved book. Only applicants in the range of the approved loans.
+rows = []
+inr = rej[rej.in_range]
+for k in K_VALUES:
+    p = np.minimum(k * inr.pd_model, 1)
+    profit = credit.expected_profit(inr, p, lgd, fund, w, cut["prepay"], cut["opex_fixed"], cut["service"])
+    ok = profit > 0
+    rows.append({"k": k, "mean_pd": p.mean(), "pass_pct": ok.mean() * 100, "passing": int(ok.sum()),
+                 "mean_pd_of_passing": p[ok].mean() if ok.any() else np.nan,
+                 "expected_profit_musd": profit[ok].sum() / 1e6})
+bounds = pd.DataFrame(rows)
+bounds.round(4)
+```
+
+```{python}
+# Through the door: approval rate over all applicants with a risk score, for each k.
+n_acc = con.sql("SELECT COUNT(*) FROM ttd WHERE file = 'accepted' AND fico IS NOT NULL").fetchall()[0][0]
+acc = base[base.issue_year.between(*FICO_YEARS)]
+acc_ok = (credit.expected_profit(acc, sc_full.predict_pd(acc), lgd, fund, w, cut["prepay"], cut["opex_fixed"], cut["service"]) > 0).mean()
+bounds["rejected_in_range"] = len(inr)
+bounds["rejected_out_of_range"] = len(rej) - len(inr)
+bounds["ttd_approval_pct"] = (acc_ok * n_acc + bounds.passing) / (n_acc + len(rej)) * 100
+bounds["lending_club_ttd_pct"] = n_acc / (n_acc + len(rej)) * 100
+bounds.to_csv(OUT / "reject_bounds.csv", index=False)
+bounds.round(3)
+```
+
+```{python}
+# Small table for the figure on the case page.
+FIG = Path.cwd() / "figdata"; FIG.mkdir(exist_ok=True)
+t.reset_index()[["fico_band", "loans", "observed", "narrow", "full"]].round(4).to_csv(FIG / "bias_by_fico.csv", index=False)
+```

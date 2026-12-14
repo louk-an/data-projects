@@ -1,0 +1,213 @@
+---
+title: "Case 1, step 6: stress test and IFRS 9 provisions"
+---
+
+Working notebook, not part of the website. Run `04-cutoff.qmd` first.
+
+Two questions about the same loans:
+
+- **Stress:** how large can the loss in one bad year be? The Vasicek single-factor model (the model behind the Basel capital rules) turns a normal PD into the PD in a bad state of the economy.
+- **Provisions:** how much should a lender set aside today under IFRS 9? Loans with no significant increase in credit risk (stage 1) need 12 months of expected loss, loans with a significant increase (stage 2) need the expected loss for their whole remaining life.
+
+$$PD_{\text{stress}} = \Phi\!\left(\frac{\Phi^{-1}(PD) + \sqrt{\rho}\,\Phi^{-1}(q)}{\sqrt{1-\rho}}\right) \qquad
+ECL = \sum_{t} PD_t^{\text{marginal}} \cdot LGD \cdot EAD_t \cdot (1+r/12)^{-t}$$
+
+```{python}
+import sys, json, pandas as pd, numpy as np
+import matplotlib.pyplot as plt
+from pathlib import Path
+from scipy.stats import norm
+sys.path.insert(0, str(Path.cwd()))
+from credit import (connect, OUT, Scorecard, FEATURES_SQL, num, schedule, vasicek, basel_retail_rho,
+                    BAD_STATUS, GOOD_STATUS, sql_list)
+
+# ---- assumptions ----------------------------------------------------------------
+Q_SEVERE, Q_MILD = 0.999, 0.90     # 1 bad year in 1,000 (Basel) and 1 in 10
+RHO_FIXED = [0.03, 0.08, 0.15]     # asset correlations to compare with the Basel retail formula
+REPORTING_DATE = "2018-12-01"      # the last month in the data
+SICR_RATIO = 2.0                   # stage 2 if remaining lifetime PD is at least this many times the PD at origination ...
+SICR_ABS = 0.02                    # ... and at least this much higher in absolute terms
+# -----------------------------------------------------------------------------------
+
+con = connect()
+cut = json.load(open(OUT / "cutoff.json"))
+LGD = cut["lgd"]
+sc = Scorecard.load(OUT / "scorecard.json")
+SHIFT = json.load(open(OUT / "calibration.json"))["log_odds_shift"]
+
+# Cumulative share of defaults by month on book: C(12) is the share of all defaults that happen in the first year.
+timing = pd.read_csv(OUT / "default_timing.csv")
+C = np.zeros(37); C[timing.default_month.values] = timing.defaults.values; C = np.cumsum(C) / C.sum()
+print("share of 36-month defaults in the first 12 months:", round(C[12], 3), " LGD:", round(LGD, 3))
+
+
+def adj(p):
+    z = np.log(p / (1 - p)) + SHIFT
+    return 1 / (1 + np.exp(-z))
+```
+
+## 1. Stress: the loss in a bad year
+
+```{python}
+# The book: the test loans (2014-2015) on the day they were issued. 12-month PD = lifetime PD x C(12).
+book = con.sql("SELECT * FROM scored WHERE sample = 'test'").df()
+book["pd12"] = book[cut["pd_column"]] * C[12]
+book["ead"] = book.funded_amnt
+book["rho_basel"] = basel_retail_rho(book.pd12)
+
+def stress(rho, q):
+    p = vasicek(book.pd12, rho, q)
+    return (book.ead * LGD * p).sum()
+
+el = (book.ead * LGD * book.pd12).sum()
+rows = [{"correlation": "Basel retail formula", "rho_avg": book.rho_basel.mean(),
+         "loss_mild": stress(book.rho_basel, Q_MILD), "loss_severe": stress(book.rho_basel, Q_SEVERE)}]
+rows += [{"correlation": f"fixed {r}", "rho_avg": r, "loss_mild": stress(r, Q_MILD), "loss_severe": stress(r, Q_SEVERE)}
+         for r in RHO_FIXED]
+st = pd.DataFrame(rows)
+total = book.ead.sum()
+st["EL_pct"] = el / total * 100
+st["mild_pct"] = st.loss_mild / total * 100
+st["severe_pct"] = st.loss_severe / total * 100
+st["UL_severe_pct"] = st.severe_pct - st.EL_pct     # unexpected loss = the capital a 99.9% year would use
+st[["correlation", "rho_avg", "EL_pct", "mild_pct", "severe_pct", "UL_severe_pct"]].round(3)
+```
+
+```{python}
+# What correlation do the data suggest? In the Vasicek model, probit(default rate of a cohort) has variance rho / (1 - rho).
+# A cohort is the loans issued in one quarter, and the default rate is the share that defaulted within 12 months.
+# The cohorts also differ in who borrowed, not only in the economy, and there are few of them, so this is a rough check.
+coh = con.sql("""
+    SELECT DATE_TRUNC('quarter', issue_date) AS quarter, COUNT(*) AS loans,
+           AVG(CASE WHEN bad = 1 AND default_month <= 12 THEN 1 ELSE 0 END) AS dr12
+    FROM scored GROUP BY 1 HAVING COUNT(*) >= 1000 ORDER BY 1
+""").df()
+v = norm.ppf(coh.dr12.clip(1e-4, 1 - 1e-4)).var(ddof=1)
+print(len(coh), "quarters; implied rho =", round(v / (1 + v), 3))
+coh.assign(dr12=lambda d: (d.dr12 * 100).round(2))
+```
+
+## 2. IFRS 9: the provision on 31 December 2018
+
+```{python}
+# The open book: 36-month loans still running at the end of 2018 (issued 2016-2018), with their features at
+# application, the current FICO and the balance still owed.
+open_book = con.sql(f"""
+    SELECT id, issue_date, loan_status, {FEATURES_SQL},
+           {num('int_rate')} / 100 AS int_rate, funded_amnt, out_prncp,
+           (last_fico_range_low + last_fico_range_high) / 2 AS fico_now,
+           DATE_DIFF('month', issue_date, DATE '{REPORTING_DATE}') AS mob
+    FROM accepted
+    WHERE TRIM(term) = '36 months' AND issue_date BETWEEN DATE '2016-01-01' AND DATE '{REPORTING_DATE}'
+      AND COALESCE(application_type, 'Individual') = 'Individual'
+      AND loan_status IN ('Current', 'In Grace Period', 'Late (16-30 days)', 'Late (31-120 days)', 'Default')
+      AND out_prncp > 0
+""").df()
+open_book["mob"] = open_book.mob.clip(0, 35)
+open_book.loan_status.value_counts()
+```
+
+```{python}
+# Lifetime PD at origination, and again today with the current FICO in place of the FICO at application.
+# A FICO of 0 or missing (no new credit report) keeps the old one.
+ob = open_book
+ob["pd_orig"] = adj(sc.predict_pd(ob))
+now = ob.copy()
+now["fico"] = ob.fico_now.where(ob.fico_now >= 300, ob.fico)
+ob["pd_now"] = adj(sc.predict_pd(now))
+
+# Remaining PD from month mob to month h, for a loan that has not defaulted yet:
+# P(default between mob and h | alive at mob) = P x (C(h) - C(mob)) / (1 - P x C(mob))
+def remaining_pd(P, mob, h):
+    return P * (C[h] - C[mob]) / (1 - P * C[mob])
+
+h12 = np.minimum(ob.mob + 12, 36).values
+ob["life_orig"] = remaining_pd(ob.pd_orig.values, ob.mob.values, 36)
+ob["life_now"] = remaining_pd(ob.pd_now.values, ob.mob.values, 36)
+ob["pd12_now"] = remaining_pd(ob.pd_now.values, ob.mob.values, h12)
+ob[["pd_orig", "pd_now", "pd12_now", "life_orig", "life_now"]].describe().round(4)
+```
+
+```{python}
+# Staging.
+# Stage 3: status Default (credit-impaired).
+# Stage 2: more than 30 days late (the IFRS 9 backstop), or the remaining lifetime PD has at least doubled
+#          and risen by at least 2 percentage points since origination (significant increase in credit risk).
+# Stage 1: everything else.
+sicr = (ob.life_now >= SICR_RATIO * ob.life_orig) & (ob.life_now - ob.life_orig >= SICR_ABS)
+ob["stage"] = np.select([ob.loan_status == "Default",
+                         (ob.loan_status == "Late (31-120 days)") | sicr], [3, 2], 1)
+ob.groupby("stage").agg(loans=("id", "size"), balance_musd=("out_prncp", lambda s: s.sum() / 1e6),
+                        pd12=("pd12_now", "mean"), lifetime=("life_now", "mean")).round(4)
+```
+
+```{python}
+# ECL month by month: marginal PD x LGD x balance in that month, discounted at the loan's own rate.
+bal, _ = schedule(ob.funded_amnt, ob.int_rate)                       # planned balance at the start of each month
+scale = ob.out_prncp.values / np.maximum(bal[np.arange(len(ob)), ob.mob.values], 1)   # match today's balance
+months = np.arange(1, 37)
+alive = (1 - ob.pd_now.values * C[ob.mob.values])[:, None]
+marg = ob.pd_now.values[:, None] * np.diff(C)[None, :] / alive       # marginal PD in month t, given alive at mob
+after = months[None, :] > ob.mob.values[:, None]
+ead_t = bal * scale[:, None]
+df_t = (1 + ob.int_rate.values[:, None] / 12) ** -(months[None, :] - ob.mob.values[:, None])
+loss_t = np.where(after, marg * LGD * ead_t * df_t, 0)
+
+in12 = after & (months[None, :] <= ob.mob.values[:, None] + 12)
+ob["ecl_12m"] = np.where(in12, loss_t, 0).sum(axis=1)
+ob["ecl_life"] = loss_t.sum(axis=1)
+ob["ecl"] = np.select([ob.stage == 3, ob.stage == 2], [LGD * ob.out_prncp, ob.ecl_life], ob.ecl_12m)
+
+# Loans more than 30 days late. The scorecard only knows the application, so it gives a late loan almost the
+# same PD as a current one. Their PD comes instead from what happened to late loans that have ended:
+# a late fee (charged when a payment is 15+ days late) or a default means the loan was late at some point.
+# PD_late = share of those loans that defaulted. Two effects pull in opposite directions: late loans that were
+# never charged a fee are missed (PD_late too high), and 31+ days late is worse than 15+ days late (PD_late too low).
+roll = con.sql(f"""
+    SELECT COUNT(*) AS ever_late, AVG(CASE WHEN loan_status IN ({sql_list(BAD_STATUS)}) THEN 1.0 ELSE 0 END) AS pd_late
+    FROM accepted
+    WHERE TRIM(term) = '36 months' AND issue_year BETWEEN 2007 AND 2015
+      AND loan_status IN ({sql_list(BAD_STATUS + GOOD_STATUS)})
+      AND (total_rec_late_fee > 0 OR loan_status IN ({sql_list(BAD_STATUS)}))
+""").df()
+PD_LATE = float(roll.pd_late[0])
+print("loans late at some point:", int(roll.ever_late[0]), " share that defaulted:", round(PD_LATE, 3))
+
+late = (ob.loan_status == "Late (31-120 days)").values
+ob["ecl_12m"] = np.where(late, PD_LATE * LGD * ob.out_prncp, ob.ecl_12m)   # default comes soon, inside 12 months
+ob["ecl_life"] = np.where(late, PD_LATE * LGD * ob.out_prncp, ob.ecl_life)
+ob["ecl"] = np.select([ob.stage == 3, ob.stage == 2], [LGD * ob.out_prncp, ob.ecl_life], ob.ecl_12m)
+
+res = ob.groupby("stage").agg(loans=("id", "size"), balance=("out_prncp", "sum"), ecl=("ecl", "sum"))
+res.loc["total"] = res.sum()
+res["coverage_pct"] = res.ecl / res.balance * 100
+res.assign(balance=lambda d: d.balance / 1e6, ecl=lambda d: d.ecl / 1e6).round(3)
+```
+
+```{python}
+# The size of the staging effect: the provision if every loan had 12 months, if every loan had lifetime, and with staging.
+bal_total = ob.out_prncp.sum()
+pd.Series({
+    "all 12-month (stage 3 at full loss)": (np.where(ob.stage == 3, LGD * ob.out_prncp, ob.ecl_12m)).sum(),
+    "with staging": ob.ecl.sum(),
+    "all lifetime (stage 3 at full loss)": (np.where(ob.stage == 3, LGD * ob.out_prncp, ob.ecl_life)).sum(),
+}).div(bal_total).mul(100).round(3).rename("coverage, % of balance")
+```
+
+```{python}
+# The provision in a mild stress (1 bad year in 10): the PD of every month is raised by the same factor as the
+# 12-month PD under Vasicek with the Basel retail correlation.
+p12 = ob.pd12_now.clip(1e-6, 0.999)
+factor = (vasicek(p12, basel_retail_rho(p12), Q_MILD) / p12).values
+loss_s = np.minimum(loss_t * factor[:, None], ead_t * LGD)
+ecl_s = np.select([ob.stage == 3, ob.stage == 2],
+                  [LGD * ob.out_prncp, loss_s.sum(axis=1)], np.where(in12, loss_s, 0).sum(axis=1))
+ecl_s = np.where(late, ob.ecl, ecl_s)                 # late loans already have their PD from the roll rate
+pd.Series({"base": ob.ecl.sum() / bal_total * 100, "mild stress": ecl_s.sum() / bal_total * 100}).round(3).rename("coverage, %")
+```
+
+```{python}
+# Small table for the figure on the case page.
+FIG = Path.cwd() / "figdata"; FIG.mkdir(exist_ok=True)
+res.reset_index().rename(columns={"index": "stage"}).round(4).to_csv(FIG / "provision_by_stage.csv", index=False)
+```

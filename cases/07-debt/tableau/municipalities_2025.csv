@@ -1,0 +1,291 @@
+rank,kommun,lan,per_1000,n,pop,vs_national,label,national_rate
+1,Lomma,Skåne,8.7,162,18643,At or below national rate,Lomma,40.3
+2,Danderyd,Stockholm,12.4,312,25231,At or below national rate,Danderyd,40.3
+3,Vellinge,Skåne,14.5,422,29083,At or below national rate,Vellinge,40.3
+4,Täby,Stockholm,15.5,945,61034,At or below national rate,Täby,40.3
+5,Habo,Jönköping,19.0,187,9858,At or below national rate,Habo,40.3
+6,Hammarö,Värmland,19.3,245,12690,At or below national rate,,40.3
+7,Kungsbacka,Halland,19.8,1324,66916,At or below national rate,,40.3
+8,Öckerö,Västra Götaland,19.9,209,10502,At or below national rate,,40.3
+9,Lund,Skåne,21.6,2342,108604,At or below national rate,,40.3
+10,Lerum,Västra Götaland,21.7,711,32702,At or below national rate,,40.3
+11,Vaxholm,Stockholm,21.9,203,9282,At or below national rate,,40.3
+12,Lidingö,Stockholm,21.9,828,37723,At or below national rate,,40.3
+13,Mörbylånga,Kalmar,22.4,290,12944,At or below national rate,,40.3
+14,Umeå,Västerbotten,22.4,2457,109466,At or below national rate,,40.3
+15,Solna,Stockholm,22.7,1633,71856,At or below national rate,,40.3
+16,Nacka,Stockholm,23.0,2007,87196,At or below national rate,,40.3
+17,Staffanstorp,Skåne,23.2,473,20366,At or below national rate,,40.3
+18,Härryda,Västra Götaland,24.3,733,30223,At or below national rate,,40.3
+19,Kungälv,Västra Götaland,24.6,972,39504,At or below national rate,,40.3
+20,Varberg,Halland,24.7,1369,55447,At or below national rate,,40.3
+21,Ekerö,Stockholm,24.8,541,21779,At or below national rate,,40.3
+22,Vallentuna,Stockholm,25.0,678,27165,At or below national rate,,40.3
+23,Kävlinge,Skåne,25.1,624,24886,At or below national rate,,40.3
+24,Stenungsund,Västra Götaland,25.5,556,21813,At or below national rate,,40.3
+25,Mölndal,Västra Götaland,26.0,1479,56783,At or below national rate,,40.3
+26,Tjörn,Västra Götaland,26.4,345,13061,At or below national rate,,40.3
+27,Svedala,Skåne,26.9,470,17493,At or below national rate,,40.3
+28,Piteå,Norrbotten,27.2,929,34151,At or below national rate,,40.3
+29,Skellefteå,Västerbotten,27.3,1659,60786,At or below national rate,,40.3
+30,Knivsta,Uppsala,27.6,447,16212,At or below national rate,,40.3
+31,Gagnef,Dalarna,28.1,218,7746,At or below national rate,,40.3
+32,Krokom,Jämtland,28.1,339,12044,At or below national rate,,40.3
+33,Höganäs,Skåne,28.1,640,22758,At or below national rate,,40.3
+34,Storuman,Västerbotten,28.2,130,4612,At or below national rate,,40.3
+35,Vännäs,Västerbotten,28.4,201,7087,At or below national rate,,40.3
+36,Österåker,Stockholm,28.4,1098,38696,At or below national rate,,40.3
+37,Norsjö,Västerbotten,28.5,88,3089,At or below national rate,,40.3
+38,Sorsele,Västerbotten,28.6,56,1956,At or below national rate,,40.3
+39,Uppsala,Uppsala,28.8,5813,201942,At or below national rate,,40.3
+40,Leksand,Dalarna,29.0,382,13160,At or below national rate,,40.3
+41,Ängelholm,Skåne,29.0,1048,36196,At or below national rate,,40.3
+42,Pajala,Norrbotten,29.2,137,4687,At or below national rate,,40.3
+43,Ystad,Skåne,29.2,770,26334,At or below national rate,,40.3
+44,Arvidsjaur,Norrbotten,29.4,147,4996,At or below national rate,,40.3
+45,Partille,Västra Götaland,29.4,922,31326,At or below national rate,,40.3
+46,Lidköping,Västra Götaland,29.4,959,32572,At or below national rate,,40.3
+47,Värmdö,Stockholm,29.4,1067,36304,At or below national rate,,40.3
+48,Båstad,Skåne,29.6,392,13224,At or below national rate,,40.3
+49,Åre,Jämtland,30.0,304,10130,At or below national rate,,40.3
+50,Skövde,Västra Götaland,30.1,1402,46612,At or below national rate,,40.3
+51,Karlsborg,Västra Götaland,30.1,177,5875,At or below national rate,,40.3
+52,Luleå,Norrbotten,30.1,1986,65901,At or below national rate,,40.3
+53,Mora,Dalarna,30.2,506,16778,At or below national rate,,40.3
+54,Alingsås,Västra Götaland,30.6,1029,33657,At or below national rate,,40.3
+55,Linköping,Östergötland,30.7,4187,136282,At or below national rate,,40.3
+56,Bollebygd,Västra Götaland,30.9,235,7611,At or below national rate,,40.3
+57,Ale,Västra Götaland,30.9,767,24796,At or below national rate,,40.3
+58,Sollentuna,Stockholm,30.9,1868,60391,At or below national rate,,40.3
+59,Falun,Dalarna,31.0,1476,47612,At or below national rate,,40.3
+60,Vilhelmina,Västerbotten,31.0,157,5071,At or below national rate,,40.3
+61,Östersund,Jämtland,31.2,1631,52225,At or below national rate,,40.3
+62,Säter,Dalarna,31.2,279,8947,At or below national rate,,40.3
+63,Nykvarn,Stockholm,31.3,295,9434,At or below national rate,,40.3
+64,Karlskrona,Blekinge,31.4,1680,53480,At or below national rate,,40.3
+65,Kiruna,Norrbotten,31.5,574,18203,At or below national rate,,40.3
+66,Trosa,Södermanland,31.8,375,11783,At or below national rate,,40.3
+67,Jönköping,Jönköping,31.9,3754,117842,At or below national rate,,40.3
+68,Växjö,Kronoberg,32.3,2528,78203,At or below national rate,,40.3
+69,Örnsköldsvik,Västernorrland,32.5,1439,44338,At or below national rate,,40.3
+70,Gällivare,Norrbotten,33.1,464,14010,At or below national rate,,40.3
+71,Söderköping,Östergötland,33.1,386,11659,At or below national rate,,40.3
+72,Orust,Västra Götaland,33.3,424,12723,At or below national rate,,40.3
+73,Vårgårda,Västra Götaland,33.3,323,9697,At or below national rate,,40.3
+74,Ydre,Östergötland,33.4,100,2997,At or below national rate,,40.3
+75,Kalmar,Kalmar,33.6,1959,58310,At or below national rate,,40.3
+76,Sotenäs,Västra Götaland,33.7,263,7815,At or below national rate,,40.3
+77,Arjeplog,Norrbotten,34.1,72,2109,At or below national rate,,40.3
+78,Vindeln,Västerbotten,34.2,147,4296,At or below national rate,,40.3
+79,Älmhult,Kronoberg,34.3,465,13568,At or below national rate,,40.3
+80,Malå,Västerbotten,34.4,81,2355,At or below national rate,,40.3
+81,Lekeberg,Örebro,34.4,223,6480,At or below national rate,,40.3
+82,Götene,Västra Götaland,34.8,370,10621,At or below national rate,,40.3
+83,Mariestad,Västra Götaland,35.0,697,19899,At or below national rate,,40.3
+84,Karlstad,Värmland,35.1,2847,81034,At or below national rate,,40.3
+85,Mullsjö,Jönköping,35.1,207,5894,At or below national rate,,40.3
+86,Vimmerby,Kalmar,35.1,435,12401,At or below national rate,,40.3
+87,Hjo,Västra Götaland,35.2,263,7471,At or below national rate,,40.3
+88,Vadstena,Östergötland,35.3,221,6265,At or below national rate,,40.3
+89,Salem,Stockholm,35.7,468,13102,At or below national rate,,40.3
+90,Tanum,Västra Götaland,35.9,376,10483,At or below national rate,,40.3
+91,Borgholm,Kalmar,35.9,330,9189,At or below national rate,,40.3
+92,Stockholm,Stockholm,36.0,29243,813288,At or below national rate,,40.3
+93,Tyresö,Stockholm,36.1,1390,38461,At or below national rate,,40.3
+94,Boxholm,Östergötland,36.4,160,4394,At or below national rate,,40.3
+95,Ljungby,Kronoberg,36.6,834,22787,At or below national rate,,40.3
+96,Lycksele,Västerbotten,36.9,356,9658,At or below national rate,,40.3
+97,Östhammar,Uppsala,36.9,665,18004,At or below national rate,,40.3
+98,Karlskoga,Örebro,37.0,906,24511,At or below national rate,,40.3
+99,Falkenberg,Halland,37.1,1399,37667,At or below national rate,,40.3
+100,Boden,Norrbotten,37.1,873,23536,At or below national rate,,40.3
+101,Malung-Sälen,Dalarna,37.5,319,8515,At or below national rate,,40.3
+102,Kinda,Östergötland,37.8,302,7979,At or below national rate,,40.3
+103,Oskarshamn,Kalmar,37.9,822,21666,At or below national rate,,40.3
+104,Värnamo,Jönköping,38.1,1046,27447,At or below national rate,,40.3
+105,Håbo,Uppsala,38.2,688,17990,At or below national rate,,40.3
+106,Robertsfors,Västerbotten,38.4,205,5334,At or below national rate,,40.3
+107,Simrishamn,Skåne,38.8,618,15936,At or below national rate,,40.3
+108,Kil,Värmland,38.9,369,9493,At or below national rate,,40.3
+109,Rättvik,Dalarna,39.0,361,9261,At or below national rate,,40.3
+110,Sundbyberg,Stockholm,39.0,1796,46039,At or below national rate,,40.3
+111,Vaggeryd,Jönköping,39.2,452,11516,At or below national rate,,40.3
+112,Lysekil,Västra Götaland,39.4,454,11523,At or below national rate,,40.3
+113,Gotland,Gotland,39.4,1965,49872,At or below national rate,,40.3
+114,Övertorneå,Norrbotten,39.6,135,3409,At or below national rate,,40.3
+115,Älvsbyn,Norrbotten,40.1,257,6402,At or below national rate,,40.3
+116,Nordmaling,Västerbotten,40.2,226,5627,At or below national rate,,40.3
+117,Mjölby,Östergötland,40.3,914,22673,At or below national rate,,40.3
+118,Ovanåker,Gävleborg,40.3,367,9096,At or below national rate,,40.3
+119,Härjedalen,Jämtland,40.3,344,8538,At or below national rate,,40.3
+120,Grästorp,Västra Götaland,40.3,184,4570,At or below national rate,,40.3
+121,Mark,Västra Götaland,40.4,1125,27821,Above national rate,,40.3
+122,Vetlanda,Jönköping,40.5,874,21575,Above national rate,,40.3
+123,Västervik,Kalmar,40.5,1204,29733,Above national rate,,40.3
+124,Askersund,Örebro,40.6,381,9378,Above national rate,,40.3
+125,Halmstad,Halland,40.7,3448,84722,Above national rate,,40.3
+126,Sölvesborg,Blekinge,40.7,584,14349,Above national rate,,40.3
+127,Ulricehamn,Västra Götaland,40.7,812,19933,Above national rate,,40.3
+128,Tranemo,Västra Götaland,40.8,386,9458,Above national rate,,40.3
+129,Dorotea,Västerbotten,40.8,76,1865,Above national rate,,40.3
+130,Sunne,Värmland,40.9,444,10863,Above national rate,,40.3
+131,Strömsund,Jämtland,41.0,370,9026,Above national rate,,40.3
+132,Ljusdal,Gävleborg,41.6,628,15111,Above national rate,,40.3
+133,Järfälla,Stockholm,42.0,2967,70704,Above national rate,,40.3
+134,Aneby,Jönköping,42.0,224,5327,Above national rate,,40.3
+135,Älvdalen,Dalarna,42.1,240,5698,Above national rate,,40.3
+136,Trollhättan,Västra Götaland,42.2,1986,47063,Above national rate,,40.3
+137,Smedjebacken,Dalarna,42.3,374,8843,Above national rate,,40.3
+138,Laholm,Halland,42.4,900,21206,Above national rate,,40.3
+139,Enköping,Uppsala,42.7,1632,38259,Above national rate,,40.3
+140,Huddinge,Stockholm,42.7,3762,88115,Above national rate,,40.3
+141,Åsele,Västerbotten,42.8,95,2219,Above national rate,,40.3
+142,Arvika,Värmland,42.9,886,20664,Above national rate,,40.3
+143,Gnosjö,Jönköping,42.9,308,7177,Above national rate,,40.3
+144,Nora,Örebro,42.9,365,8518,Above national rate,,40.3
+145,Eksjö,Jönköping,43.0,608,14143,Above national rate,,40.3
+146,Alvesta,Kronoberg,43.0,662,15393,Above national rate,,40.3
+147,Hudiksvall,Gävleborg,43.3,1321,30508,Above national rate,,40.3
+148,Laxå,Örebro,43.5,195,4485,Above national rate,,40.3
+149,Gnesta,Södermanland,43.6,389,8929,Above national rate,,40.3
+150,Kumla,Örebro,43.8,762,17402,Above national rate,,40.3
+151,Uddevalla,Västra Götaland,43.8,1966,44931,Above national rate,,40.3
+152,Karlshamn,Blekinge,43.8,1125,25669,Above national rate,,40.3
+153,Vansbro,Dalarna,43.9,231,5265,Above national rate,,40.3
+154,Örebro,Örebro,44.3,5673,128150,Above national rate,,40.3
+155,Sala,Västmanland,44.3,801,18079,Above national rate,,40.3
+156,Tranås,Jönköping,44.7,666,14886,Above national rate,,40.3
+157,Nyköping,Södermanland,44.7,2070,46350,Above national rate,,40.3
+158,Åtvidaberg,Östergötland,44.8,414,9237,Above national rate,,40.3
+159,Västerås,Västmanland,44.8,5729,127836,Above national rate,,40.3
+160,Kristianstad,Skåne,44.8,3070,68503,Above national rate,,40.3
+161,Norrtälje,Stockholm,44.9,2474,55135,Above national rate,,40.3
+162,Herrljunga,Västra Götaland,44.9,345,7683,Above national rate,,40.3
+163,Tidaholm,Västra Götaland,45.1,460,10206,Above national rate,,40.3
+164,Göteborg,Västra Götaland,45.1,22471,498774,Above national rate,,40.3
+165,Jokkmokk,Norrbotten,45.1,176,3905,Above national rate,,40.3
+166,Sundsvall,Västernorrland,45.2,3616,80030,Above national rate,,40.3
+167,Tingsryd,Kronoberg,45.3,445,9832,Above national rate,,40.3
+168,Orsa,Dalarna,45.3,259,5717,Above national rate,,40.3
+169,Mönsterås,Kalmar,45.4,480,10575,Above national rate,,40.3
+170,Kalix,Norrbotten,45.7,581,12718,Above national rate,,40.3
+171,Höör,Skåne,45.8,627,13698,Above national rate,,40.3
+172,Strängnäs,Södermanland,45.8,1425,31101,Above national rate,,40.3
+173,Tibro,Västra Götaland,46.0,417,9065,Above national rate,,40.3
+174,Torsby,Värmland,46.2,434,9394,Above national rate,,40.3
+175,Årjäng,Värmland,46.4,369,7950,Above national rate,,40.3
+176,Bromölla,Skåne,46.5,468,10059,Above national rate,,40.3
+177,Bjurholm,Västerbotten,46.6,88,1888,Above national rate,,40.3
+178,Upplands Väsby,Stockholm,46.6,1830,39237,Above national rate,,40.3
+179,Vänersborg,Västra Götaland,46.6,1488,31938,Above national rate,,40.3
+180,Gislaved,Jönköping,46.9,1067,22740,Above national rate,,40.3
+181,Gävle,Gävleborg,46.9,3931,83814,Above national rate,,40.3
+182,Forshaga,Värmland,47.1,419,8891,Above national rate,,40.3
+183,Sandviken,Gävleborg,47.1,1459,30977,Above national rate,,40.3
+184,Borås,Västra Götaland,47.5,4343,91401,Above national rate,,40.3
+185,Falköping,Västra Götaland,47.8,1242,25976,Above national rate,,40.3
+186,Motala,Östergötland,47.8,1651,34573,Above national rate,,40.3
+187,Hallstahammar,Västmanland,47.9,626,13075,Above national rate,,40.3
+188,Åmål,Västra Götaland,48.0,459,9566,Above national rate,,40.3
+189,Dals-Ed,Västra Götaland,48.0,180,3747,Above national rate,,40.3
+190,Upplands-Bro,Stockholm,48.2,1217,25263,Above national rate,,40.3
+191,Timrå,Västernorrland,48.2,682,14158,Above national rate,,40.3
+192,Norrköping,Östergötland,48.4,5572,115232,Above national rate,,40.3
+193,Uppvidinge,Kronoberg,48.7,347,7118,Above national rate,,40.3
+194,Sollefteå,Västernorrland,48.8,727,14888,Above national rate,,40.3
+195,Ludvika,Dalarna,48.8,1045,21394,Above national rate,,40.3
+196,Avesta,Dalarna,49.1,885,18033,Above national rate,,40.3
+197,Sävsjö,Jönköping,49.4,441,8932,Above national rate,,40.3
+198,Överkalix,Norrbotten,49.4,133,2692,Above national rate,,40.3
+199,Strömstad,Västra Götaland,49.4,534,10800,Above national rate,,40.3
+200,Bengtsfors,Västra Götaland,49.6,370,7458,Above national rate,,40.3
+201,Nässjö,Jönköping,49.9,1236,24749,Above national rate,,40.3
+202,Svalöv,Skåne,49.9,560,11231,Above national rate,,40.3
+203,Valdemarsvik,Östergötland,50.0,316,6315,Above national rate,,40.3
+204,Arboga,Västmanland,50.1,567,11317,Above national rate,,40.3
+205,Skurup,Skåne,50.1,672,13402,Above national rate,,40.3
+206,Lindesberg,Örebro,50.1,930,18565,Above national rate,,40.3
+207,Berg,Jämtland,50.1,290,5784,Above national rate,,40.3
+208,Sjöbo,Skåne,50.4,788,15642,Above national rate,,40.3
+209,Bollnäs,Gävleborg,50.5,1062,21045,Above national rate,,40.3
+210,Härnösand,Västernorrland,50.6,995,19679,Above national rate,,40.3
+211,Köping,Västmanland,50.8,1045,20578,Above national rate,,40.3
+212,Finspång,Östergötland,50.8,881,17328,Above national rate,,40.3
+213,Torsås,Kalmar,50.8,290,5714,Above national rate,,40.3
+214,Ånge,Västernorrland,50.8,382,7523,Above national rate,,40.3
+215,Ronneby,Blekinge,50.9,1166,22905,Above national rate,,40.3
+216,Helsingborg,Skåne,51.0,6169,121079,Above national rate,,40.3
+217,Borlänge,Dalarna,51.2,2093,40890,Above national rate,,40.3
+218,Ragunda,Jämtland,51.2,218,4258,Above national rate,,40.3
+219,Trelleborg,Skåne,51.3,1926,37565,Above national rate,,40.3
+220,Malmö,Skåne,51.3,15020,292940,Above national rate,,40.3
+221,Nybro,Kalmar,51.3,816,15899,Above national rate,,40.3
+222,Kungsör,Västmanland,51.5,347,6743,Above national rate,,40.3
+223,Osby,Skåne,51.9,534,10287,Above national rate,,40.3
+224,Olofström,Blekinge,51.9,549,10573,Above national rate,,40.3
+225,Surahammar,Västmanland,52.1,403,7732,Above national rate,,40.3
+226,Oxelösund,Södermanland,52.3,504,9635,Above national rate,,40.3
+227,Skara,Västra Götaland,52.4,789,15056,Above national rate,,40.3
+228,Hedemora,Dalarna,53.1,649,12217,Above national rate,,40.3
+229,Hagfors,Värmland,53.1,504,9494,Above national rate,,40.3
+230,Markaryd,Kronoberg,53.3,423,7933,Above national rate,,40.3
+231,Emmaboda,Kalmar,53.4,386,7223,Above national rate,,40.3
+232,Eslöv,Skåne,53.5,1464,27380,Above national rate,,40.3
+233,Ödeshög,Östergötland,53.8,229,4253,Above national rate,,40.3
+234,Hallsberg,Örebro,54.1,684,12644,Above national rate,,40.3
+235,Munkedal,Västra Götaland,54.2,448,8270,Above national rate,,40.3
+236,Lilla Edet,Västra Götaland,54.6,617,11292,Above national rate,,40.3
+237,Älvkarleby,Uppsala,54.9,419,7626,Above national rate,,40.3
+238,Katrineholm,Södermanland,54.9,1487,27076,Above national rate,,40.3
+239,Hässleholm,Skåne,55.6,2309,41556,Above national rate,,40.3
+240,Heby,Uppsala,56.6,647,11434,Above national rate,,40.3
+241,Tomelilla,Skåne,56.8,628,11059,Above national rate,,40.3
+242,Haninge,Stockholm,56.9,4458,78396,Above national rate,,40.3
+243,Lessebo,Kronoberg,57.0,361,6331,Above national rate,,40.3
+244,Hällefors,Örebro,57.1,296,5186,Above national rate,,40.3
+245,Essunga,Västra Götaland,57.3,255,4450,Above national rate,,40.3
+246,Hofors,Gävleborg,57.3,430,7509,Above national rate,,40.3
+247,Bräcke,Jämtland,57.4,283,4927,Above national rate,,40.3
+248,Nynäshamn,Stockholm,57.6,1404,24354,Above national rate,,40.3
+249,Kristinehamn,Värmland,57.7,1121,19427,Above national rate,,40.3
+250,Flen,Södermanland,58.2,716,12300,Above national rate,,40.3
+251,Vingåker,Södermanland,58.7,415,7071,Above national rate,,40.3
+252,Säffle,Värmland,58.8,714,12143,Above national rate,,40.3
+253,Hörby,Skåne,59.0,738,12502,Above national rate,,40.3
+254,Fagersta,Västmanland,59.1,605,10244,Above national rate,,40.3
+255,Tierp,Uppsala,59.2,996,16833,Above national rate,,40.3
+256,Söderhamn,Gävleborg,60.2,1191,19792,Above national rate,,40.3
+257,Hultsfred,Kalmar,60.6,659,10866,Above national rate,,40.3
+258,Eskilstuna,Södermanland,60.8,5125,84251,Above national rate,,40.3
+259,Nordanstig,Gävleborg,61.0,456,7471,Above national rate,,40.3
+260,Degerfors,Örebro,61.1,463,7575,Above national rate,,40.3
+261,Ockelbo,Gävleborg,61.2,291,4757,Above national rate,,40.3
+262,Landskrona,Skåne,61.5,2308,37535,Above national rate,,40.3
+263,Sigtuna,Stockholm,61.5,2514,40853,Above national rate,,40.3
+264,Burlöv,Skåne,61.9,970,15672,Above national rate,,40.3
+265,Vara,Västra Götaland,62.2,806,12958,Above national rate,,40.3
+266,Mellerud,Västra Götaland,62.2,457,7351,Above national rate,,40.3
+267,Haparanda,Norrbotten,62.4,466,7465,Above national rate,,40.3
+268,Södertälje,Stockholm,62.5,5059,80992,Above national rate,,40.3
+269,Storfors,Värmland,62.8,197,3139,Above national rate,,40.3
+270,Kramfors,Västernorrland,63.2,917,14508,Above national rate,,40.3
+271,Munkfors,Värmland,63.2,190,3008,Above national rate,,40.3
+272,Örkelljunga,Skåne,63.5,526,8284,Above national rate,,40.3
+273,Svenljunga,Västra Götaland,63.9,541,8471,Above national rate,,40.3
+274,Gullspång,Västra Götaland,63.9,266,4163,Above national rate,,40.3
+275,Klippan,Skåne,64.0,913,14264,Above national rate,,40.3
+276,Hylte,Halland,64.1,513,8000,Above national rate,,40.3
+277,Töreboda,Västra Götaland,64.4,478,7426,Above national rate,,40.3
+278,Botkyrka,Stockholm,64.8,4858,74928,Above national rate,,40.3
+279,Färgelanda,Västra Götaland,65.9,335,5083,Above national rate,,40.3
+280,Östra Göinge,Skåne,68.3,743,10875,Above national rate,,40.3
+281,Grums,Värmland,71.0,512,7208,Above national rate,,40.3
+282,Norberg,Västmanland,71.6,314,4388,Above national rate,,40.3
+283,Bjuv,Skåne,71.6,891,12445,Above national rate,,40.3
+284,Högsby,Kalmar,71.7,302,4214,Above national rate,,40.3
+285,Åstorp,Skåne,72.5,907,12514,Above national rate,,40.3
+286,Skinnskatteberg,Västmanland,72.7,258,3548,Above national rate,Skinnskatteberg,40.3
+287,Eda,Värmland,74.5,501,6729,Above national rate,Eda,40.3
+288,Filipstad,Värmland,79.6,633,7950,Above national rate,Filipstad,40.3
+289,Perstorp,Skåne,92.0,513,5575,Above national rate,Perstorp,40.3
+290,Ljusnarsberg,Örebro,93.5,344,3678,Above national rate,Ljusnarsberg,40.3

@@ -1,0 +1,57 @@
+---
+title: "Light at 55° to 68° north"
+toc: false
+---
+
+
+::: {.meta}
+Tableau · Python · SMHI open data
+:::
+
+::: {.lead}
+How much light does a year give in Sweden, and how much of it is actual sunshine? I compared four places from Malmö in the south to Kiruna above the Arctic Circle. The daylight can be calculated exactly for every day, using NOAA's solar position formulas with each place's latitude, longitude and the date. The sunshine depends on the weather, so it has to be measured.
+:::
+
+::: {.column-page}
+<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+<tableau-viz id="light-viz" src="https://public.tableau.com/views/LightAcrossSwedishLatitudes2025_17971080023550/Dashboard1" toolbar="hidden" hide-tabs></tableau-viz>
+:::
+
+[Open the visualization in Tableau Public](https://public.tableau.com/views/LightAcrossSwedishLatitudes2025_17971080023550/Dashboard1)
+
+## How to read it
+
+Each ring is one place, and one full turn is the year 2025, starting from 1 January at the top. The gold line is the daylight, the time from sunrise to sunset. The pale line is the sunshine that SMHI's stations measured on the same day. Malmö is the inner ring and Kiruna the outer ring.
+
+## What it shows
+
+Over a full year the four places get almost the same amount of daylight, between 4,500 and 4,600 hours. The north does not get less light, it gets it at a different time. In Kiruna the sun did not set at all for 51 days in summer, and in winter it did not rise for 22 days.
+
+Measured sunshine was 35–44% of the daylight. Umeå had the most sunshine in 2025, 2,000 hours, and Kiruna the least, 1,598 hours. All four places had more sunshine than their 1991–2020 average from the same stations, for example Umeå 2,000 hours against 1,853 hours.
+
+The difference between the locations is the most significant in wintertime. In December Malmö and Stockholm had 34–37 hours of sunshine, Umeå 22 hours and Kiruna none.
+
+## Data and method
+
+- **Daylight** is calculated with the solar position formulas from NOAA, for every day of 2025. I checked the sunrise and sunset times against published tables, and they match within a minute.
+- **Sunshine** is SMHI's hourly sunshine duration from the stations in Lund (for Malmö), Stockholm, Umeå and Kiruna. I summed it to days in Swedish local time. No day of 2025 is missing, and no day has more sunshine than daylight.
+- The visualization is made in Tableau Public. The data preparation is done in Python, and all code is in the [repository](https://github.com/louk-an/data-projects/tree/main/cases/06-light).
+
+::: {.small-label}
+Limitations
+:::
+
+- One station per place. Sunshine can differ between a city centre and a station a few kilometres away.
+- 2025 is one year. Sunshine changes a lot from year to year, so another year would look different.
+- Lund is 17 km from Malmö, so the inner ring uses Malmö's daylight but Lund's sunshine.
+
+::: {.small-label}
+AI log
+:::
+
+::: {.ai-log}
+| What I asked AI | What I kept | What I decided myself, and how I checked it |
+|---|---|---|
+| How to turn my own idea into a data art piece: the lack of daylight in the Nordic winter, a current topic in December | The data sources and what to include: calculated daylight next to SMHI's measured sunshine | I tried Finnish data first, but its open data does not have sunshine for all the places I wanted, so I chose Sweden only. |
+| Write the Python code for the daylight calculation and the SMHI sunshine data | The two CSV files and the checks in the code | Before I used the data, I checked the sunrise and sunset times against published tables (within a minute), that no day of 2025 was missing, and that no day had more sunshine than daylight. |
+:::

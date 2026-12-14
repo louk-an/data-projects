@@ -1,0 +1,123 @@
+---
+title: "Case 7, step 3: Finnish enforcement data, first check"
+---
+
+Working notebook, not part of the website. Files in `data/debt/fi/` (not in git), downloaded on 12 Dec 2026:
+
+- Statistics Finland, StatFin "Debtors in enforcement" (uloa): tables 137z (municipality), 11q7 (age, gender, main activity), 13k1 (national, natural and legal persons). Full tables, json-stat2.
+- StatFin population 31 Dec by municipality and 1-year age (vaerak 11re), 2009–2025, one file per year.
+- StatFin consumer price index, December values 2009–2025, 2005 = 100 (khi 11xs; the 2015 = 100 series starts only in 2015).
+- Statistics Finland municipality borders 2025, 1:1 000 000 (geo.stat.fi, layer tilastointialueet:kunta1000k_2025), GeoJSON in WGS84.
+
+```{python}
+import glob, itertools, json
+import pandas as pd
+from pathlib import Path
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+FI = ROOT / "data" / "debt" / "fi"
+
+def jsonstat(path, codes=False):
+    d = json.load(open(path, encoding="utf-8"))
+    cols = []
+    for k in d["id"]:
+        cat = d["dimension"][k]["category"]
+        keys = sorted(cat["index"], key=cat["index"].get)
+        cols.append([k2 if codes else cat["label"][k2] for k2 in keys])
+    df = pd.DataFrame(list(itertools.product(*cols)), columns=[d["dimension"][k]["label"] for k in d["id"]])
+    df["value"] = d["value"]
+    return df
+
+t137 = jsonstat(FI / "uloa_137z.json"); t137["code"] = jsonstat(FI / "uloa_137z.json", codes=True).iloc[:, 2]
+t11q7 = jsonstat(FI / "uloa_11q7.json")
+t13k1 = jsonstat(FI / "uloa_13k1.json")
+```
+
+## Who is in the municipality table
+
+The municipality table (137z) and the age table (11q7) give the same national totals. They are lower than the natural persons in the national table (13k1), so they cover private persons only, but not all of them.
+
+```{python}
+def debtors(df, **filt):
+    d = df[df.Information == "Amount of debtors"]
+    for col, val in filt.items():
+        d = d[d[col] == val]
+    return d.pivot_table(index="Year", columns="Pendency", values="value")
+
+cmp = pd.concat({
+    "137z whole country": debtors(t137, Area="WHOLE COUNTRY"),
+    "11q7 total": debtors(t11q7, **{"Debtors age": "Total", "Debtors gender": "Total", "Debtors main type of activity": "Total"}),
+    "13k1 natural persons": debtors(t13k1, **{"Type of debtor": "Natural person"}),
+    "13k1 legal persons": debtors(t13k1, **{"Type of debtor": "Legal person"}),
+}, axis=1)
+cmp.loc[["2010", "2018", "2020", "2025"]]
+```
+
+## Missing values
+
+```{python}
+na = pd.concat([t137.assign(t="137z"), t11q7.assign(t="11q7"), t13k1.assign(t="13k1")])
+na = na[na.value.isna()]
+na.groupby(["t", "Information"]).Year.unique()
+```
+
+## Municipality codes in the three sources
+
+```{python}
+geo = json.load(open(FI / "kunta1000k_2025.geojson", encoding="utf-8"))
+pop25 = jsonstat(FI / "pop_11re_2025.json", codes=True)
+sets = {"137z": set(t137[t137.code.str.startswith("KU")].code),
+        "population": set(pop25[pop25.iloc[:, 0].str.startswith("KU")].iloc[:, 0]),
+        "borders": {"KU" + f["properties"]["kunta"] for f in geo["features"]}}
+print({k: len(v) for k, v in sets.items()}, "identical:", sets["137z"] == sets["population"] == sets["borders"])
+```
+
+## Rates per 1,000 adults
+
+```{python}
+parts = []
+for f in sorted(glob.glob(str(FI / "pop_11re_*.json"))):
+    p, c = jsonstat(f), jsonstat(f, codes=True)
+    p["code"], p["agec"] = c.iloc[:, 0], c.iloc[:, 1]
+    parts.append(p)
+pop = pd.concat(parts)
+pop = pop[pop.agec != "SSS"]
+pop["age"] = pop.agec.str.extract(r"(\d+)")[0].astype(int)
+adults = pop[pop.age >= 18].groupby(["code", "Year"]).value.sum().rename("adults")
+everyone = pop.groupby(["code", "Year"]).value.sum().rename("all")
+
+deb = t137[t137.Information == "Amount of debtors"].pivot_table(index=["code", "Year"], columns="Pendency", values="value")
+j = deb.join(adults).join(everyone)
+ku = j[j.index.get_level_values(0).str.startswith("KU")]
+nat = ku.groupby("Year").sum()
+nat["open_per_1000_adults"] = (1000 * nat.Open / nat.adults).round(1)
+nat["total_per_1000_adults"] = (1000 * nat.Total / nat.adults).round(1)
+
+# Statistics Finland's own rate for Helsinki 2025 (Total, all inhabitants) is 94.2
+h = ku.loc[("KU091", "2025")]
+print("Helsinki 2025, own calculation:", round(1000 * h.Total / h["all"], 1))
+nat[["Open", "Total", "adults", "open_per_1000_adults", "total_per_1000_adults"]]
+```
+
+```{python}
+names = t137[["code", "Area"]].drop_duplicates().set_index("code").Area
+k25 = ku.xs("2025", level=1).assign(rate=lambda d: 1000 * d.Open / d.adults).sort_values("rate")
+k25["name"] = k25.index.map(names)
+print("Smallest municipality:", k25.adults.idxmin(), names[k25.adults.idxmin()], int(k25.adults.min()), "adults")
+pd.concat([k25.head(5), k25.tail(5)])[["name", "Open", "adults", "rate"]].round(1)
+```
+
+## Debt amounts and prices
+
+Debt amounts exist only for open matters (closed matters have 0 euros).
+
+```{python}
+debt = t13k1[(t13k1.Information == "Total debt in recovery proceedings, euro")].pivot_table(index="Year", columns=["Type of debtor", "Pendency"], values="value")
+cpi = jsonstat(FI / "cpi_11xs.json")
+cpi["Year"] = cpi.Month.str[:4]
+cpi = cpi.set_index("Year").value
+print("Prices Dec 2025 / Dec 2010:", round(cpi["2025"] / cpi["2010"], 3))
+(debt[("Natural person", "Open")] / 1e9).round(2)
+```

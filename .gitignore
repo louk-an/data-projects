@@ -1,0 +1,16 @@
+data/
+.venv/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Tableau recovery files
+*.twbr
+
+# Working notes and drafts stay on the laptop, not in the repository
+cases/*/METHOD.md
+cases/07-debt/BUILD_GUIDE*
+cases/07-debt/DASHBOARD_*
+cases/07-debt/make_*.py
+cases/07-debt/preview/
+.scratch/

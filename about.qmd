@@ -1,0 +1,10 @@
+---
+title: "About this portfolio"
+toc: false
+---
+
+I am an M.Sc. Operations Management and Control student at Stockholm University. This is my personal portfolio of analytics and data projects. I made it to show what I can do with data, and also how I use AI in my work: each case has an AI log that shows examples of how AI was used for the project.
+
+Some cases are close to my studies and work in banking operations. Others I made because the topic interested me or was fun to build, like the Tableau visualisations. Since this is a personal project, new cases will come when I have new ideas and time.
+
+All data is public, and the code for every case is on [GitHub](https://github.com/louk-an/data-projects).

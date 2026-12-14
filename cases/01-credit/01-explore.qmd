@@ -1,0 +1,154 @@
+---
+title: "Case 1, step 1: load and explore the Lending Club data"
+---
+
+Working notebook, not part of the website. Run each chunk with Ctrl+Enter.
+
+Before you start, download the Lending Club 2007–2018 data from Kaggle ("wordsforthewise/lending-club")
+and put these two files, still compressed, in `data/credit/` (the folder `data/` is never uploaded to GitHub):
+
+- `accepted_2007_to_2018Q4.csv.gz` (about 2.3 million loans, 151 columns)
+- `rejected_2007_to_2018Q4.csv.gz` (about 27.6 million applications, 9 columns)
+
+The first chunk writes Parquet copies to `data/credit/parquet/`. It reads every row to get the column
+types right, so it can take 10–20 minutes. Run it again only if you download the files again.
+
+```{python}
+import sys, pandas as pd, numpy as np
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd()))          # run from cases/01-credit
+from credit import ACCEPTED_CSV, REJECTED_CSV, PQ, connect
+
+import duckdb
+con = duckdb.connect()
+
+if not (PQ / "accepted.parquet").exists():
+    # The last rows of the file are summary lines ("Total amount funded in policy code ..."), with no loan amount.
+    con.sql(f"""
+        COPY (
+            SELECT *, STRPTIME(issue_d, '%b-%Y')::DATE AS issue_date,
+                   YEAR(STRPTIME(issue_d, '%b-%Y'))    AS issue_year
+            FROM read_csv('{ACCEPTED_CSV.as_posix()}', header = true, sample_size = -1,
+                          types = {{'id': 'VARCHAR', 'member_id': 'VARCHAR', 'desc': 'VARCHAR',
+                                    'issue_d': 'VARCHAR', 'earliest_cr_line': 'VARCHAR',
+                                    'last_pymnt_d': 'VARCHAR', 'next_pymnt_d': 'VARCHAR',
+                                    'last_credit_pull_d': 'VARCHAR'}})
+            WHERE loan_amnt IS NOT NULL
+        ) TO '{(PQ / "accepted.parquet").as_posix()}' (FORMAT parquet)
+    """)
+    print("accepted done")
+
+if not (PQ / "rejected.parquet").exists():
+    # Short column names, the DTI as a number ("10.5%" -> 10.5) and the date as a date.
+    con.sql(f"""
+        COPY (
+            SELECT TRY_CAST("Amount Requested" AS DOUBLE)                    AS amount,
+                   CAST("Application Date" AS DATE)                           AS app_date,
+                   YEAR(CAST("Application Date" AS DATE))                     AS app_year,
+                   "Loan Title"                                               AS title,
+                   TRY_CAST("Risk_Score" AS DOUBLE)                           AS risk_score,
+                   TRY_CAST(REPLACE("Debt-To-Income Ratio", '%', '') AS DOUBLE) AS dti,
+                   "Zip Code"                                                 AS zip,
+                   "State"                                                    AS state,
+                   "Employment Length"                                        AS emp_length,
+                   TRY_CAST(TRY_CAST("Policy Code" AS DOUBLE) AS INTEGER)                       AS policy_code
+            FROM read_csv('{REJECTED_CSV.as_posix()}', header = true, all_varchar = true)
+        ) TO '{(PQ / "rejected.parquet").as_posix()}' (FORMAT parquet)
+    """)
+    print("rejected done")
+
+con = connect()
+con.sql("SELECT COUNT(*) AS loans, COUNT(DISTINCT id) AS ids FROM accepted").df()
+```
+
+```{python}
+# Data check 1: the row counts. Kaggle gives about 2,260,700 accepted loans and 27,648,700 rejected applications.
+con.sql("""
+    SELECT (SELECT COUNT(*) FROM accepted) AS accepted,
+           (SELECT COUNT(*) FROM rejected) AS rejected
+""").df()
+```
+
+```{python}
+# Applications, loans and the share accepted, by year.
+by_year = con.sql("""
+    WITH a AS (SELECT issue_year AS year, COUNT(*) AS accepted, SUM(loan_amnt) / 1e6 AS accepted_musd
+               FROM accepted GROUP BY 1),
+         r AS (SELECT app_year AS year, COUNT(*) AS rejected FROM rejected GROUP BY 1)
+    SELECT year, accepted, rejected, ROUND(accepted_musd) AS accepted_musd,
+           ROUND(100.0 * accepted / (accepted + rejected), 1) AS accept_pct
+    FROM a FULL JOIN r USING (year) ORDER BY year
+""").df()
+by_year
+```
+
+```{python}
+# Loan term and final status. Only 36-month loans issued up to 2015 have had time to end by December 2018.
+con.sql("""
+    SELECT TRIM(term) AS term, loan_status, COUNT(*) AS loans
+    FROM accepted GROUP BY ALL ORDER BY term, loans DESC
+""").df()
+```
+
+```{python}
+# Status mix for 36-month loans by issue year: the share still running should be close to zero up to 2015.
+mix = con.sql("""
+    SELECT issue_year, loan_status, COUNT(*) AS loans
+    FROM accepted WHERE TRIM(term) = '36 months'
+    GROUP BY ALL
+""").df().pivot(index="issue_year", columns="loan_status", values="loans").fillna(0)
+(mix.div(mix.sum(axis=1), axis=0) * 100).round(1)
+```
+
+```{python}
+# Fields in both files. The rejected file has only these, so any comparison of all applicants uses them.
+shared = pd.DataFrame([
+    ("amount",      "Amount Requested",      "loan_amnt",              "same meaning"),
+    ("date",        "Application Date",      "issue_d",                "application date vs issue month"),
+    ("risk score",  "Risk_Score",            "fico_range_low / _high", "FICO in the rejected file until about Nov 2013, VantageScore after (to check below)"),
+    ("DTI",         "Debt-To-Income Ratio",  "dti",                    "text with % in the rejected file"),
+    ("state",       "State",                 "addr_state",             "same"),
+    ("zip (3 digits)", "Zip Code",           "zip_code",               "same"),
+    ("employment length", "Employment Length", "emp_length",           "same text categories"),
+    ("loan title",  "Loan Title",            "title / purpose",        "free text, not used"),
+    ("policy code", "Policy Code",           "policy_code",            "0 = outside policy, 1 = inside"),
+], columns=["field", "rejected file", "accepted file", "note"])
+shared
+```
+
+```{python}
+# Data check 2: is the risk score in the rejected file the same scale as FICO in the accepted file?
+# FICO runs 300-850. VantageScore 2.0 runs 501-990. A jump in the maximum or median shows the switch.
+con.sql("""
+    SELECT app_year, COUNT(risk_score) AS with_score, MIN(risk_score) AS min, MEDIAN(risk_score) AS median,
+           MAX(risk_score) AS max, ROUND(100.0 * AVG(CASE WHEN risk_score > 850 THEN 1 ELSE 0 END), 1) AS pct_over_850
+    FROM rejected GROUP BY 1 ORDER BY 1
+""").df()
+```
+
+```{python}
+# The same for accepted loans: FICO at application, by year.
+con.sql("""
+    SELECT issue_year, MIN(fico_range_low) AS min, MEDIAN((fico_range_low + fico_range_high) / 2) AS median,
+           MAX(fico_range_high) AS max
+    FROM accepted GROUP BY 1 ORDER BY 1
+""").df()
+```
+
+```{python}
+# DTI in both files. The rejected file has negative values and very large ones, so they must be capped.
+con.sql("""
+    SELECT 'accepted' AS file, QUANTILE_CONT(dti, [0.01, 0.25, 0.5, 0.75, 0.99]) AS q, MIN(dti) AS min, MAX(dti) AS max FROM accepted
+    UNION ALL
+    SELECT 'rejected', QUANTILE_CONT(dti, [0.01, 0.25, 0.5, 0.75, 0.99]), MIN(dti), MAX(dti) FROM rejected
+""").df()
+```
+
+```{python}
+# Missing values in the fields the model will use, for 36-month loans up to 2015.
+cols = ["fico_range_low", "dti", "annual_inc", "emp_length", "home_ownership", "purpose", "verification_status",
+        "addr_state", "inq_last_6mths", "revol_util", "delinq_2yrs", "pub_rec", "open_acc", "total_acc",
+        "earliest_cr_line", "int_rate", "grade", "installment"]
+sel = ", ".join(f"ROUND(100.0 * AVG(CASE WHEN {c} IS NULL THEN 1 ELSE 0 END), 2) AS {c}" for c in cols)
+con.sql(f"SELECT {sel} FROM accepted WHERE TRIM(term) = '36 months' AND issue_year <= 2015").df().T.rename(columns={0: "pct_missing"})
+```

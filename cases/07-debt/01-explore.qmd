@@ -1,0 +1,188 @@
+---
+title: "Case 7, step 1: Kronofogden debt data and population"
+---
+
+Working notebook, not part of the website.
+
+Sources (in `data/debt/`, not in git):
+
+- Kronofogden, "Skuldsättning privatpersoner 2010-2025.xlsx", sheet `data`: indebted private persons by county, municipality, year, age band and sex, with the debt amount and the number with wage garnishment. From kronofogden.se > Statistik > Statistik om antal skuldsatta.
+- Kronofogden, "Utveckling av skuldbeloppet 2010-2025.xlsx": total debt per year (used as a check).
+- SCB population on 31 December by municipality, single year of age and sex (Statistikdatabasen API v2, table TAB638 for 2010-2024 and TAB5557 for 2025), summed to Kronofogden's age bands.
+
+The Python environment has no Excel package, so the xlsx file is read with a small reader based on the standard library.
+
+```{python}
+import io, json, re, time, zipfile, urllib.request
+import xml.etree.ElementTree as ET
+import pandas as pd
+from pathlib import Path
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+DATA = ROOT / "data" / "debt"
+```
+
+## Read the Kronofogden file
+
+```{python}
+import zipfile, re, xml.etree.ElementTree as ET
+NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+      "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+def col_idx(ref):
+    letters = re.match(r"[A-Z]+", ref).group(); n = 0
+    for ch in letters: n = n * 26 + ord(ch) - 64
+    return n - 1
+def sheets(path):
+    z = zipfile.ZipFile(path)
+    wb = ET.fromstring(z.read("xl/workbook.xml"))
+    rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+    rmap = {r.get("Id"): r.get("Target") for r in rels}
+    out = []
+    for s in wb.find("m:sheets", NS):
+        rid = s.get("{%s}id" % NS["r"])
+        t = rmap[rid].lstrip("/"); t = t if t.startswith("xl/") else "xl/" + t
+        out.append((s.get("name"), t))
+    return out
+def read(path, sheet_target):
+    z = zipfile.ZipFile(path)
+    ss = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS):
+            ss.append("".join(t.text or "" for t in si.iter("{%s}t" % NS["m"])))
+    rows = []
+    for row in ET.fromstring(z.read(sheet_target)).iter("{%s}row" % NS["m"]):
+        vals = {}
+        for c in row.findall("m:c", NS):
+            v = c.find("m:v", NS); t = c.get("t")
+            if t == "inlineStr":
+                val = "".join(x.text or "" for x in c.iter("{%s}t" % NS["m"]))
+            elif v is None: continue
+            elif t == "s": val = ss[int(v.text)]
+            else:
+                try: val = float(v.text)
+                except ValueError: val = v.text
+            vals[col_idx(c.get("r"))] = val
+        if vals:
+            rows.append([vals.get(i) for i in range(max(vals) + 1)])
+    return rows
+
+f = DATA / "skuldsattning_privatpersoner_2010-2025.xlsx"
+rows = read(f, dict(sheets(f))["data"])
+kfm = pd.DataFrame([(r + [None] * 8)[:8] for r in rows[1:]], columns=rows[0]).rename(columns={
+    "Län": "lan", "Kommun": "kommun", "År": "year", "Ålder": "age_band", "Kön": "sex",
+    "Antal skuldsatta": "n", "Skuldbelopp": "debt_sek", "Antal med löneutmätning": "wage_garnishment"})
+kfm["year"] = kfm.year.astype(int)
+kfm["key"] = kfm.kommun.str.upper().str.strip()
+print(len(kfm), "rows,", kfm.year.min(), "-", kfm.year.max(), ",", kfm.key.nunique(), "municipalities incl. ÖVRIGT")
+print(kfm.age_band.unique().tolist())
+```
+
+## Check against Kronofogden's yearly totals
+
+```{python}
+f2 = DATA / "utveckling_skuldbelopp_2010-2025.xlsx"
+t = read(f2, sheets(f2)[0][1])
+years = [int(y) for y in t[3][1:] if y]
+total = dict(zip(years, next(r for r in t if r and r[0] == "Totalt")[1:]))
+check = kfm.groupby("year").debt_sek.sum().to_frame("from_data_sheet")
+check["published_total"] = check.index.map(total)
+check["difference"] = check.from_data_sheet - check.published_total
+check
+```
+
+## Population from SCB
+
+Downloaded once per year and cached in `data/debt/scb_raw/`. Civil status is left out of the query, so SCB sums over it.
+
+```{python}
+RAW = DATA / "scb_raw"; RAW.mkdir(exist_ok=True)
+API = "https://statistikdatabasen.scb.se/api/v2/tables"
+
+def meta(table):
+    return json.loads(urllib.request.urlopen(f"{API}/{table}/metadata?lang=sv", timeout=60).read())
+
+m638 = meta("TAB638")
+regions = [r for r in m638["dimension"]["Region"]["category"]["index"] if len(r) == 4]
+ages = [a for a in m638["dimension"]["Alder"]["category"]["index"] if a != "tot"]
+names = {r: m638["dimension"]["Region"]["category"]["label"][r] for r in regions}
+
+def fetch(year):
+    table = "TAB638" if year <= 2024 else "TAB5557"
+    sel = [{"variableCode": "Region", "valueCodes": regions},
+           {"variableCode": "Alder", "valueCodes": ages if table == "TAB638" else [("100+1" if a == "100+" else a) for a in ages]},
+           {"variableCode": "Kon", "valueCodes": ["1", "2"]},
+           {"variableCode": "ContentsCode", "valueCodes": ["BE0101N1" if table == "TAB638" else "000007ME"]},
+           {"variableCode": "Tid", "valueCodes": [str(year)]}]
+    if table != "TAB638":
+        sel.append({"variableCode": "Civilstand", "valueCodes": ["SC"]})
+    req = urllib.request.Request(f"{API}/{table}/data?lang=sv&outputFormat=csv&outputFormatParams=UseCodes",
+                                 data=json.dumps({"selection": sel}).encode(), headers={"Content-Type": "application/json"})
+    return urllib.request.urlopen(req, timeout=180).read().decode("utf-8-sig")
+
+def band(a):
+    a = 100 if a.startswith("100+") else int(a)
+    for lo, hi, lab in [(0, 17, "0-17 år"), (18, 25, "18-25 år"), (26, 34, "26-34 år"), (35, 44, "35-44 år"),
+                        (45, 54, "45-54 år"), (55, 64, "55-64 år")]:
+        if lo <= a <= hi:
+            return lab
+    return "65+ år"
+
+parts = []
+for year in range(2010, 2026):
+    cache = RAW / f"scb_{year}.csv"
+    if not cache.exists():
+        cache.write_text(fetch(year), encoding="utf-8")
+    d = pd.read_csv(cache, dtype=str)
+    d.columns = [c.lower() for c in d.columns]
+    d = d[["region", "alder", "kon", d.columns[-1]]]
+    d.columns = ["region", "alder", "kon", "pop"]
+    d["pop"] = pd.to_numeric(d["pop"])
+    d["age_band"], d["year"] = d.alder.map(band), year
+    d["sex"] = d.kon.map({"1": "Man", "2": "Kvinna"})
+    parts.append(d.groupby(["region", "year", "age_band", "sex"], as_index=False)["pop"].sum())
+pop = pd.concat(parts)
+pop["key"] = pop.region.map(names).str.upper().str.strip()
+pop.groupby("year")["pop"].sum().tail(3)
+```
+
+## Join and check
+
+`ÖVRIGT` (people with no known address, living abroad, and estates of deceased persons) has no population, so it is kept for national totals but left out of all rates.
+
+```{python}
+df = kfm.merge(pop[["key", "region", "year", "age_band", "sex", "pop"]], on=["key", "year", "age_band", "sex"], how="left")
+print("municipality rows without population:", int(df[(df.key != "ÖVRIGT") & df["pop"].isna()].shape[0]))
+
+# Kronofogden's own share for Karlshamn 2025 (18+, population 1 Nov) is 4.38%
+k = df[(df.key == "KARLSHAMN") & (df.year == 2025) & (df.age_band != "0-17 år")]
+print("Karlshamn 2025, own calculation:", round(k.n.sum() / k["pop"].sum() * 100, 2), "%")
+df.to_csv(DATA / "debt_by_municipality.csv", index=False)  # 4 MB, kept out of git
+```
+
+## First look
+
+```{python}
+adults = df[(df.age_band != "0-17 år") & (df.key != "ÖVRIGT")]
+nat = adults.groupby("year").agg(n=("n", "sum"), pop=("pop", "sum"))
+nat["per_1000_adults"] = (1000 * nat.n / nat["pop"]).round(1)
+nat["persons_incl_ovrigt"] = df.groupby("year").n.sum()
+nat
+```
+
+```{python}
+muni = df[df.key != "ÖVRIGT"]
+by_age = muni.groupby(["year", "age_band"]).agg(n=("n", "sum"), pop=("pop", "sum"), debt=("debt_sek", "sum"))
+by_age["per_1000"] = 1000 * by_age.n / by_age["pop"]
+by_age["avg_debt_ksek"] = by_age.debt / by_age.n / 1000
+print("Per 1,000 inhabitants"); print(by_age.per_1000.unstack().loc[[2010, 2015, 2020, 2025]].round(1))
+print("\nAverage debt per indebted person, thousand SEK (not adjusted for inflation)")
+print(by_age.avg_debt_ksek.unstack().loc[[2010, 2025]].round(0))
+```
+
+```{python}
+m25 = adults[adults.year == 2025].groupby(["lan", "kommun"]).agg(n=("n", "sum"), pop=("pop", "sum"))
+m25["per_1000_adults"] = (1000 * m25.n / m25["pop"]).round(1)
+pd.concat([m25.sort_values("per_1000_adults").head(5), m25.sort_values("per_1000_adults").tail(5)])
+```
