@@ -23,6 +23,7 @@ format:
     theme: [cosmo, styles.scss]
     toc: true
     toc-location: left
+    include-after-body: viz-fit.html     # scales the fixed-size Tableau dashboards to the page width
     include-in-header: noindex.html   # keeps the site out of search engines; people with the link still see it
 
 execute:

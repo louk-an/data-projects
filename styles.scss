@@ -46,4 +46,7 @@ blockquote.pull, .pull { border-left: 2px solid #B45309; padding: .25rem 0 .25re
 main h2 { border-bottom: 0; }
 .figure-box img { max-width: 100%; height: auto; }
 .figure-box .cell-output-display, .figure-box .cell { overflow: visible; margin: 0; }
-tableau-viz { display: block; width: 100%; max-width: 1000px; margin: 1.5rem auto .5rem; }
+// Tableau embeds: the dashboard keeps its fixed size and is scaled down to the page width (see viz-fit.html)
+.viz-frame { margin: 1.5rem auto .5rem; overflow: hidden; max-width: 100%; }
+.viz-scale { transform-origin: top left; }
+tableau-viz { display: block; }

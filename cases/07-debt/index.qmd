@@ -14,9 +14,9 @@ Since I work at a Nordic bank, in a team covering multiple markets, I was intere
 In 2025, 40.4 of every 1,000 adults in Sweden had a debt in enforcement, and 47.7 in Finland. In 2010 the numbers were 45.6 and 48.6. The number of people changed little in both countries, but the debt grew much more. In 2025 prices it was 74% larger in Sweden and 52% larger in Finland than in 2010.
 :::
 
-::: {.column-page}
+::: {.column-screen-inset}
 <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
-<tableau-viz id="debt-viz" src="https://public.tableau.com/views/DebtinenforcementSwedenandFinland20102025/Dashboard1" toolbar="hidden" hide-tabs></tableau-viz>
+<div class="viz-frame" data-w="1200" data-h="1847"><div class="viz-scale"><tableau-viz id="debt-viz" src="https://public.tableau.com/views/DebtinenforcementSwedenandFinland20102025/Dashboard1" toolbar="hidden" hide-tabs></tableau-viz></div></div>
 :::
 
 [Open the visualization in Tableau Public](https://public.tableau.com/views/DebtinenforcementSwedenandFinland20102025/Dashboard1)

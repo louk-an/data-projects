@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-9f74dab1d7260e5c009d55aa915c7361.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-1074e5c32f44af991e59e1472edd2a05.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d4e442c007ec78a7d9dc3643e326ef71.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -287,6 +287,31 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 </main> <!-- /main -->
+<script>
+// Tableau dashboards have a fixed size. Scale each one down to the width of the page, so it is never cut off.
+(function () {
+  function fit() {
+    document.querySelectorAll('.viz-frame').forEach(function (frame) {
+      var viz = frame.querySelector('tableau-viz');
+      var iframe = viz && viz.shadowRoot && viz.shadowRoot.querySelector('iframe');
+      var w = (iframe && parseFloat(iframe.style.width)) || +frame.dataset.w;
+      var h = (iframe && parseFloat(iframe.style.height)) || +frame.dataset.h;
+      var s = Math.min(1, frame.parentElement.clientWidth / w);
+      var inner = frame.firstElementChild;
+      inner.style.width = w + 'px';
+      inner.style.transform = 'scale(' + s + ')';
+      frame.style.width = (w * s) + 'px';
+      frame.style.height = (h * s) + 'px';
+    });
+  }
+  window.addEventListener('resize', fit);
+  document.addEventListener('DOMContentLoaded', function () {
+    fit();
+    document.querySelectorAll('tableau-viz').forEach(function (v) { v.addEventListener('firstinteractive', fit); });
+    var n = 0, t = setInterval(function () { fit(); if (++n > 20) clearInterval(t); }, 500);
+  });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

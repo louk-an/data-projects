@@ -12,9 +12,9 @@ Tableau · Python · SMHI open data
 How much light does a year give in Sweden, and how much of it is actual sunshine? I compared four places from Malmö in the south to Kiruna above the Arctic Circle. The daylight can be calculated exactly for every day, using NOAA's solar position formulas with each place's latitude, longitude and the date. The sunshine depends on the weather, so it has to be measured.
 :::
 
-::: {.column-page}
+::: {.column-screen-inset}
 <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
-<tableau-viz id="light-viz" src="https://public.tableau.com/views/LightAcrossSwedishLatitudes2025_17971080023550/Dashboard1" toolbar="hidden" hide-tabs></tableau-viz>
+<div class="viz-frame" data-w="1000" data-h="1027"><div class="viz-scale"><tableau-viz id="light-viz" src="https://public.tableau.com/views/LightAcrossSwedishLatitudes2025_17971080023550/Dashboard1" toolbar="hidden" hide-tabs></tableau-viz></div></div>
 :::
 
 [Open the visualization in Tableau Public](https://public.tableau.com/views/LightAcrossSwedishLatitudes2025_17971080023550/Dashboard1)

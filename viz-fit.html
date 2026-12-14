@@ -1,0 +1,25 @@
+<script>
+// Tableau dashboards have a fixed size. Scale each one down to the width of the page, so it is never cut off.
+(function () {
+  function fit() {
+    document.querySelectorAll('.viz-frame').forEach(function (frame) {
+      var viz = frame.querySelector('tableau-viz');
+      var iframe = viz && viz.shadowRoot && viz.shadowRoot.querySelector('iframe');
+      var w = (iframe && parseFloat(iframe.style.width)) || +frame.dataset.w;
+      var h = (iframe && parseFloat(iframe.style.height)) || +frame.dataset.h;
+      var s = Math.min(1, frame.parentElement.clientWidth / w);
+      var inner = frame.firstElementChild;
+      inner.style.width = w + 'px';
+      inner.style.transform = 'scale(' + s + ')';
+      frame.style.width = (w * s) + 'px';
+      frame.style.height = (h * s) + 'px';
+    });
+  }
+  window.addEventListener('resize', fit);
+  document.addEventListener('DOMContentLoaded', function () {
+    fit();
+    document.querySelectorAll('tableau-viz').forEach(function (v) { v.addEventListener('firstinteractive', fit); });
+    var n = 0, t = setInterval(function () { fit(); if (++n > 20) clearInterval(t); }, 500);
+  });
+})();
+</script>
