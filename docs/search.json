@@ -7,223 +7,6 @@
     "text": "Data SEC XBRL filings · Methods Financial statement analysis, Monte Carlo · Tools Python · Code"
   },
   {
-    "objectID": "cases/08-supply-chain/index.html#the-data-in-brief",
-    "href": "cases/08-supply-chain/index.html#the-data-in-brief",
-    "title": "Cash tied up in the supply chain during the chip shortage",
-    "section": "The data in brief",
-    "text": "The data in brief\n\n\n21–37 days more inventory at four companies, 2020–22\n\n\nEUR 0.9 bn released by Philips since 2022\n\n\n147 days STMicro inventory, 2025\n\n\n16 days extra stock in a simulated demand drop\n\n\nThe six companies are ABB, Autoliv, Ericsson, Nokia, Philips and STMicroelectronics. All of them file annual reports with the US SEC, which publishes the numbers in a machine-readable form (XBRL). For each company and year I took inventory, trade receivables, trade payables, revenue and cost of sales. I used the numbers as they were first reported in each year’s own annual report.\nFrom these I calculated four measures. Days of inventory (DIO) is inventory divided by cost of sales, times 365. Days of sales outstanding (DSO) is the same for trade receivables against revenue, and days of payables (DPO) for trade payables against cost of sales. The cash conversion cycle is CCC = DIO + DSO − DPO. It tells how many days the money is tied up between paying the supplier and being paid by the customer."
-  },
-  {
-    "objectID": "cases/08-supply-chain/index.html#inventory-before-during-and-after-the-shortage",
-    "href": "cases/08-supply-chain/index.html#inventory-before-during-and-after-the-shortage",
-    "title": "Cash tied up in the supply chain during the chip shortage",
-    "section": "Inventory before, during and after the shortage",
-    "text": "Inventory before, during and after the shortage\n\n\nFig. 1 Four of six companies built up inventory in 2021–22. Days at year end, 2017–2025, shortage years shaded\n\n\n\nAt Philips and Ericsson the inventory days moved the cash conversion cycle up and down with them. At Autoliv the cycle fell from 73 days in 2017 to 33 in 2025, mostly because it paid its suppliers later (see below).\nTo put the days into money, I multiplied them by one day of cost of sales in 2025. One day of inventory is about EUR 27 million for Philips and SEK 340 million for Ericsson. Philips’ release of 32 days since 2022 is therefore worth about EUR 0.9 billion, and Ericsson’s 37 days about SEK 12.5 billion. For Nokia the 9 days are about EUR 0.3 billion. ABB’s data ends in 2023, when its inventory days were still near the peak."
-  },
-  {
-    "objectID": "cases/08-supply-chain/index.html#inventory-against-sales",
-    "href": "cases/08-supply-chain/index.html#inventory-against-sales",
-    "title": "Cash tied up in the supply chain during the chip shortage",
-    "section": "Inventory against sales",
-    "text": "Inventory against sales\nIn a supply chain, orders and stock often swing more than the demand behind them. This is called the bullwhip effect. To check it, I compared how much inventory and revenue changed from year to year in 2019–2024. At Ericsson the inventory changed three times as much as the revenue, and at Nokia 2.3 times. STMicroelectronics was the only company where revenue changed more than inventory.\n\n\nFig. 2 Inventory changed more than revenue at five of six companies. Standard deviation of the yearly change, %, 2019–2024"
-  },
-  {
-    "objectID": "cases/08-supply-chain/index.html#customers-and-suppliers",
-    "href": "cases/08-supply-chain/index.html#customers-and-suppliers",
-    "title": "Cash tied up in the supply chain during the chip shortage",
-    "section": "Customers and suppliers",
-    "text": "Customers and suppliers\nThe difference between DPO and DSO shows who waits for the money. When DPO is higher, suppliers wait longer to be paid than the company waits for its customers. Autoliv changed the most. Its payable days went from 49 in 2019 to 84 in 2025, while its customer days stayed around 70. Philips went from 80 to 68 customer days, so it is now paid 12 days faster than in 2019.\n\n\nFig. 3 Autoliv moved furthest towards being financed by its suppliers. Customer days and supplier days, 2019 (circle) to the latest year (arrow)"
-  },
-  {
-    "objectID": "cases/08-supply-chain/index.html#a-simulated-drop-in-demand",
-    "href": "cases/08-supply-chain/index.html#a-simulated-drop-in-demand",
-    "title": "Cash tied up in the supply chain during the chip shortage",
-    "section": "A simulated drop in demand",
-    "text": "A simulated drop in demand\nI also wanted to know how much extra stock a normal demand drop would leave behind, to compare with what the companies really did. I ran a small Monte Carlo simulation with 10,000 runs. Demand falls by 10–20%, most likely 15%. Purchases for one lead time are already ordered and cannot be cancelled. The lead time is 60–180 days, most likely 90, as lead times were long in 2021–22. Everything that was ordered arrives, and the part that is not needed stays in stock.\nIn the middle case this leaves 16 extra days of inventory, and 25 days in the worst 5% of the runs. Because the result is in days, it is the same for every company. In money it is, for example, about EUR 0.4 billion for Philips and SEK 5.4 billion for Ericsson in the middle case.\n\n\nFig. 4 A 10–20% drop in demand leaves about 16 extra days of inventory. 10,000 simulated runs\n\n\n\nThe build-ups at Philips (37 days) and Ericsson (32 days) were larger than even the worst 5% of the runs. I read them as at least partly chosen, and not only as the result of falling demand.\nHolding extra stock is not always a mistake. If one missing component can stop a whole delivery, it can be cheaper to keep some extra stock than to lose the sale. This is the trade-off between lean operations and buffer stock, which has been one of the topics in my operations strategy studies. However, when the shortage is over, the extra stock should be turned back into cash, and the six companies have done this at very different speeds."
-  },
-  {
-    "objectID": "cases/08-supply-chain/index.html#whats-new-here",
-    "href": "cases/08-supply-chain/index.html#whats-new-here",
-    "title": "Cash tied up in the supply chain during the chip shortage",
-    "section": "What’s new here",
-    "text": "What’s new here\nMost public comparisons of these companies look at margins. This case looks at how much cash is tied up in their operations before, during and after the shortage, and who in the chain carried it."
-  },
-  {
-    "objectID": "cases/06-light/index.html",
-    "href": "cases/06-light/index.html",
-    "title": "Light at 55° to 68° north",
-    "section": "",
-    "text": "Data SMHI open data, NOAA solar formulas · Tools Python, Tableau Public · Code"
-  },
-  {
-    "objectID": "cases/06-light/index.html#how-to-read-it",
-    "href": "cases/06-light/index.html#how-to-read-it",
-    "title": "Light at 55° to 68° north",
-    "section": "How to read it",
-    "text": "How to read it\nEach ring is one place, and one full turn is the year 2025, starting from 1 January at the top. The gold line is the daylight, the time from sunrise to sunset. The pale line is the sunshine that SMHI’s stations measured on the same day. Malmö is the inner ring and Kiruna the outer ring."
-  },
-  {
-    "objectID": "cases/06-light/index.html#what-it-shows",
-    "href": "cases/06-light/index.html#what-it-shows",
-    "title": "Light at 55° to 68° north",
-    "section": "What it shows",
-    "text": "What it shows\nOver a full year the four places get almost the same amount of daylight, between 4,500 and 4,600 hours. The north does not get less light, it gets it at a different time. In Kiruna the sun did not set at all for 51 days in summer, and in winter it did not rise for 22 days.\nMeasured sunshine was 35–44% of the daylight. Umeå had the most sunshine in 2025, 2,000 hours, and Kiruna the least, 1,598 hours. All four places had more sunshine than their 1991–2020 average from the same stations, for example Umeå 2,000 hours against 1,853 hours.\nThe difference between the locations is the most significant in wintertime. In December Malmö and Stockholm had 34–37 hours of sunshine, Umeå 22 hours and Kiruna none."
-  },
-  {
-    "objectID": "cases/06-light/index.html#data-and-method",
-    "href": "cases/06-light/index.html#data-and-method",
-    "title": "Light at 55° to 68° north",
-    "section": "Data and method",
-    "text": "Data and method\n\nDaylight is calculated with the solar position formulas from NOAA, for every day of 2025. I checked the sunrise and sunset times against published tables, and they match within a minute.\nSunshine is SMHI’s hourly sunshine duration from the stations in Lund (for Malmö), Stockholm, Umeå and Kiruna. I summed it to days in Swedish local time. No day of 2025 is missing, and no day has more sunshine than daylight."
-  },
-  {
-    "objectID": "cases/01-credit/index.html",
-    "href": "cases/01-credit/index.html",
-    "title": "Underwriting policy lab",
-    "section": "",
-    "text": "Data Lending Club, 620,844 loans · Methods Scorecard, Vasicek, IFRS 9 · Tools Python, DuckDB · Code"
-  },
-  {
-    "objectID": "cases/01-credit/index.html#how-the-idea-came-about",
-    "href": "cases/01-credit/index.html#how-the-idea-came-about",
-    "title": "Underwriting policy lab",
-    "section": "How the idea came about",
-    "text": "How the idea came about\nMost public work on the Lending Club data tries to predict default as accurately as possible. In my work the prediction is only the start. The question is what to do with it: which applications to approve, how much a wrong assumption costs, and how much money to set aside. So I built a simple and explainable model, and put the work into the decisions that follow from it."
-  },
-  {
-    "objectID": "cases/01-credit/index.html#the-data-in-brief",
-    "href": "cases/01-credit/index.html#the-data-in-brief",
-    "title": "Underwriting policy lab",
-    "section": "The data in brief",
-    "text": "The data in brief\n\n\n620,844 loans with a known outcome\n\n\n14.5% defaulted, 2014–2015 loans\n\n\n85% of approved loans worth approving at 3% funding\n\n\n12.8% loss in a 1-in-1,000 year\n\n\nLending Club was an American lender for personal loans. Its data for 2007–2018 is public on Kaggle under a CC0 licence: 2,260,668 issued loans with 151 fields, and 27,648,741 rejected applications with only 9 fields. I used the 36-month loans issued 2007–2015, because all of them have ended, so I know if they were paid back. A loan counts as a default if it was charged off, or if it was more than 30 days late at the end of its term. 12.6% of the loans from 2007–2013 and 14.5% of the loans from 2014–2015 defaulted.\nThe model learns from the loans of 2007–2013 and is tested on 2014–2015, so the test is on years the model has not seen. It uses only facts from the application, such as the credit score (FICO), income, debt-to-income ratio and the number of recent credit inquiries. I left out every field that is recorded after the loan was issued, for example payments and later credit scores, because they would tell the model the answer."
-  },
-  {
-    "objectID": "cases/01-credit/index.html#what-i-assumed-and-how-i-worked",
-    "href": "cases/01-credit/index.html#what-i-assumed-and-how-i-worked",
-    "title": "Underwriting policy lab",
-    "section": "What I assumed and how I worked",
-    "text": "What I assumed and how I worked\nThe model is a scorecard, the common type in consumer credit. Each field is cut into groups, each group gets points, and the sum of the points gives the probability of default (PD). On the test years the model has an AUC of 0.64. Lending Club’s own grade reaches 0.67 on the same loans, but it also uses information that is not in the public data, so I used it only as a comparison.\nFor each loan I calculated the expected profit: the interest, minus the expected credit loss, the funding cost and the operating cost. Interest and funding run only while the loan is alive. Many borrowers pay back early (65% of the repaid loans ended before month 36), and defaults come on average after 20 months, so I used the payoff and default months seen in the data. When a loan defaults, 90% of the remaining balance is lost on average. The other assumptions are a 3% yearly funding cost, a 1% yearly servicing cost and 150 USD per loan."
-  },
-  {
-    "objectID": "cases/01-credit/index.html#what-i-found",
-    "href": "cases/01-credit/index.html#what-i-found",
-    "title": "Underwriting policy lab",
-    "section": "What I found",
-    "text": "What I found\n\nThe cut-off\nI sorted the 2014–2015 loans from the lowest to the highest PD and added them one by one. The total expected profit is highest when I approve 85% of them, up to a PD of 22%. With what really happened to the loans, the best point is 78% at a PD of 20%. The model expects more profit than the loans really gave in the middle of the book, about 40–80 USD per loan. In the middle of the book the real interest was about 2% lower than the model expected, and the real losses about 2% higher. Each difference is small, but together they are about 60 USD per loan, which explains the gap. The profit is a small difference between two large numbers, so small errors in interest and losses move it a lot.\n\n\nFig. 1 The expected profit is highest at 85% approval, what really happened at 78%. Total profit when the 2014–2015 loans are approved from the lowest PD up, million USD\n\n\n\n\n\n\n\n\n\n\n\n\n\nA higher funding cost\nAt a 5% funding cost, no cut-off on PD makes money when the loss on default is 80% or more. The reason is that the safest loans have the lowest interest rates. The tenth of loans with the lowest PD pays 7.7% interest on average and loses about 200 USD per loan. Still, 27% of the loans have a positive expected profit at 5%, but they are spread across the PD range. In that situation the cut-off has to look at the price and the risk together.\n\n\nThe applicants the model never saw\nA lender only learns from the loans it approved. To show what this does, I pretended that Lending Club had approved only borrowers with a FICO score of 700 or more in 2007–2013. A model trained on those loans predicts 11.6% default for the 2014–2015 borrowers under 700. In reality 17.2% defaulted. In the 660s the model is 38% too low. A model trained on all loans predicts 16.3% for the same group.\n\n\nFig. 2 A model trained only on FICO 700+ predicts too few defaults below 700. Default rate of the 2014–2015 loans by FICO score, %\n\n\n\n\n\n\n\n\n\n\n\n\n\nA bad year and the provision\nThe Vasicek model, which is also behind the Basel capital rules, turns a normal PD into the PD in a bad year. For the 2014–2015 book the expected one-year loss is 3.0% of the amount lent. In a 1-in-10 year it is 5.3%, and in a 1-in-1,000 year 12.8%. For the 529,363 loans still open at the end of 2018 (4.0 billion USD), the IFRS 9 provision is 4.8% of the balance. If every loan had a lifetime provision, it would be 6.2%. In a 1-in-10 year the provision with the normal stages would rise to 6.7%. Most of the stage 2 provision comes from 11,303 loans more than 30 days late. Of the loans that were late at some point and have ended, 88% defaulted.\n\n\nFig. 3 Stage 2 is 4% of the balance but 39% of the provision. IFRS 9 provision by stage, loans open on 31 December 2018"
-  },
-  {
-    "objectID": "cases/01-credit/index.html#what-i-cannot-tell-from-the-data",
-    "href": "cases/01-credit/index.html#what-i-cannot-tell-from-the-data",
-    "title": "Underwriting policy lab",
-    "section": "What I cannot tell from the data",
-    "text": "What I cannot tell from the data\n\nRejected applicants: 591,448 of the 1.38 million rejected applicants in 2007–2013 are outside anything the model has seen: a FICO score under 612, a debt-to-income ratio over 35% or a loan over 35,000 USD. I counted them, but did not price them. For the rest, the answer depends completely on one assumption. If their PD is what the model says, 89% of them would pass my cut-off. If it is twice that, none would. So the data cannot tell whether Lending Club rejected too many people.\nThe correlation in a bad year: from the default rates of 28 quarterly groups of loans, the correlation is only 1.2%, much lower than the 3–16% in the Basel rules. The loans were issued in 2008–2015, mostly a calm period, so I used the Basel values.\nLate loans: the 88% comes from loans with a late fee or a default. Late loans without a fee are missed, and loans 31 or more days late are worse than loans 15 days late. The two errors pull in opposite directions.\nThe data shows what happened to loans in the United States in 2007–2018. It does not say how the same rules would work for another lender or in another country."
-  },
-  {
-    "objectID": "cases/01-credit/index.html#whats-new-here",
-    "href": "cases/01-credit/index.html#whats-new-here",
-    "title": "Underwriting policy lab",
-    "section": "What’s new here",
-    "text": "What’s new here\nIn this case the PD model is only the starting point. The work goes into the lending decision itself: the cut-off from loan economics, how it breaks when the funding cost rises, the bias from only seeing approved loans, and the loss and provision the approved book needs."
-  },
-  {
-    "objectID": "cases/01-credit/index.html#how-it-was-built",
-    "href": "cases/01-credit/index.html#how-it-was-built",
-    "title": "Underwriting policy lab",
-    "section": "How it was built",
-    "text": "How it was built\nThe data is loaded and checked in Python with DuckDB. The notebooks are in this order: exploring the data, the default rule and the split, the scorecard, the cut-off, the selection bias, and the stress test with IFRS 9. Every assumption is a parameter at the top of a notebook, so it can be changed and run again. All code is in the repository, so every number on this page can be checked.\nNotebooks: 01-explore · 02-clean · 03-pd-model · 04-cutoff · 05-selection-bias · 06-stress-ifrs9"
-  },
-  {
-    "objectID": "cases/02-trade/index.html",
-    "href": "cases/02-trade/index.html",
-    "title": "Where Finnish-Swedish trade falls short of its potential",
-    "section": "",
-    "text": "Data CEPII BACI and Gravity · Methods Gravity model (PPML), bootstrap · Tools Python, SQL · Code"
-  },
-  {
-    "objectID": "cases/02-trade/index.html#how-the-idea-came-about",
-    "href": "cases/02-trade/index.html#how-the-idea-came-about",
-    "title": "Where Finnish-Swedish trade falls short of its potential",
-    "section": "How the idea came about",
-    "text": "How the idea came about\nFinland and Sweden are neighbours, both are in the EU and Swedish is even an official language in Finland. On paper they seem to be a perfect fit for trade. So I went through the official statistics to find out more.\nCEPII is a French research centre for international economics. BACI is built from the UN Comtrade data, where CEPII matches what each country reports as exports with what the other country reports as imports. It has the trade between every pair of countries in the world, product by product and year by year (I used version V202601). The CEPII Gravity database (V202211) has the factors that usually explain trade, like distance, shared border, language, EU membership and trade agreements.\nI started by exploring the dataset. I checked what Finland sells to Sweden and how big Finland’s share is in what Sweden buys, and I ran many small tests together with AI to understand what the data can do. Sweden imports paper and fish for about the same amount, around 1.8 and 2 billion USD a year (2022–2024 averages). Finland’s share of the paper is 17%, but of the fish less than 1%. The paper share is expected, as Finland has a large paper industry. For fish it was not clear to me whether the share is low or normal for a neighbouring country. To answer this, I built a model that estimates how much Finland should sell to Sweden in each product group, and compared it with the actual numbers."
-  },
-  {
-    "objectID": "cases/02-trade/index.html#the-data-in-brief",
-    "href": "cases/02-trade/index.html#the-data-in-brief",
-    "title": "Where Finnish-Swedish trade falls short of its potential",
-    "section": "The data in brief",
-    "text": "The data in brief\n\n\n96 product groups\n\n\n12 of them below the model\n\n\n145 M USD wood gap per year\n\n\n0.04 back-test correlation\n\n\nI used trade from 2017 to 2024 in the 96 main product groups of the HS system (HS2 chapters). For the model I paired 217 exporting countries with 31 European buyers, the EU plus Norway, the UK, Switzerland and Iceland. This gives 611,661 combinations, and in half of them (51.6%) there was no trade at all.\nBefore the model I did two checks. BACI only lists trade that is above zero, so I added the missing pairs back with the value zero. Without this step the model would only see the pairs that do trade, and miss all the pairs that could trade but do not. I also checked how complete the Finland–Sweden data is. In each year Finland sold Sweden nothing in only 0–2 of the 96 product groups, so the comparison is built on almost full data."
-  },
-  {
-    "objectID": "cases/02-trade/index.html#what-i-assumed-and-how-i-worked",
-    "href": "cases/02-trade/index.html#what-i-assumed-and-how-i-worked",
-    "title": "Where Finnish-Swedish trade falls short of its potential",
-    "section": "What I assumed and how I worked",
-    "text": "What I assumed and how I worked\nI made a few assumptions. The same type of model works for every product group, but each group gets its own fit. I used the average of 2022–2024, so that one big deal, for example a single ship order, does not decide the result. And I kept all values in US dollars like BACI reports them. Finland uses euros and Sweden kronor, so part of the changes over time are only currency movements. I did not correct for that.\nThe model is called a gravity model, and the idea is the same as gravity between two planets. Two countries trade more when they are bigger and less when they are further away. In my version “big” means how much the exporter sells of the product to the whole world, and how much the buyer imports of it. A shared border, a common language, both being in the EU and a trade agreement all add to the trade.\n\n\\[X_{ij} = G \\cdot \\frac{S_i^{a} \\, D_j^{b}}{\\text{dist}_{ij}^{c}} \\cdot e^{\\text{ties}_{ij}}\\]\n\nThe common way to fit this is to take logarithms and run a normal regression. I learned that this has two problems. First, the logarithm of zero does not exist, so every pair with no trade is dropped, and that was half of my data. The second problem is less obvious. A regression on logarithms gets the average wrong when the numbers are noisy. If one flow is 1 and another is 100, the “log average” is 10, but the real average is 50.5. Small countries far away are much more noisy than big neighbours, so the error grows with distance and bends the result.\n\n\nPPML\nPPML (Poisson pseudo maximum likelihood) is a way to fit the model that keeps the zero trade flows, instead of throwing them away when taking logarithms.\nSo I used PPML instead (Santos Silva and Tenreyro, 2006). It works on the trade values directly, so the zeros stay in and the problem with the log average does not appear.\nI fitted both methods to compare. The log method said distance matters much more. For wood it was −1.29 against −0.66 with PPML, and it was the same pattern in almost every product group (median −0.81 against −0.54). In practice, for wood, if a country is twice as far away, the log method expects 59% less trade and PPML 37% less. For my question this is important. Finland is right next to Sweden, so a model that exaggerates distance also exaggerates how much Finland should sell, and then it shows gaps that do not really exist."
-  },
-  {
-    "objectID": "cases/02-trade/index.html#the-model-and-what-it-found",
-    "href": "cases/02-trade/index.html#the-model-and-what-it-found",
-    "title": "Where Finnish-Swedish trade falls short of its potential",
-    "section": "The model and what it found",
-    "text": "The model and what it found\nFor every product group the model predicts what Finland should sell Sweden, and I compared it with what Finland really sells. Three of the gaps are both large and certain:\n\n\nFig. 1 Predicted vs. actual Finnish exports to Sweden, M USD per year, 2022–2024\n\n\n\n\n\n\n\n\n\n\n\nWood pulp is also below the model, by 13 million USD, but this gap is uncertain (see below). The other eight groups below the model are all under 7 million USD. The remaining 84 groups sell more than expected, and mineral fuels, iron and steel, machinery and vehicles are far above.\nI do not think the three gaps mean the same thing. For two of them the data gives a clear reason. Finnish nickel mainly goes to China (19%), Norway (16%) and the Netherlands (12%), and Sweden is only number ten with about 3%, so Sweden is not a main buyer. In fish, Norway stands for 79% of Sweden’s imports and 68% of Finland’s, so Finland competes with Norwegian salmon in both markets. For wood I only have a guess. Many companies in the forest industry probably have ownership on both sides of the border, so part of the trade may not show in these numbers, and Sweden has a lot of forest itself. I did not test this.\nThen I wanted to know how much I can trust this. First I refitted every model 200 times, each time with a random mix of the exporting countries. Wood, nickel and fish were below the prediction every time, so I am quite sure the gaps are real. But the size moves a lot. For wood, the middle 90% of the runs predicted between about 330 and 1,450 million USD, so I trust the direction, not the exact number. Wood pulp was below in 92% of the runs, but its lowest predictions were already under the real value, so I did not count it as a clear gap.\nSecond, I checked if gaps like this close over time. I fitted the same model on 2017–2019 and looked if the groups that were below potential then had won share in Sweden by 2022–2024. By share I mean Finland’s part of everything Sweden imports in that group. In Fig. 2, the groups on the right side were below potential, and the groups above the line won share.\n\n\nFig. 2 Did the groups below potential in 2017–2019 catch up by 2022–2024?\n\n\n\nMostly they had not. Of the 14 groups that were below potential, 7 won share and 7 lost share. The rank correlation was 0.04, which is basically zero. Wood and fish stayed about the same, and nickel lost share.\n\nMost of the gaps from 2017–2019 had not closed by 2022–2024."
-  },
-  {
-    "objectID": "cases/02-trade/index.html#what-it-means-and-what-it-does-not",
-    "href": "cases/02-trade/index.html#what-it-means-and-what-it-does-not",
-    "title": "Where Finnish-Swedish trade falls short of its potential",
-    "section": "What it means, and what it does not",
-    "text": "What it means, and what it does not\nThe model finds gaps that are statistically clear. The back-test shows, however, that a gap does not predict growth. Because of this, I would not say that Finland could sell 145 million USD more wood to Sweden. A better use of the results is as a list of product groups to look into, for example by talking with companies in those industries.\n\nLimitations\n\n\nHS2 groups are broad. “Wood” mixes logs, sawn timber and plywood. Next I would do the same on a more detailed level (HS4).\nNewer gravity research uses country fixed effects instead of supply and demand totals like I did. That would be a good check.\nAll values are in USD, so exchange rates affect the comparison over time.\nThe gravity data ends in 2021, so I used 2021 also for 2022–2024.\nIn the test runs the predictions were mostly higher than in my main model. This probably means a few big exporting countries have a strong effect on the fit. I would check which ones before using the numbers for anything bigger.\nThe reasons I give for each gap come from looking at the data, not from the model itself.\n\nAll the code is in the repository, so every number on this page can be checked and run again.\n\nAI log\n\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nSuggest a fitting model for analysing the trade between Sweden and Finland\nThe gravity model and PPML\nI fitted both PPML and the usual log regression and compared them myself. The log regression said distance matters much more (wood −1.29 against −0.66 with PPML), and I saw that this comes from dropping the zero trade flows. Because Finland is right next to Sweden, I chose PPML, so the model does not show gaps that are not real.\n\n\nConvert the trade data from CSV to a faster file format (Parquet)\nThe conversion notebook\nI noticed that my first queries on the 8 years of trade data were slow, and came up with the idea to convert the files first. I ran the conversion once on my laptop, and after that the queries took seconds instead of minutes, so I could test many more ideas in the same time.\n\n\nRun the notebooks on my laptop and report the results\nThe numbers in the results\nI checked them against my own run in Positron."
-  },
-  {
-    "objectID": "cases/07-debt/index.html",
-    "href": "cases/07-debt/index.html",
-    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
-    "section": "",
-    "text": "Data Kronofogden, Statistics Finland, SCB · Methods Choropleth, small multiples · Tools Python, Tableau Public · Code"
-  },
-  {
-    "objectID": "cases/07-debt/index.html#how-to-read-it",
-    "href": "cases/07-debt/index.html#how-to-read-it",
-    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
-    "section": "How to read it",
-    "text": "How to read it\nEvery municipality is shaded by how many adults in 1,000 had a debt in enforcement at the end of the year. The scale is the same for both countries and all years, so a shade means the same number everywhere. The slider changes the year of the big map and the two numbers beside it. The strip under the map shows all 16 years at once, and a click on one of the small maps shows that year above. The two charts at the bottom show the national rate, and the debt against the number of people, with 2010 as 100."
-  },
-  {
-    "objectID": "cases/07-debt/index.html#the-data-in-brief",
-    "href": "cases/07-debt/index.html#the-data-in-brief",
-    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
-    "section": "The data in brief",
-    "text": "The data in brief\n\n\n598 municipalities, 290 in Sweden and 308 in Finland\n\n\n16 years, 2010–2025\n\n\n40.4 / 47.7 adults with debt per 1,000 in 2025, Sweden / Finland\n\n\n\nSweden. Kronofogden’s yearly statistics on private persons with debts at the end of the year, by municipality, age and gender. I checked that the amounts add up to Kronofogden’s published totals, and they do for all 16 years.\nFinland. Statistics Finland’s tables on debtors in enforcement (StatFin, tables 137z and 13k1). I used the people whose enforcement matter was still open at the end of the year, because this is the closest match to the Swedish count.\nPopulation. SCB and Statistics Finland, adults (18 and over) living in each municipality on 31 December.\nPrices. Each country’s own consumer price index for December. Prices rose 36% in Sweden and 32% in Finland from 2010 to 2025.\nBorders. SCB’s RegSO areas for 2025, which I joined into municipalities, and Statistics Finland’s municipality borders for 2025."
-  },
-  {
-    "objectID": "cases/07-debt/index.html#what-it-shows",
-    "href": "cases/07-debt/index.html#what-it-shows",
-    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
-    "section": "What it shows",
-    "text": "What it shows\nIn Sweden the rate went down from 45.6 in 2010 to 36.8 in 2021 and 2022, and then up again to 40.4 in 2025. In Finland it stayed between 46 and 51 until 2017, jumped to 59.6 in 2018, and came back to 47.7 in 2025.\nThe debt grew more than the number of people. In Sweden the number of people with debt was 6% higher in 2025 than in 2010, but the debt in 2025 prices was 74% higher, from 88 to 154 billion kronor. Most of this came after 2022. In Finland the number of people was 10% higher and the debt in 2025 prices 52% higher, from 4.4 to 6.7 billion euros.\nThe differences inside each country are larger than the difference between them. In Sweden the lowest rate in 2025 was in Lomma, 8.7 per 1,000 adults, and the highest in Ljusnarsberg, 93.5. In Finland the lowest among municipalities with at least 1,000 adults was Luoto, 18.3, and the highest Tuusniemi, 79.6. Utsjoki was even higher, 97.3, but it has fewer than 1,000 adults."
-  },
-  {
-    "objectID": "cases/07-debt/index.html#whats-new-here",
-    "href": "cases/07-debt/index.html#whats-new-here",
-    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
-    "section": "What’s new here",
-    "text": "What’s new here\nThe two countries’ enforcement statistics on one map, by municipality and on the same scale, for 16 years."
-  },
-  {
-    "objectID": "cases/07-debt/index.html#what-to-keep-in-mind",
-    "href": "cases/07-debt/index.html#what-to-keep-in-mind",
-    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
-    "section": "What to keep in mind",
-    "text": "What to keep in mind\n\nThe registers are not the same. Sweden counts debts at Kronofogden at the end of the year. Finland counts matters that are still open. In Finland a matter closes when it is paid or when the bailiff finds no means to pay. The levels are close in definition, not identical.\nFinland 2018. In 2018 the number of people with an open enforcement matter in Finland jumps, and so does the debt, which then stays at the higher level. The total number of people with any debt in enforcement rises much less, so the jump is mainly in matters that were still open at the end of the year. This could come from a change in how matters are recorded or closed, but the statistics do not give the reason.\nFinland 2020. No euro amount was published for this year, so the debt line has a gap.\nSmall municipalities. In 2025, 23 Finnish municipalities had fewer than 1,000 adults, ten of which are in Åland. In these municipalities, even a small change in the number of debtors can change the rate considerably, so their rates should be read with caution.\nPeople under 18. I count debtors of all ages, divided by the adults. People under 18 are a very small part of the debtors. In Finland in 2025, 357 of the 221,780 were aged 0–14.\nNot everyone is on the map. Some debtors are counted in the national totals but not in any municipality, so the map shows slightly fewer people than the national figures. In Sweden, these are people with no known address, people living abroad and estates of deceased persons. In Finland, the national table has 241,056 people with open matters in 2025, but the municipalities add up to 221,780, so about 19,000 people (8%) are not on the map. The statistics do not say who they are, and I have not found the reason yet.\nThe rates show where people with debt are located, but not the reason why."
-  },
-  {
-    "objectID": "cases/07-debt/index.html#how-it-was-built",
-    "href": "cases/07-debt/index.html#how-it-was-built",
-    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
-    "section": "How it was built",
-    "text": "How it was built\nI downloaded the data and prepared it in Python: checks against the published totals, the rates per 1,000 adults, the price adjustment and the borders. I then created the visualization in Tableau Public, first building the separate worksheets and then combining them into one dashboard. All code is in the repository, so every number on this page can be checked and run again.\nNotebooks: 01-explore · 02-tableau-data · 03-finland-data · 04-map-shapes · 05-comparison-data"
-  },
-  {
     "objectID": "cases/08-supply-chain/index.html#in-short",
     "href": "cases/08-supply-chain/index.html#in-short",
     "title": "Cash tied up in the supply chain during the chip shortage",
@@ -266,6 +49,13 @@
     "text": "Limitations\n\nI first planned ABB, Autoliv, Ericsson, Nokia and Philips, and all five had the needed data. I added STMicroelectronics to have one chip maker. ABB stopped filing with the SEC after its 2023 annual report, so its series ends there.\nEricsson, Nokia and Philips report under IFRS, the other three under US GAAP. The lines are close but not identical. For Nokia the receivables and payables, and for ABB the receivables, also include some other items.\nIFRS 15 in 2018 moved part of the receivables to contract assets, so DSO before 2018 is not fully comparable. The SEC data for IFRS companies starts in 2017.\nAll numbers are snapshots at year end. A company can look better on 31 December than during the year.\nEach company is in its own currency (SEK, EUR or USD). Days do not depend on the currency, but the amounts cannot be added together."
   },
   {
+    "objectID": "cases/08-supply-chain/index.html#whats-new-here",
+    "href": "cases/08-supply-chain/index.html#whats-new-here",
+    "title": "Cash tied up in the supply chain during the chip shortage",
+    "section": "What’s new here",
+    "text": "What’s new here\nMost public comparisons of these companies look at margins. This case looks at how much cash is tied up in their operations before, during and after the shortage, and who in the chain carried it."
+  },
+  {
     "objectID": "cases/08-supply-chain/index.html#how-it-was-built",
     "href": "cases/08-supply-chain/index.html#how-it-was-built",
     "title": "Cash tied up in the supply chain during the chip shortage",
@@ -278,6 +68,69 @@
     "title": "Cash tied up in the supply chain during the chip shortage",
     "section": "AI log",
     "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nFind an interesting angle for my own topic: the operations and supply chain finance of industrial tech companies\nThe chip shortage angle and the specific measures to study: inventory, customer and supplier days, and the cash conversion cycle\nI wanted to compare several companies instead of one, so the results show a pattern across the industry and not just one company’s story.\n\n\nGet the numbers from the companies’ SEC filings and pick the right lines for each company\nThe line choices and the rule to use the numbers as first reported in each year’s own annual report\nThe data was checked before use: every company has all the lines it needs, Philips’ 2016 numbers mixed a sold business with the rest so the series starts in 2017, and I wrote the IFRS 15 change and ABB’s missing years on the page as limitations.\n\n\nA small Monte Carlo simulation of a demand drop while purchases are already ordered\nThe simple model with plain assumptions (demand −10 to −20%, lead time 60–180 days)\nI kept it simple on purpose, so every assumption is written on the page and can be changed in the code.\n\n\n\n\n\nPrevious case Underwriting policy lab Next case Where Finnish-Swedish trade falls short of its potential"
+  },
+  {
+    "objectID": "cases/06-light/index.html",
+    "href": "cases/06-light/index.html",
+    "title": "Light at 55° to 68° north",
+    "section": "",
+    "text": "Data SMHI open data, NOAA solar formulas · Tools Python, Tableau Public · Code"
+  },
+  {
+    "objectID": "cases/06-light/index.html#why-this-question",
+    "href": "cases/06-light/index.html#why-this-question",
+    "title": "Light at 55° to 68° north",
+    "section": "Why this question",
+    "text": "Why this question\nI compared four places from Malmö in the south to Kiruna above the Arctic Circle. The daylight can be calculated exactly for every day, using NOAA’s solar position formulas with each place’s latitude, longitude and the date. The sunshine depends on the weather, so it has to be measured.\n\n\n\n\n\n\n\n\nOpen the visualization in Tableau Public"
+  },
+  {
+    "objectID": "cases/06-light/index.html#how-to-read-it",
+    "href": "cases/06-light/index.html#how-to-read-it",
+    "title": "Light at 55° to 68° north",
+    "section": "How to read it",
+    "text": "How to read it\nEach ring is one place, and one full turn is the year 2025, starting from 1 January at the top. The gold line is the daylight, the time from sunrise to sunset. The pale line is the sunshine that SMHI’s stations measured on the same day. Malmö is the inner ring and Kiruna the outer ring."
+  },
+  {
+    "objectID": "cases/06-light/index.html#findings",
+    "href": "cases/06-light/index.html#findings",
+    "title": "Light at 55° to 68° north",
+    "section": "Findings",
+    "text": "Findings\nOver a full year the four places get almost the same amount of daylight, between 4,500 and 4,600 hours. The north does not get less light, it gets it at a different time. In Kiruna the sun did not set at all for 51 days in summer, and in winter it did not rise for 22 days.\nMeasured sunshine was 35–44% of the daylight. Umeå had the most sunshine in 2025, 2,000 hours, and Kiruna the least, 1,598 hours. All four places had more sunshine than their 1991–2020 average from the same stations, for example Umeå 2,000 hours against 1,853 hours.\nThe difference between the locations is the most significant in wintertime. In December Malmö and Stockholm had 34–37 hours of sunshine, Umeå 22 hours and Kiruna none."
+  },
+  {
+    "objectID": "cases/06-light/index.html#data-and-method",
+    "href": "cases/06-light/index.html#data-and-method",
+    "title": "Light at 55° to 68° north",
+    "section": "Data and method",
+    "text": "Data and method\n\nDaylight is calculated with the solar position formulas from NOAA, for every day of 2025. I checked the sunrise and sunset times against published tables, and they match within a minute.\nSunshine is SMHI’s hourly sunshine duration from the stations in Lund (for Malmö), Stockholm, Umeå and Kiruna. I summed it to days in Swedish local time. No day of 2025 is missing, and no day has more sunshine than daylight."
+  },
+  {
+    "objectID": "cases/06-light/index.html#limitations",
+    "href": "cases/06-light/index.html#limitations",
+    "title": "Light at 55° to 68° north",
+    "section": "Limitations",
+    "text": "Limitations\n\nOne station per place. Sunshine can differ between a city centre and a station a few kilometres away.\n2025 is one year. Sunshine changes a lot from year to year, so another year would look different.\nLund is 17 km from Malmö, so the inner ring uses Malmö’s daylight but Lund’s sunshine."
+  },
+  {
+    "objectID": "cases/06-light/index.html#how-it-was-built",
+    "href": "cases/06-light/index.html#how-it-was-built",
+    "title": "Light at 55° to 68° north",
+    "section": "How it was built",
+    "text": "How it was built\nThe visualization is made in Tableau Public. The data preparation is done in Python, and all code is in the repository.\nNotebooks: 01-daylight · 02-sunshine"
+  },
+  {
+    "objectID": "cases/06-light/index.html#ai-log",
+    "href": "cases/06-light/index.html#ai-log",
+    "title": "Light at 55° to 68° north",
+    "section": "AI log",
+    "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHow to turn my own idea into a data art piece: the lack of daylight in the Nordic winter, a current topic in December\nThe data sources and what to include: calculated daylight next to SMHI’s measured sunshine\nI tried Finnish data first, but its open data does not have sunshine for all the places I wanted, so I chose Sweden only.\n\n\nWrite the Python code for the daylight calculation and the SMHI sunshine data\nThe two CSV files and the checks in the code\nBefore I used the data, I checked the sunrise and sunset times against published tables (within a minute), that no day of 2025 was missing, and that no day had more sunshine than daylight.\n\n\n\n\n\nPrevious case Debt in enforcement, Sweden and Finland 2010–2025"
+  },
+  {
+    "objectID": "cases/01-credit/index.html",
+    "href": "cases/01-credit/index.html",
+    "title": "Underwriting policy lab",
+    "section": "",
+    "text": "Data Lending Club, 620,844 loans · Methods Scorecard, Vasicek, IFRS 9 · Tools Python, DuckDB · Code"
   },
   {
     "objectID": "cases/01-credit/index.html#in-short",
@@ -322,11 +175,32 @@
     "text": "Limitations\n\nRejected applicants: 591,448 of the 1.38 million rejected applicants in 2007–2013 are outside anything the model has seen: a FICO score under 612, a debt-to-income ratio over 35% or a loan over 35,000 USD. I counted them, but did not price them. For the rest, the answer depends completely on one assumption. If their PD is what the model says, 89% of them would pass my cut-off. If it is twice that, none would. So the data cannot tell whether Lending Club rejected too many people.\nThe correlation in a bad year: from the default rates of 28 quarterly groups of loans, the correlation is only 1.2%, much lower than the 3–16% in the Basel rules. The loans were issued in 2008–2015, mostly a calm period, so I used the Basel values.\nLate loans: the 88% comes from loans with a late fee or a default. Late loans without a fee are missed, and loans 31 or more days late are worse than loans 15 days late. The two errors pull in opposite directions.\nThe data shows what happened to loans in the United States in 2007–2018. It does not say how the same rules would work for another lender or in another country."
   },
   {
+    "objectID": "cases/01-credit/index.html#whats-new-here",
+    "href": "cases/01-credit/index.html#whats-new-here",
+    "title": "Underwriting policy lab",
+    "section": "What’s new here",
+    "text": "What’s new here\nIn this case the PD model is only the starting point. The work goes into the lending decision itself: the cut-off from loan economics, how it breaks when the funding cost rises, the bias from only seeing approved loans, and the loss and provision the approved book needs."
+  },
+  {
+    "objectID": "cases/01-credit/index.html#how-it-was-built",
+    "href": "cases/01-credit/index.html#how-it-was-built",
+    "title": "Underwriting policy lab",
+    "section": "How it was built",
+    "text": "How it was built\nThe data is loaded and checked in Python with DuckDB. The notebooks are in this order: exploring the data, the default rule and the split, the scorecard, the cut-off, the selection bias, and the stress test with IFRS 9. Every assumption is a parameter at the top of a notebook, so it can be changed and run again. All code is in the repository, so every number on this page can be checked.\nNotebooks: 01-explore · 02-clean · 03-pd-model · 04-cutoff · 05-selection-bias · 06-stress-ifrs9"
+  },
+  {
     "objectID": "cases/01-credit/index.html#ai-log",
     "href": "cases/01-credit/index.html#ai-log",
     "title": "Underwriting policy lab",
     "section": "AI log",
     "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHelp me turn my own idea into a plan: I wanted to study lending from a more analytical side, starting from the question where a lender should draw the line\nThe four parts: the PD model, the cut-off, the bias from only seeing approved loans, and the stress test with IFRS 9\nThe topic is close to my work in banking, so I wanted to understand the analytics behind it better. I chose public Lending Club data and standard textbook methods for it.\n\n\nWrite the notebooks in Python and DuckDB\nThe scorecard, the loan economics and the stress test\nBefore the code ran on the real data, it was tested on a small made-up file. I left out every field recorded after the loan was issued, and used Lending Club’s own grade only as a comparison, so the model is mine and not a copy of theirs.\n\n\nFind what looks wrong in the first results\nNew rules for late loans and for early repayment\nLate loans now get the default rate seen for late loans in the data (88%), and interest is counted only while a loan is alive. The risk score in the rejected file goes up to 990 from 2013, so I used only the 2007–2013 applications.\n\n\nCheck every number on the page against the code output\nThe corrected numbers\nAll numbers matched except two, which I fixed. The check also showed that my first explanation of the profit gap was wrong: about 2% less interest and 2% more losses explain it. I rewrote that part.\n\n\n\n\n\nNext case Cash tied up in the supply chain during the chip shortage"
+  },
+  {
+    "objectID": "cases/02-trade/index.html",
+    "href": "cases/02-trade/index.html",
+    "title": "Where Finnish-Swedish trade falls short of its potential",
+    "section": "",
+    "text": "Data CEPII BACI and Gravity · Methods Gravity model (PPML), bootstrap · Tools Python, SQL · Code"
   },
   {
     "objectID": "cases/02-trade/index.html#in-short",
@@ -385,11 +259,25 @@
     "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nSuggest a fitting model for analysing the trade between Sweden and Finland\nThe gravity model and PPML\nI fitted both PPML and the usual log regression and compared them myself. The log regression said distance matters much more (wood −1.29 against −0.66 with PPML), and I saw that this comes from dropping the zero trade flows. Because Finland is right next to Sweden, I chose PPML, so the model does not show gaps that are not real.\n\n\nConvert the trade data from CSV to a faster file format (Parquet)\nThe conversion notebook\nI noticed that my first queries on the 8 years of trade data were slow, and came up with the idea to convert the files first. I ran the conversion once on my laptop, and after that the queries took seconds instead of minutes, so I could test many more ideas in the same time.\n\n\nRun the notebooks on my laptop and report the results\nThe numbers in the results\nI checked them against my own run in Positron.\n\n\n\n\n\nPrevious case Cash tied up in the supply chain during the chip shortage Next case Debt in enforcement, Sweden and Finland 2010–2025"
   },
   {
+    "objectID": "cases/07-debt/index.html",
+    "href": "cases/07-debt/index.html",
+    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
+    "section": "",
+    "text": "Data Kronofogden, Statistics Finland, SCB · Methods Choropleth, small multiples · Tools Python, Tableau Public · Code"
+  },
+  {
     "objectID": "cases/07-debt/index.html#in-short",
     "href": "cases/07-debt/index.html#in-short",
     "title": "Debt in enforcement, Sweden and Finland 2010–2025",
     "section": "In short",
     "text": "In short\n\nIn 2025, 40.4 of every 1,000 adults in Sweden had a debt in enforcement, and 47.7 in Finland. In 2010 the numbers were 45.6 and 48.6.\nThe number of people changed little in both countries, but the debt grew much more. In 2025 prices it was 74% larger in Sweden and 52% larger in Finland than in 2010.\n\n\n\n598 municipalities, 290 in Sweden and 308 in Finland\n\n\n16 years, 2010–2025\n\n\n40.4 / 47.7 adults with debt per 1,000 in 2025, Sweden / Finland\n\n\n\n\n\n\n\n\n\n\nOpen the visualization in Tableau Public"
+  },
+  {
+    "objectID": "cases/07-debt/index.html#how-to-read-it",
+    "href": "cases/07-debt/index.html#how-to-read-it",
+    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
+    "section": "How to read it",
+    "text": "How to read it\nEvery municipality is shaded by how many adults in 1,000 had a debt in enforcement at the end of the year. The scale is the same for both countries and all years, so a shade means the same number everywhere. The slider changes the year of the big map and the two numbers beside it. The strip under the map shows all 16 years at once, and a click on one of the small maps shows that year above. The two charts at the bottom show the national rate, and the debt against the number of people, with 2010 as 100."
   },
   {
     "objectID": "cases/07-debt/index.html#why-this-question",
@@ -420,45 +308,24 @@
     "text": "Limitations\n\nThe registers are not the same. Sweden counts debts at Kronofogden at the end of the year. Finland counts matters that are still open. In Finland a matter closes when it is paid or when the bailiff finds no means to pay. The levels are close in definition, not identical.\nFinland 2018. In 2018 the number of people with an open enforcement matter in Finland jumps, and so does the debt, which then stays at the higher level. The total number of people with any debt in enforcement rises much less, so the jump is mainly in matters that were still open at the end of the year. This could come from a change in how matters are recorded or closed, but the statistics do not give the reason.\nFinland 2020. No euro amount was published for this year, so the debt line has a gap.\nSmall municipalities. In 2025, 23 Finnish municipalities had fewer than 1,000 adults, ten of which are in Åland. In these municipalities, even a small change in the number of debtors can change the rate considerably, so their rates should be read with caution.\nPeople under 18. I count debtors of all ages, divided by the adults. People under 18 are a very small part of the debtors. In Finland in 2025, 357 of the 221,780 were aged 0–14.\nNot everyone is on the map. Some debtors are counted in the national totals but not in any municipality, so the map shows slightly fewer people than the national figures. In Sweden, these are people with no known address, people living abroad and estates of deceased persons. In Finland, the national table has 241,056 people with open matters in 2025, but the municipalities add up to 221,780, so about 19,000 people (8%) are not on the map. The statistics do not say who they are, and I have not found the reason yet.\nThe rates show where people with debt are located, but not the reason why."
   },
   {
+    "objectID": "cases/07-debt/index.html#whats-new-here",
+    "href": "cases/07-debt/index.html#whats-new-here",
+    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
+    "section": "What’s new here",
+    "text": "What’s new here\nThe two countries’ enforcement statistics on one map, by municipality and on the same scale, for 16 years."
+  },
+  {
+    "objectID": "cases/07-debt/index.html#how-it-was-built",
+    "href": "cases/07-debt/index.html#how-it-was-built",
+    "title": "Debt in enforcement, Sweden and Finland 2010–2025",
+    "section": "How it was built",
+    "text": "How it was built\nI downloaded the data and prepared it in Python: checks against the published totals, the rates per 1,000 adults, the price adjustment and the borders. I then created the visualization in Tableau Public, first building the separate worksheets and then combining them into one dashboard. All code is in the repository, so every number on this page can be checked and run again.\nNotebooks: 01-explore · 02-tableau-data · 03-finland-data · 04-map-shapes · 05-comparison-data"
+  },
+  {
     "objectID": "cases/07-debt/index.html#ai-log",
     "href": "cases/07-debt/index.html#ai-log",
     "title": "Debt in enforcement, Sweden and Finland 2010–2025",
     "section": "AI log",
     "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHelp me build a plan for my own idea: comparing debt in enforcement in Sweden and Finland, by municipality\nThe plan: which public sources to use, how to make the two countries comparable, and the steps to the dashboard\nI chose the topic and the two countries myself, and decided what the dashboard should show.\n\n\nDownload the data and prepare the tables in Python\nThe rates per 1,000 adults, the price adjustment and the borders\nI had the amounts checked against Kronofogden’s published totals for all 16 years before using them. Where the Finnish municipalities do not add up to the national total, I wrote it on the page as open, not hidden.\n\n\nWhich pieces an informative dashboard should have, so I could build it myself\nThe map with the same scale for both countries, the year slider, the small maps for all years and the two national charts\nI rejected the first warm colours and a later version because they looked AI-generated, and chose the neutral grey design.\n\n\nA draft of how the final result could look in Tableau\nNothing\nTableau Public needs its data as extracts, which made a draft too much work to be worth it, so I built everything in Tableau myself.\n\n\n\n\n\nPrevious case Where Finnish-Swedish trade falls short of its potential Next case Light at 55° to 68° north"
-  },
-  {
-    "objectID": "cases/06-light/index.html#why-this-question",
-    "href": "cases/06-light/index.html#why-this-question",
-    "title": "Light at 55° to 68° north",
-    "section": "Why this question",
-    "text": "Why this question\nI compared four places from Malmö in the south to Kiruna above the Arctic Circle. The daylight can be calculated exactly for every day, using NOAA’s solar position formulas with each place’s latitude, longitude and the date. The sunshine depends on the weather, so it has to be measured.\n\n\n\n\n\n\n\n\nOpen the visualization in Tableau Public"
-  },
-  {
-    "objectID": "cases/06-light/index.html#findings",
-    "href": "cases/06-light/index.html#findings",
-    "title": "Light at 55° to 68° north",
-    "section": "Findings",
-    "text": "Findings\nOver a full year the four places get almost the same amount of daylight, between 4,500 and 4,600 hours. The north does not get less light, it gets it at a different time. In Kiruna the sun did not set at all for 51 days in summer, and in winter it did not rise for 22 days.\nMeasured sunshine was 35–44% of the daylight. Umeå had the most sunshine in 2025, 2,000 hours, and Kiruna the least, 1,598 hours. All four places had more sunshine than their 1991–2020 average from the same stations, for example Umeå 2,000 hours against 1,853 hours.\nThe difference between the locations is the most significant in wintertime. In December Malmö and Stockholm had 34–37 hours of sunshine, Umeå 22 hours and Kiruna none."
-  },
-  {
-    "objectID": "cases/06-light/index.html#limitations",
-    "href": "cases/06-light/index.html#limitations",
-    "title": "Light at 55° to 68° north",
-    "section": "Limitations",
-    "text": "Limitations\n\nOne station per place. Sunshine can differ between a city centre and a station a few kilometres away.\n2025 is one year. Sunshine changes a lot from year to year, so another year would look different.\nLund is 17 km from Malmö, so the inner ring uses Malmö’s daylight but Lund’s sunshine."
-  },
-  {
-    "objectID": "cases/06-light/index.html#how-it-was-built",
-    "href": "cases/06-light/index.html#how-it-was-built",
-    "title": "Light at 55° to 68° north",
-    "section": "How it was built",
-    "text": "How it was built\nThe visualization is made in Tableau Public. The data preparation is done in Python, and all code is in the repository.\nNotebooks: 01-daylight · 02-sunshine"
-  },
-  {
-    "objectID": "cases/06-light/index.html#ai-log",
-    "href": "cases/06-light/index.html#ai-log",
-    "title": "Light at 55° to 68° north",
-    "section": "AI log",
-    "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHow to turn my own idea into a data art piece: the lack of daylight in the Nordic winter, a current topic in December\nThe data sources and what to include: calculated daylight next to SMHI’s measured sunshine\nI tried Finnish data first, but its open data does not have sunshine for all the places I wanted, so I chose Sweden only.\n\n\nWrite the Python code for the daylight calculation and the SMHI sunshine data\nThe two CSV files and the checks in the code\nBefore I used the data, I checked the sunrise and sunset times against published tables (within a minute), that no day of 2025 was missing, and that no day had more sunshine than daylight.\n\n\n\n\n\nPrevious case Debt in enforcement, Sweden and Finland 2010–2025"
   }
 ]

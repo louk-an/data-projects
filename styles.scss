@@ -1,12 +1,12 @@
 /*-- scss:defaults --*/
 // Palette (each colour has one role)
-//   paper #F7F7F5 · surface #FFFFFF · rules #E2E4E7 · text #14202E · secondary text #5B6573
+//   page #FFFFFF · surface #F4F5F7 (figures, tables) · rules #E2E4E7 · text #14202E · secondary text #5B6573
 //   accent #B3402B: key numbers and results only · second data series #4A6D8C · context grey #A9AFB7
 // Spacing scale: 8 / 16 / 24 / 40 / 64 px
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&family=Source+Sans+3:wght@400;600&family=Source+Code+Pro:wght@400&display=swap');
 
-$paper: #F7F7F5;
-$surface: #FFFFFF;
+$paper: #FFFFFF;
+$surface: #F4F5F7;
 $rule: #E2E4E7;
 $ink: #14202E;
 $muted: #5B6573;
@@ -18,10 +18,10 @@ $primary: $ink;
 $secondary: $muted;
 $link-color: $ink;
 $border-color: $rule;
-$font-family-sans-serif: "IBM Plex Sans", system-ui, sans-serif;
-$font-family-monospace: "JetBrains Mono", monospace;
-$headings-font-family: "Newsreader", Georgia, serif;
-$headings-font-weight: 500;
+$font-family-sans-serif: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+$font-family-monospace: "Source Code Pro", Consolas, monospace;
+$headings-font-family: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
+$headings-font-weight: 700;
 $font-size-root: 17px;
 $line-height-base: 1.6;
 $border-radius: 0;
@@ -30,22 +30,22 @@ $navbar-fg: $ink;
 
 /*-- scss:rules --*/
 body { font-variant-numeric: tabular-nums; }
-h1, h2, h3 { letter-spacing: -0.01em; color: $ink; }
+h1, h2, h3 { letter-spacing: -0.015em; color: $ink; }
 a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 hr { border-top: 1px solid $rule; opacity: 1; margin: 40px 0; }
 table { font-variant-numeric: tabular-nums; }
-code, pre { font-family: "JetBrains Mono", monospace; }
+code, pre { font-family: "Source Code Pro", Consolas, monospace; }
 
 // Navbar: centred with the content, not stuck to the window edge
 .navbar { border-bottom: 1px solid $rule; }
 .navbar > .container-fluid { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-.navbar-title { font-family: "Newsreader", Georgia, serif; font-size: 1.2rem; font-weight: 500; }
+.navbar-title { font-family: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif; font-size: 1.1rem; font-weight: 700; }
 .navbar .nav-link { font-size: .9rem; color: $muted; }
 .navbar .nav-link:hover { color: $ink; }
 
 // Small label: caps, slate grey
 .label, .meta, .small-label, .margin-label, .fig-label, .group-title {
-  font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: .74rem; font-weight: 500;
+  font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif; font-size: .76rem; font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase; color: $muted;
 }
 .tag { font-size: .74rem; color: $muted; margin-right: 8px; }
@@ -110,7 +110,7 @@ main h3 { font-size: 1.2rem; margin-top: 40px; }
 .figure-box .cell-output-display, .figure-box .cell { overflow: visible; margin: 0; }
 
 // Key sentence: plain bold, no decoration
-blockquote.pull, .pull { border: 0; padding: 0; margin: 40px 0; font-family: "IBM Plex Sans", system-ui, sans-serif; font-style: normal; font-size: 1.15rem; font-weight: 600; line-height: 1.5; color: $ink; }
+blockquote.pull, .pull { border: 0; padding: 0; margin: 40px 0; font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif; font-style: normal; font-size: 1.15rem; font-weight: 600; line-height: 1.5; color: $ink; }
 .pull p { margin: 0; }
 .small-label { margin: 40px 0 8px; }
 
@@ -127,7 +127,7 @@ blockquote.pull, .pull { border: 0; padding: 0; margin: 40px 0; font-family: "IB
 .case-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid $rule; margin-top: 64px; padding-top: 24px; }
 .case-nav a { text-decoration: none; color: $ink; max-width: 45%; }
 .case-nav a:hover .case-nav-title { text-decoration: underline; }
-.case-nav .case-nav-title { display: block; font-family: "Newsreader", Georgia, serif; font-size: 1.1rem; }
+.case-nav .case-nav-title { display: block; font-family: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif; font-weight: 600; font-size: 1.05rem; }
 .case-nav .next { text-align: right; margin-left: auto; }
 
 // Contents list on long cases
@@ -144,4 +144,14 @@ tableau-viz { display: block; }
 .meta-row { font-size: .9rem; color: $muted; border-top: 1px solid $rule; border-bottom: 1px solid $rule; padding: 8px 0; margin: 0 0 24px; }
 .meta-row p { margin: 0; max-width: none; }
 .meta-row .label { margin-right: 4px; }
-.quarto-title .subtitle { color: $muted; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 1.05rem; }
+.quarto-title .subtitle { color: $muted; font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif; font-size: 1.1rem; }
+
+// Headings: Libre Franklin is wide, so titles run a little smaller
+.home .home-title { font-size: 2.3rem; }
+.case-title { font-size: 1.3rem; }
+main h2 { font-size: 1.45rem; }
+main h3 { font-size: 1.12rem; }
+h1.title { font-size: 2.1rem; line-height: 1.2; }
+.figure-box { border: 0; }
+.case-thumb { border: 0; }
+.viz-thumb { border: 1px solid $rule; }
