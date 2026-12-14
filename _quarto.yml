@@ -3,7 +3,6 @@ project:
   output-dir: docs          # GitHub Pages will publish from this folder later
   render:                   # only these files become web pages; working notebooks stay private
     - index.qmd
-    - about.qmd
     - cases/*/index.qmd
 
 website:
@@ -12,8 +11,6 @@ website:
     left:
       - href: index.qmd#cases
         text: Cases
-      - href: about.qmd
-        text: About
     right:
       - icon: github
         href: https://github.com/louk-an/data-projects
