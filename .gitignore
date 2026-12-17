@@ -14,3 +14,8 @@ cases/07-debt/DASHBOARD_*
 cases/07-debt/make_*.py
 cases/07-debt/preview/
 .scratch/
+
+# Power BI files (the report is built locally; exports go to the case page)
+cases/09-markets/*.pbix
+cases/09-markets/**/*.pbix
+cases/09-markets/BUILD_GUIDE*

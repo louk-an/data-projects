@@ -68,6 +68,13 @@ All data is public, and the code for every case is on [GitHub](https://github.co
   <p class="case-result">In Kiruna the sun did not set at all for 51 days in summer, and in winter it did not rise for 22 days.</p>
 </a>
 
+<a class="viz-card" href="cases/09-markets/index.html">
+  <div class="viz-thumb"><img src="images/markets.jpg" alt="Power BI report: 67 EU industries by turnover growth and margin, attractive ones in red" loading="lazy"></div>
+  <p class="label">Market attractiveness · Power BI</p>
+  <h3 class="case-title">Do attractive industries stay attractive?</h3>
+  <p class="case-result">24 of 45 EU industries stayed in the same quadrant after COVID and the energy crisis. By chance, about 11 would.</p>
+</a>
+
 </div>
 </section>
 ```

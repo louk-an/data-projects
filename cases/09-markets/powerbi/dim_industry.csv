@@ -1,0 +1,68 @@
+nace,industry,section,section_name,label,sort
+B05,Coal mining,B,Mining,B05 Coal mining,0
+B06,Oil & gas extraction,B,Mining,B06 Oil & gas extraction,1
+B07,Metal ore mining,B,Mining,B07 Metal ore mining,2
+B08,Other mining & quarrying,B,Mining,B08 Other mining & quarrying,3
+B09,Mining support services,B,Mining,B09 Mining support services,4
+C10,Food,C,Manufacturing,C10 Food,5
+C11,Beverages,C,Manufacturing,C11 Beverages,6
+C12,Tobacco,C,Manufacturing,C12 Tobacco,7
+C13,Textiles,C,Manufacturing,C13 Textiles,8
+C14,Clothing,C,Manufacturing,C14 Clothing,9
+C15,Leather & footwear,C,Manufacturing,C15 Leather & footwear,10
+C16,Wood products,C,Manufacturing,C16 Wood products,11
+C17,Paper,C,Manufacturing,C17 Paper,12
+C18,Printing,C,Manufacturing,C18 Printing,13
+C19,Coke & refined petroleum,C,Manufacturing,C19 Coke & refined petroleum,14
+C20,Chemicals,C,Manufacturing,C20 Chemicals,15
+C21,Pharmaceuticals,C,Manufacturing,C21 Pharmaceuticals,16
+C22,Rubber & plastics,C,Manufacturing,C22 Rubber & plastics,17
+C23,Non-metallic minerals,C,Manufacturing,C23 Non-metallic minerals,18
+C24,Basic metals,C,Manufacturing,C24 Basic metals,19
+C25,Fabricated metal products,C,Manufacturing,C25 Fabricated metal products,20
+C26,Computers & electronics,C,Manufacturing,C26 Computers & electronics,21
+C27,Electrical equipment,C,Manufacturing,C27 Electrical equipment,22
+C28,Machinery,C,Manufacturing,C28 Machinery,23
+C29,Motor vehicles,C,Manufacturing,C29 Motor vehicles,24
+C30,Other transport equipment,C,Manufacturing,C30 Other transport equipment,25
+C31,Furniture,C,Manufacturing,C31 Furniture,26
+C32,Other manufacturing,C,Manufacturing,C32 Other manufacturing,27
+C33,Repair & installation of machinery,C,Manufacturing,C33 Repair & installation of machinery,28
+D35,Electricity & gas supply,D,Energy,D35 Electricity & gas supply,29
+E36,Water supply,E,Water & waste,E36 Water supply,30
+E37,Sewerage,E,Water & waste,E37 Sewerage,31
+E38,Waste management,E,Water & waste,E38 Waste management,32
+E39,Remediation,E,Water & waste,E39 Remediation,33
+F41,Building construction,F,Construction,F41 Building construction,34
+F42,Civil engineering,F,Construction,F42 Civil engineering,35
+F43,Specialised construction,F,Construction,F43 Specialised construction,36
+G45,Motor vehicle trade & repair,G,Trade,G45 Motor vehicle trade & repair,37
+G46,Wholesale,G,Trade,G46 Wholesale,38
+G47,Retail,G,Trade,G47 Retail,39
+H49,Land transport,H,Transport,H49 Land transport,40
+H50,Water transport,H,Transport,H50 Water transport,41
+H51,Air transport,H,Transport,H51 Air transport,42
+H52,Warehousing & transport support,H,Transport,H52 Warehousing & transport support,43
+H53,Postal & courier,H,Transport,H53 Postal & courier,44
+I55,Accommodation,I,Hotels & restaurants,I55 Accommodation,45
+I56,Food & beverage service,I,Hotels & restaurants,I56 Food & beverage service,46
+J58,Publishing,J,Information & communication,J58 Publishing,47
+J59,"Film, video & music",J,Information & communication,"J59 Film, video & music",48
+J60,Broadcasting,J,Information & communication,J60 Broadcasting,49
+J61,Telecommunications,J,Information & communication,J61 Telecommunications,50
+J62,Software & IT services,J,Information & communication,J62 Software & IT services,51
+J63,Information services,J,Information & communication,J63 Information services,52
+L68,Real estate,L,Real estate,L68 Real estate,53
+M69,Legal & accounting,M,Professional services,M69 Legal & accounting,54
+M70,Head offices & management consulting,M,Professional services,M70 Head offices & management consulting,55
+M71,Architecture & engineering,M,Professional services,M71 Architecture & engineering,56
+M72,Scientific R&D,M,Professional services,M72 Scientific R&D,57
+M73,Advertising & market research,M,Professional services,M73 Advertising & market research,58
+M74,Other professional services,M,Professional services,M74 Other professional services,59
+M75,Veterinary,M,Professional services,M75 Veterinary,60
+N77,Rental & leasing,N,Support services,N77 Rental & leasing,61
+N78,Employment services,N,Support services,N78 Employment services,62
+N79,Travel agencies & tour operators,N,Support services,N79 Travel agencies & tour operators,63
+N80,Security services,N,Support services,N80 Security services,64
+N81,Building services & landscaping,N,Support services,N81 Building services & landscaping,65
+N82,Office support services,N,Support services,N82 Office support services,66

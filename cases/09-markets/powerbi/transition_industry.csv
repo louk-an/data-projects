@@ -1,0 +1,68 @@
+nace,quadrant_before,quadrant_after,growth_before,growth_after,margin_before,margin_after,in_backtest,stayed
+B05,Not enough data,Not enough data,-18.59,9.98,26.29,,False,
+B06,Cash cow,Attractive,-23.89,16.06,21.62,19.6,True,False
+B07,Not enough data,Cash cow,-2.44,-1.93,32.48,36.5,False,
+B08,Cash cow,Cash cow,1.27,3.86,15.37,17.32,True,True
+B09,Not enough data,Not enough data,-10.25,12.9,19.6,15.71,False,
+C10,Unattractive,"Growing, thin margin",3.25,9.06,7.12,7.37,True,False
+C11,Not enough data,Attractive,0.0,7.33,13.92,14.68,False,
+C12,Not enough data,Attractive,2.37,7.12,13.42,22.95,False,
+C13,Not enough data,Unattractive,1.66,-0.06,9.84,10.5,False,
+C14,Unattractive,Unattractive,1.83,-1.56,8.61,10.48,True,True
+C15,Unattractive,Cash cow,1.46,4.89,10.47,13.34,True,False
+C16,Unattractive,Cash cow,3.51,-1.2,9.57,12.17,True,False
+C17,Unattractive,Unattractive,2.56,2.7,10.15,10.23,True,True
+C18,Cash cow,Unattractive,0.24,2.62,10.99,11.74,True,False
+C19,"Growing, thin margin","Growing, thin margin",4.79,10.28,4.52,6.3,True,True
+C20,Not enough data,Unattractive,5.6,-7.91,11.96,9.36,False,
+C21,Attractive,Not enough data,7.46,9.54,21.84,29.85,False,
+C22,Not enough data,"Growing, thin margin",4.55,6.9,,10.39,False,
+C23,Attractive,Cash cow,4.33,3.13,11.26,12.99,True,False
+C24,Not enough data,Unattractive,7.24,0.11,6.61,6.49,False,
+C25,Cash cow,Cash cow,3.65,4.0,10.98,12.02,True,True
+C26,Not enough data,Not enough data,,,,,False,
+C27,"Growing, thin margin",Unattractive,4.22,3.34,7.6,7.88,True,False
+C28,"Growing, thin margin",Unattractive,4.96,5.08,8.95,10.05,True,False
+C29,"Growing, thin margin","Growing, thin margin",4.58,7.87,6.55,6.37,True,True
+C30,"Growing, thin margin","Growing, thin margin",11.74,11.04,7.18,7.79,True,True
+C31,Unattractive,Unattractive,2.67,2.94,9.18,10.0,True,True
+C32,Not enough data,Not enough data,7.26,4.96,14.98,17.15,False,
+C33,Unattractive,"Growing, thin margin",3.18,11.99,9.57,10.49,True,False
+D35,Unattractive,Unattractive,2.92,3.28,10.3,9.84,True,True
+E36,Not enough data,Cash cow,0.18,2.91,26.26,23.46,False,
+E37,Cash cow,Attractive,-0.31,9.26,35.95,27.68,True,False
+E38,Attractive,Cash cow,6.87,4.49,12.26,12.86,True,False
+E39,Not enough data,"Growing, thin margin",5.17,9.25,7.18,11.06,False,
+F41,"Growing, thin margin",Unattractive,7.87,5.86,8.61,10.1,True,False
+F42,Unattractive,"Growing, thin margin",3.83,9.79,7.94,9.9,True,False
+F43,Attractive,Attractive,6.33,6.37,11.79,13.23,True,True
+G45,"Growing, thin margin","Growing, thin margin",5.56,7.91,4.54,5.93,True,True
+G46,Unattractive,Unattractive,1.1,3.7,5.12,5.98,True,True
+G47,Unattractive,"Growing, thin margin",3.52,6.72,5.71,6.6,True,False
+H49,Attractive,Attractive,4.76,7.48,13.4,12.31,True,True
+H50,Not enough data,Not enough data,4.61,,10.73,,False,
+H51,Unattractive,Not enough data,2.87,31.81,5.79,9.17,False,
+H52,Cash cow,Cash cow,1.57,5.27,14.57,13.5,True,True
+H53,Unattractive,Not enough data,3.28,8.91,6.77,7.71,False,
+I55,Attractive,Attractive,6.62,27.66,18.26,19.45,True,True
+I56,Attractive,"Growing, thin margin",6.17,19.11,10.92,11.58,True,False
+J58,Not enough data,Not enough data,,,,,False,
+J59,Cash cow,Attractive,3.4,10.06,19.51,18.48,True,False
+J60,Attractive,Unattractive,6.66,-2.04,18.26,9.62,True,False
+J61,Cash cow,Cash cow,0.88,2.99,26.66,26.05,True,True
+J62,Attractive,Attractive,7.51,11.4,12.03,12.49,True,True
+J63,Not enough data,Not enough data,,,,,False,
+L68,Cash cow,Cash cow,3.67,5.47,41.53,37.13,True,True
+M69,Attractive,Cash cow,4.17,3.28,31.66,31.66,True,False
+M70,Not enough data,Not enough data,,0.0,,11.0,False,
+M71,Attractive,Attractive,4.32,7.47,16.31,17.79,True,True
+M72,Unattractive,Cash cow,0.42,3.29,6.92,12.74,True,False
+M73,Unattractive,"Growing, thin margin",2.47,6.86,10.05,11.6,True,False
+M74,Attractive,Cash cow,6.21,5.91,22.48,24.42,True,False
+M75,Attractive,Attractive,6.63,12.48,25.14,24.08,True,True
+N77,Attractive,Attractive,9.48,10.22,38.74,38.13,True,True
+N78,"Growing, thin margin","Growing, thin margin",6.85,6.36,4.61,5.58,True,True
+N79,Not enough data,Not enough data,,,,,False,
+N80,"Growing, thin margin","Growing, thin margin",5.11,9.72,8.15,8.46,True,True
+N81,Attractive,Attractive,8.07,8.5,13.46,14.81,True,True
+N82,Not enough data,Not enough data,2.6,15.0,,16.6,False,

@@ -123,7 +123,7 @@
     "href": "cases/06-light/index.html#ai-log",
     "title": "Light at 55° to 68° north",
     "section": "AI log",
-    "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHow to turn my own idea into a data art piece: the lack of daylight in the Nordic winter, a current topic in December\nThe data sources and what to include: calculated daylight next to SMHI’s measured sunshine\nI tried Finnish data first, but its open data does not have sunshine for all the places I wanted, so I chose Sweden only.\n\n\nWrite the Python code for the daylight calculation and the SMHI sunshine data\nThe two CSV files and the checks in the code\nBefore I used the data, I checked the sunrise and sunset times against published tables (within a minute), that no day of 2025 was missing, and that no day had more sunshine than daylight.\n\n\n\n\n\nPrevious case Debt in enforcement, Sweden and Finland 2010–2025"
+    "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHow to turn my own idea into a data art piece: the lack of daylight in the Nordic winter, a current topic in December\nThe data sources and what to include: calculated daylight next to SMHI’s measured sunshine\nI tried Finnish data first, but its open data does not have sunshine for all the places I wanted, so I chose Sweden only.\n\n\nWrite the Python code for the daylight calculation and the SMHI sunshine data\nThe two CSV files and the checks in the code\nBefore I used the data, I checked the sunrise and sunset times against published tables (within a minute), that no day of 2025 was missing, and that no day had more sunshine than daylight.\n\n\n\n\n\nPrevious case Debt in enforcement, Sweden and Finland 2010–2025 Next case Do attractive industries stay attractive?"
   },
   {
     "objectID": "cases/01-credit/index.html",
@@ -327,5 +327,75 @@
     "title": "Debt in enforcement, Sweden and Finland 2010–2025",
     "section": "AI log",
     "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nHelp me build a plan for my own idea: comparing debt in enforcement in Sweden and Finland, by municipality\nThe plan: which public sources to use, how to make the two countries comparable, and the steps to the dashboard\nI chose the topic and the two countries myself, and decided what the dashboard should show.\n\n\nDownload the data and prepare the tables in Python\nThe rates per 1,000 adults, the price adjustment and the borders\nI had the amounts checked against Kronofogden’s published totals for all 16 years before using them. Where the Finnish municipalities do not add up to the national total, I wrote it on the page as open, not hidden.\n\n\nWhich pieces an informative dashboard should have, so I could build it myself\nThe map with the same scale for both countries, the year slider, the small maps for all years and the two national charts\nI rejected the first warm colours and a later version because they looked AI-generated, and chose the neutral grey design.\n\n\nA draft of how the final result could look in Tableau\nNothing\nTableau Public needs its data as extracts, which made a draft too much work to be worth it, so I built everything in Tableau myself.\n\n\n\n\n\nPrevious case Where Finnish-Swedish trade falls short of its potential Next case Light at 55° to 68° north"
+  },
+  {
+    "objectID": "cases/09-markets/index.html",
+    "href": "cases/09-markets/index.html",
+    "title": "Do attractive industries stay attractive?",
+    "section": "",
+    "text": "Data Eurostat structural business statistics · Methods Quadrant back-test, rank correlation, shuffle test · Tools Python, Power BI · Code"
+  },
+  {
+    "objectID": "cases/09-markets/index.html#in-short",
+    "href": "cases/09-markets/index.html#in-short",
+    "title": "Do attractive industries stay attractive?",
+    "section": "In short",
+    "text": "In short\n\nI sorted 67 EU industries into four quadrants by turnover growth and margin, once for 2015–19 and once for 2021–24. Of the 45 industries with enough data in both periods, 24 stayed in the same quadrant. By chance about 11 would.\nMargins hold, growth does not. The margin ranking of the two periods correlates at 0.91, the growth ranking only at 0.38.\nOf the 14 industries that were attractive before and have data after, 8 were still attractive and 12 still had an above-median margin.\n\n\n\n24 of 45 industries stayed in the same quadrant\n\n\n11 would stay by chance (median of 10,000 shuffles)\n\n\n0.91 / 0.38 rank correlation of margin / growth, before vs after"
+  },
+  {
+    "objectID": "cases/09-markets/index.html#why-this-question",
+    "href": "cases/09-markets/index.html#why-this-question",
+    "title": "Do attractive industries stay attractive?",
+    "section": "Why this question",
+    "text": "Why this question\nA common way to choose a market is a two-by-two: how fast it grows, and how much money is left from every euro of sales. The top right is “attractive”. But a chart like that is a picture of the past. I wanted to check how much of it survives a few shocks, so I took the EU industries that looked attractive before COVID and checked where they were after COVID and the energy crisis."
+  },
+  {
+    "objectID": "cases/09-markets/index.html#the-report",
+    "href": "cases/09-markets/index.html#the-report",
+    "title": "Do attractive industries stay attractive?",
+    "section": "The report",
+    "text": "The report\nThe report has three pages. I built it in Power BI Desktop. In Power BI it is interactive: a switch between the two periods, a play axis through the years and tooltips on every bubble. Here it is shown as the exported static pages.\n\n\n\n\nPage 1. Each bubble is one industry, sized by turnover. Red: attractive in 2015–19. The table shows where those industries were in 2021–24.\n\n\n\n\n\n\n\nPage 2. The same chart year by year, here at 2024. In Power BI a play axis runs through the years: the bubbles move far left and right, but hardly up or down. Growth changes a lot from year to year, margin very little.\n\n\n\n\n\n\n\nPage 3. Rows are the quadrant in 2015–19, columns the quadrant in 2021–24. The diagonal is the industries that stayed.\n\n\n\nDownload the report as a PDF"
+  },
+  {
+    "objectID": "cases/09-markets/index.html#how-to-read-it",
+    "href": "cases/09-markets/index.html#how-to-read-it",
+    "title": "Do attractive industries stay attractive?",
+    "section": "How to read it",
+    "text": "How to read it\nThe horizontal axis is how fast turnover grew per year, the vertical axis how much of the turnover was left as gross operating surplus, which is roughly the operating profit before depreciation. The dashed lines are the median industry of the period, so they split the industries into four groups. Attractive is above both medians, cash cow has a high margin but slow growth, growing, thin margin is the opposite, and unattractive is below both."
+  },
+  {
+    "objectID": "cases/09-markets/index.html#findings",
+    "href": "cases/09-markets/index.html#findings",
+    "title": "Do attractive industries stay attractive?",
+    "section": "Findings",
+    "text": "Findings\n24 of the 45 industries were in the same quadrant in both periods. To check how many would stay by chance, I shuffled the 2021–24 quadrants between the industries 10,000 times. The median was 11, and 95% of the runs gave between 6 and 17. No run reached 24.\nMost of the stability comes from the margins. 12 of the 14 attractive industries still had a margin above the median in 2021–24. Six of them left the attractive quadrant, and four of those moved into cash cow: Legal & accounting, Other professional services, Waste management and Non-metallic minerals. Their margins stayed about the same, but they grew 3–6% a year, while the median industry grew 6.1%.\nBroadcasting is the only attractive industry that ended up unattractive. Its margin went from 18% to 10%, and its turnover fell by 2% a year. Some of this may come from Eurostat’s change of method in 2021.\nThe median growth was 4.0% a year in 2015–19 and 6.1% in 2021–24. EU consumer prices rose 1.2% and 6.0% a year in the same periods, so after 2021 the median industry grew at about the rate of inflation.\nElectricity and gas supply is the extreme case. Its turnover rose by 74% in 2022, but the margin stayed at around 6%, so the energy crisis did not make it attractive in this sense."
+  },
+  {
+    "objectID": "cases/09-markets/index.html#data-and-method",
+    "href": "cases/09-markets/index.html#data-and-method",
+    "title": "Do attractive industries stay attractive?",
+    "section": "Data and method",
+    "text": "Data and method\n\nData. Eurostat structural business statistics for the EU27 (2020 composition), NACE divisions in sections B–N. Finance is not covered. 2015–2020 comes from the old tables (sbs_na_*_r2), 2021–2024 from the new table sbs_ovw_act. All values are in nominal euros.\nTwo periods. Before is 2015–2019 and after 2021–2024. 2020 is left out of both, because of COVID and because it is the last year of the old series.\nGrowth is the compound annual growth of turnover from the first to the last year with a published value. Margin is gross operating surplus divided by turnover, averaged over the years with both values.\nEnough data. An industry needs a growth span of at least three years before and two after. 48 industries have enough data before, 54 after, and 45 in both. Values Eurostat marks as confidential are left empty, not estimated.\nQuadrants are split at the unweighted median of each period. Chance level: I kept the 2015–19 quadrants and shuffled the 2021–24 quadrants between the industries 10,000 times. Rank correlation is Spearman’s, before against after."
+  },
+  {
+    "objectID": "cases/09-markets/index.html#limitations",
+    "href": "cases/09-markets/index.html#limitations",
+    "title": "Do attractive industries stay attractive?",
+    "section": "Limitations",
+    "text": "Limitations\n\nThe 2021 break. Eurostat changed its business statistics in 2021: turnover became net turnover and the populations were revised, and there is no year with both series. That is why I compare the positions of the industries relative to the median, not their levels.\nNominal euros. Growth is not adjusted for inflation. The medians move with inflation, so the quadrants still compare industries fairly within a period.\nDivisions are broad. A division like Software & IT services mixes very different businesses, and one EU figure hides big differences between countries.\nConfidential cells. 22 of the 67 industries are not in the back-test because Eurostat does not publish enough years for them at EU level, for example Pharmaceuticals after 2021."
+  },
+  {
+    "objectID": "cases/09-markets/index.html#how-it-was-built",
+    "href": "cases/09-markets/index.html#how-it-was-built",
+    "title": "Do attractive industries stay attractive?",
+    "section": "How it was built",
+    "text": "How it was built\nI downloaded the data from the Eurostat API and prepared the tables in Python: the two series, the periods, the quadrants, the shuffle test and the summary numbers. I then built the report in Power BI Desktop: the data model, the measures in DAX, the three pages and the layout.\nNotebook: 01-data"
+  },
+  {
+    "objectID": "cases/09-markets/index.html#ai-log",
+    "href": "cases/09-markets/index.html#ai-log",
+    "title": "Do attractive industries stay attractive?",
+    "section": "AI log",
+    "text": "AI log\n\n\n\n\n\n\n\n\n\nWhat I asked AI\nWhat I kept\nWhat I decided myself, and how I checked it\n\n\n\n\nIdeas for a Power BI case about which industries are worth entering\nThe question “do attractive industries stay attractive?”, EU-wide, before and after COVID and the energy crisis\nI chose the angle from the options and decided to look at the whole EU.\n\n\nPrepare the tables in Python\nThe tables for Power BI, the endpoint rule for growth and the shuffle test\nMany EU cells are confidential, so a strict rule left only 27 industries. I accepted the looser rule only because confidential values are left empty, never filled in.\n\n\nA design plan for the report in Power BI\nThe data model, the measures and the page layouts\nI built the report myself and changed it where the plan did not work, for example the median lines on the play-axis chart.\n\n\n\n\n\nPrevious case Light at 55° to 68° north"
   }
 ]

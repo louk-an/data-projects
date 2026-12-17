@@ -1,0 +1,100 @@
+---
+title: "Do attractive industries stay attractive?"
+subtitle: "67 EU industries before COVID and after the energy crisis, 2015–2024"
+toc: false
+---
+
+::: {.meta-row}
+[Data]{.label} Eurostat structural business statistics · [Methods]{.label} Quadrant back-test, rank correlation, shuffle test · [Tools]{.label} Python, Power BI · [Code](https://github.com/louk-an/data-projects/tree/main/cases/09-markets)
+:::
+
+## In short {.in-short}
+
+- I sorted 67 EU industries into four quadrants by turnover growth and margin, once for 2015–19 and once for 2021–24. Of the 45 industries with enough data in both periods, 24 stayed in the same quadrant. By chance about 11 would.
+- Margins hold, growth does not. The margin ranking of the two periods correlates at 0.91, the growth ranking only at 0.38.
+- Of the 14 industries that were attractive before and have data after, 8 were still attractive and 12 still had an above-median margin.
+
+::: {.stats}
+::: {}
+[24 of 45]{.num .accent} [industries stayed in the same quadrant]{.lbl}
+:::
+::: {}
+[11]{.num} [would stay by chance (median of 10,000 shuffles)]{.lbl}
+:::
+::: {}
+[0.91 / 0.38]{.num} [rank correlation of margin / growth, before vs after]{.lbl}
+:::
+:::
+
+## Why this question
+
+A common way to choose a market is a two-by-two: how fast it grows, and how much money is left from every euro of sales. The top right is "attractive". But a chart like that is a picture of the past. I wanted to check how much of it survives a few shocks, so I took the EU industries that looked attractive before COVID and checked where they were after COVID and the energy crisis.
+
+## The report
+
+The report has three pages. I built it in Power BI Desktop. In Power BI it is interactive: a switch between the two periods, a play axis through the years and tooltips on every bubble. Here it is shown as the exported static pages.
+
+::: {.column-body-outset}
+![Page 1. Each bubble is one industry, sized by turnover. Red: attractive in 2015–19. The table shows where those industries were in 2021–24.](report-1.jpg)
+:::
+
+::: {.column-body-outset}
+![Page 2. The same chart year by year, here at 2024. In Power BI a play axis runs through the years: the bubbles move far left and right, but hardly up or down. Growth changes a lot from year to year, margin very little.](report-2.jpg)
+:::
+
+::: {.column-body-outset}
+![Page 3. Rows are the quadrant in 2015–19, columns the quadrant in 2021–24. The diagonal is the industries that stayed.](report-3.jpg)
+:::
+
+[Download the report as a PDF](industries.pdf)
+
+## How to read it
+
+The horizontal axis is how fast turnover grew per year, the vertical axis how much of the turnover was left as gross operating surplus, which is roughly the operating profit before depreciation. The dashed lines are the median industry of the period, so they split the industries into four groups. *Attractive* is above both medians, *cash cow* has a high margin but slow growth, *growing, thin margin* is the opposite, and *unattractive* is below both.
+
+## Findings
+
+24 of the 45 industries were in the same quadrant in both periods. To check how many would stay by chance, I shuffled the 2021–24 quadrants between the industries 10,000 times. The median was 11, and 95% of the runs gave between 6 and 17. No run reached 24.
+
+Most of the stability comes from the margins. 12 of the 14 attractive industries still had a margin above the median in 2021–24. Six of them left the attractive quadrant, and four of those moved into cash cow: Legal & accounting, Other professional services, Waste management and Non-metallic minerals. Their margins stayed about the same, but they grew 3–6% a year, while the median industry grew 6.1%.
+
+Broadcasting is the only attractive industry that ended up unattractive. Its margin went from 18% to 10%, and its turnover fell by 2% a year. Some of this may come from Eurostat's change of method in 2021.
+
+The median growth was 4.0% a year in 2015–19 and 6.1% in 2021–24. EU consumer prices rose 1.2% and 6.0% a year in the same periods, so after 2021 the median industry grew at about the rate of inflation.
+
+Electricity and gas supply is the extreme case. Its turnover rose by 74% in 2022, but the margin stayed at around 6%, so the energy crisis did not make it attractive in this sense.
+
+## Data and method
+
+- **Data.** Eurostat structural business statistics for the EU27 (2020 composition), NACE divisions in sections B–N. Finance is not covered. 2015–2020 comes from the old tables (`sbs_na_*_r2`), 2021–2024 from the new table `sbs_ovw_act`. All values are in nominal euros.
+- **Two periods.** *Before* is 2015–2019 and *after* 2021–2024. 2020 is left out of both, because of COVID and because it is the last year of the old series.
+- **Growth** is the compound annual growth of turnover from the first to the last year with a published value. **Margin** is gross operating surplus divided by turnover, averaged over the years with both values.
+- **Enough data.** An industry needs a growth span of at least three years before and two after. 48 industries have enough data before, 54 after, and 45 in both. Values Eurostat marks as confidential are left empty, not estimated.
+- **Quadrants** are split at the unweighted median of each period. **Chance level**: I kept the 2015–19 quadrants and shuffled the 2021–24 quadrants between the industries 10,000 times. **Rank correlation** is Spearman's, before against after.
+
+## Limitations
+
+- **The 2021 break.** Eurostat changed its business statistics in 2021: turnover became net turnover and the populations were revised, and there is no year with both series. That is why I compare the positions of the industries relative to the median, not their levels.
+- **Nominal euros.** Growth is not adjusted for inflation. The medians move with inflation, so the quadrants still compare industries fairly within a period.
+- **Divisions are broad.** A division like *Software & IT services* mixes very different businesses, and one EU figure hides big differences between countries.
+- **Confidential cells.** 22 of the 67 industries are not in the back-test because Eurostat does not publish enough years for them at EU level, for example Pharmaceuticals after 2021.
+
+## How it was built
+
+I downloaded the data from the Eurostat API and prepared the tables in Python: the two series, the periods, the quadrants, the shuffle test and the summary numbers. I then built the report in Power BI Desktop: the data model, the measures in DAX, the three pages and the layout.
+
+Notebook: [01-data](https://github.com/louk-an/data-projects/blob/main/cases/09-markets/01-data.qmd)
+
+## AI log
+
+::: {.ai-log}
+| What I asked AI | What I kept | What I decided myself, and how I checked it |
+|---|---|---|
+| Ideas for a Power BI case about which industries are worth entering | The question "do attractive industries stay attractive?", EU-wide, before and after COVID and the energy crisis | I chose the angle from the options and decided to look at the whole EU. |
+| Prepare the tables in Python | The tables for Power BI, the endpoint rule for growth and the shuffle test | Many EU cells are confidential, so a strict rule left only 27 industries. I accepted the looser rule only because confidential values are left empty, never filled in. |
+| A design plan for the report in Power BI | The data model, the measures and the page layouts | I built the report myself and changed it where the plan did not work, for example the median lines on the play-axis chart. |
+:::
+
+::: {.case-nav}
+[[Previous case]{.label} [Light at 55° to 68° north]{.case-nav-title}](../06-light/index.qmd){.prev}
+:::

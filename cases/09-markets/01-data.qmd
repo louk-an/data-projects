@@ -1,0 +1,293 @@
+---
+title: "Case 9, step 1: tables for the Power BI report"
+---
+
+Working notebook, not part of the website. It downloads Eurostat structural business statistics (SBS) for the EU27 and writes four small CSV tables into `cases/09-markets/powerbi/`.
+
+**Question.** Do attractive industries stay attractive? An industry is "attractive" here when its turnover grows faster than the median industry and its gross operating surplus (GOS) per euro of turnover is higher than the median. I sort the industries into four quadrants before COVID and again after the energy shock, and check how many stayed in the same place.
+
+**Scope.** EU27 (2020 composition), NACE Rev. 2 divisions (2-digit) in sections B–N, finance (K) excluded because SBS does not cover it. Nominal euros.
+
+**The 2021 break.** Eurostat changed the SBS regulation in 2021 (EBS regulation). The old tables (`sbs_na_ind_r2`, `sbs_na_con_r2`, `sbs_na_dt_r2`, `sbs_na_1a_se_r2`) end in 2020. The new table `sbs_ovw_act` starts in 2021. There is **no overlap year**, the turnover concept changed (turnover → net turnover) and the populations were revised. So:
+
+- growth is only measured inside one series (2015–2019 in the old one, 2021–2024 in the new one); there is no 2020→2021 growth anywhere in the tables;
+- the two windows are compared by **position relative to that window's median**, not by levels, so a level shift that moves all industries together does not change the result;
+- the fact table keeps a `series` column, and the report shows the break as a gap.
+
+Raw JSON is cached in `data/markets/eurostat_raw/` (not in git). Delete a file to download it again.
+
+```{python}
+import json, urllib.request
+import numpy as np
+import pandas as pd
+from pathlib import Path
+
+ROOT = Path.cwd()
+while not (ROOT / "_quarto.yml").exists():
+    ROOT = ROOT.parent
+CASE = ROOT / "cases" / "09-markets"
+OUT = CASE / "powerbi"; OUT.mkdir(parents=True, exist_ok=True)
+RAW = ROOT / "data" / "markets" / "eurostat_raw"; RAW.mkdir(parents=True, exist_ok=True)
+
+API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
+GEO = "EU27_2020"
+
+def get(code, **params):
+    """Download one Eurostat dataset (JSON-stat 2.0), cached on disk."""
+    cache = RAW / f"{code}_{GEO}.json"
+    if not cache.exists():
+        q = "&".join([f"geo={GEO}", "lang=EN"] + [f"{k}={v}" for k, vs in params.items() for v in vs])
+        cache.write_bytes(urllib.request.urlopen(f"{API}/{code}?{q}", timeout=300).read())
+    return json.loads(cache.read_text(encoding="utf-8"))
+
+def tidy(j):
+    """JSON-stat to a long table. Keeps Eurostat's status flags; a flagged cell with no value stays empty."""
+    dims, sizes = j["id"], j["size"]
+    cats = [sorted(j["dimension"][d]["category"]["index"].items(), key=lambda kv: kv[1]) for d in dims]
+    cats = [[k for k, _ in c] for c in cats]
+    strides = np.cumprod([1] + sizes[::-1])[:-1][::-1]
+    keys = set(j["value"]) | set(j.get("status", {}))
+    rows = []
+    for k in keys:
+        i = int(k); pos = []
+        for s in strides:
+            pos.append(i // s); i %= s
+        rec = {d: cats[n][p] for n, (d, p) in enumerate(zip(dims, pos))}
+        rec["value"] = j["value"].get(k)
+        rec["flag"] = j.get("status", {}).get(k, "")
+        rows.append(rec)
+    return pd.DataFrame(rows)
+```
+
+## Divisions
+
+The 2-digit NACE divisions in B–N without K, with short names for the charts.
+
+```{python}
+names = {
+ "B05":"Coal mining","B06":"Oil & gas extraction","B07":"Metal ore mining","B08":"Other mining & quarrying","B09":"Mining support services",
+ "C10":"Food","C11":"Beverages","C12":"Tobacco","C13":"Textiles","C14":"Clothing","C15":"Leather & footwear",
+ "C16":"Wood products","C17":"Paper","C18":"Printing","C19":"Coke & refined petroleum","C20":"Chemicals","C21":"Pharmaceuticals",
+ "C22":"Rubber & plastics","C23":"Non-metallic minerals","C24":"Basic metals","C25":"Fabricated metal products",
+ "C26":"Computers & electronics","C27":"Electrical equipment","C28":"Machinery","C29":"Motor vehicles","C30":"Other transport equipment",
+ "C31":"Furniture","C32":"Other manufacturing","C33":"Repair & installation of machinery",
+ "D35":"Electricity & gas supply",
+ "E36":"Water supply","E37":"Sewerage","E38":"Waste management","E39":"Remediation",
+ "F41":"Building construction","F42":"Civil engineering","F43":"Specialised construction",
+ "G45":"Motor vehicle trade & repair","G46":"Wholesale","G47":"Retail",
+ "H49":"Land transport","H50":"Water transport","H51":"Air transport","H52":"Warehousing & transport support","H53":"Postal & courier",
+ "I55":"Accommodation","I56":"Food & beverage service",
+ "J58":"Publishing","J59":"Film, video & music","J60":"Broadcasting","J61":"Telecommunications","J62":"Software & IT services","J63":"Information services",
+ "L68":"Real estate",
+ "M69":"Legal & accounting","M70":"Head offices & management consulting","M71":"Architecture & engineering","M72":"Scientific R&D",
+ "M73":"Advertising & market research","M74":"Other professional services","M75":"Veterinary",
+ "N77":"Rental & leasing","N78":"Employment services","N79":"Travel agencies & tour operators","N80":"Security services",
+ "N81":"Building services & landscaping","N82":"Office support services",
+}
+section_names = {"B":"Mining","C":"Manufacturing","D":"Energy","E":"Water & waste","F":"Construction","G":"Trade",
+                 "H":"Transport","I":"Hotels & restaurants","J":"Information & communication","L":"Real estate",
+                 "M":"Professional services","N":"Support services"}
+divs = list(names)
+```
+
+## Old series, 2015–2020
+
+```{python}
+old_ind = {"V12110":"turnover_meur","V12150":"value_added_meur","V12170":"gos_meur","V16110":"persons_employed","V11110":"enterprises"}
+old = []
+for code in ["sbs_na_ind_r2", "sbs_na_con_r2", "sbs_na_dt_r2", "sbs_na_1a_se_r2"]:
+    t = tidy(get(code))
+    t = t[t.nace_r2.isin(divs) & t.indic_sb.isin(old_ind)]
+    old.append(t.rename(columns={"indic_sb":"indic"}))
+old = pd.concat(old)
+old["measure"] = old.indic.map(old_ind)
+old["year"] = old.time.astype(int)
+old = old[old.year.between(2015, 2020)]
+old["series"] = "SBS old (to 2020)"
+print(old.groupby("measure").value.count())
+```
+
+## New series, 2021 onwards
+
+```{python}
+new_ind = {"NETTUR_MEUR":"turnover_meur","AV_MEUR":"value_added_meur","GOS_MEUR":"gos_meur","EMP_NR":"persons_employed","ENT_NR":"enterprises"}
+new = tidy(get("sbs_ovw_act"))
+new = new[new.nace_r2.isin(divs) & new.indic_sbs.isin(new_ind)].rename(columns={"indic_sbs":"indic"})
+new["measure"] = new.indic.map(new_ind)
+new["year"] = new.time.astype(int)
+new["series"] = "SBS new (from 2021)"
+print(new.groupby("measure").value.count(), new.year.unique())
+```
+
+## Fact table
+
+One row per division × year, the five measures in columns plus the derived margin, productivity and growth. A value that Eurostat does not publish (confidential `c` or missing) stays empty; the `flags` column lists the Eurostat flags for that row (`e` estimated, `p` provisional, `c` confidential, `u` low reliability, `d` definition differs). Growth is empty in 2015 (no earlier year loaded) and in 2021 (the break).
+
+```{python}
+long = pd.concat([old, new])
+wide = long.pivot_table(index=["nace_r2", "year", "series"], columns="measure", values="value", aggfunc="first").reset_index()
+flags = (long[long.flag != ""].groupby(["nace_r2", "year"]).apply(
+            lambda g: "; ".join(f"{m}:{f}" for m, f in zip(g.measure, g.flag)), include_groups=False)
+         .rename("flags").reset_index())
+fact = wide.merge(flags, on=["nace_r2", "year"], how="left").fillna({"flags": ""})
+fact = fact.sort_values(["nace_r2", "year"])
+fact["margin_pct"] = 100 * fact.gos_meur / fact.turnover_meur
+fact["productivity_keur"] = 1000 * fact.value_added_meur / fact.persons_employed
+prev = fact.groupby("nace_r2").turnover_meur.shift()
+same = fact.groupby("nace_r2").series.shift() == fact.series
+fact["turnover_yoy_pct"] = np.where(same, 100 * (fact.turnover_meur / prev - 1), np.nan)
+fact = fact.rename(columns={"nace_r2": "nace"})
+cols = ["nace", "year", "series", "turnover_meur", "value_added_meur", "gos_meur", "persons_employed", "enterprises",
+        "margin_pct", "productivity_keur", "turnover_yoy_pct", "flags"]
+fact = fact[cols]
+for c in ["margin_pct", "productivity_keur", "turnover_yoy_pct"]:
+    fact[c] = fact[c].round(2)
+fact.to_csv(OUT / "fact_industry_year.csv", index=False)
+print(fact.shape, fact.year.min(), fact.year.max())
+print("Empty turnover cells:", fact.turnover_meur.isna().sum(), "| empty GOS cells:", fact.gos_meur.isna().sum())
+```
+
+## Dimension table
+
+```{python}
+dim = pd.DataFrame({"nace": divs, "industry": [names[d] for d in divs]})
+dim["section"] = dim.nace.str[0]
+dim["section_name"] = dim.section.map(section_names)
+dim["label"] = dim.nace + " " + dim.industry
+dim["sort"] = range(len(dim))
+dim.to_csv(OUT / "dim_industry.csv", index=False)
+```
+
+## Prices
+
+SBS is in current euros. There is no industry price index that covers services and manufacturing in the same way, so the tables stay **nominal**. For reference, the derived table gives EU consumer price inflation (HICP, all items, annual average, `prc_hicp_aind`) over the same windows: an industry whose turnover grew slower than that shrank in real terms, roughly.
+
+```{python}
+h = tidy(get("prc_hicp_aind", coicop=["CP00"], unit=["INX_A_AVG"]))
+hicp = h.assign(year=h.time.astype(int)).set_index("year").value.astype(float)
+def hicp_cagr(a, b):
+    return 100 * ((hicp[b] / hicp[a]) ** (1 / (b - a)) - 1)
+```
+
+## Back-test: before and after
+
+Two windows, each inside one series:
+
+- **Before**: 2015–2019. Pre-COVID, four growth years. 2020 is left out of the window on purpose (one-off COVID year at the end of the old series).
+- **After**: 2021–2024. After COVID, through the energy shock of 2022 and its aftermath, three growth years.
+
+Eurostat keeps many EU27 cells confidential (`c`), sometimes for single years in the middle of a run, and for a few divisions (computers and electronics C26, publishing J58, information services J63, travel agencies N79) for every year. I do not fill any of them in. Instead, growth runs from the **first to the last year with a published turnover** inside the window (`growth_from`, `growth_to`), and the margin is the mean of the years that are published. A division takes part in a window only if growth spans at least 3 years and at least 3 margin years are published (before), or 2 and 2 (after). The others get the quadrant "Not enough data" and are left out of the medians and the back-test.
+
+Per window: turnover CAGR, average margin (GOS / turnover, mean of the yearly ratios), size (turnover in the last year), labour productivity (value added per person employed, last year). Quadrant: growth above or below the median division of that window, margin above or below the median. The medians are of the divisions (unweighted), so each industry counts once.
+
+```{python}
+WINDOWS = {"Before (2015-2019)": (2015, 2019), "After (2021-2024)": (2021, 2024)}
+MIN_SPAN = {(2015, 2019): 3, (2021, 2024): 2}   # growth years needed, and years of margin needed
+
+def endpoint(f, a, b, last):
+    """First (or last) year in [a, b] with a published turnover, per division."""
+    t = f.turnover_meur.dropna().reset_index()
+    t = t[t.year.between(a, b)].sort_values("year", ascending=not last)
+    return t.groupby("nace").first()
+
+def window_stats(a, b):
+    f = fact[fact.year.between(a, b)].set_index(["nace", "year"])
+    s0, s1 = endpoint(f, a, b, last=False), endpoint(f, a, b, last=True)
+    span = s1.year - s0.year
+    d = pd.DataFrame({
+        "growth_from": s0.year, "growth_to": s1.year,
+        "turnover_cagr_pct": 100 * ((s1.turnover_meur / s0.turnover_meur) ** (1 / span.where(span > 0)) - 1),
+        "margin_avg_pct": f.margin_pct.groupby(level="nace").mean(),
+        "margin_years": f.margin_pct.groupby(level="nace").count(),
+        "turnover_last_meur": s1.turnover_meur,
+        "productivity_last_keur": f.productivity_keur.dropna().groupby(level="nace").last(),
+        "persons_last": f.persons_employed.dropna().groupby(level="nace").last(),
+    }).reindex(divs)
+    need = MIN_SPAN[(a, b)]
+    d["complete"] = (span.reindex(divs) >= need) & (d.margin_years >= need)
+    ok = d[d.complete]
+    d["growth_median"] = ok.turnover_cagr_pct.median()
+    d["margin_median"] = ok.margin_avg_pct.median()
+    hi_g = d.turnover_cagr_pct > d.growth_median
+    hi_m = d.margin_avg_pct > d.margin_median
+    d["quadrant"] = np.select([hi_g & hi_m, ~hi_g & hi_m, hi_g & ~hi_m], ["Attractive", "Cash cow", "Growing, thin margin"], "Unattractive")
+    d.loc[~d.complete, "quadrant"] = "Not enough data"
+    d["growth_rank"] = ok.turnover_cagr_pct.rank(ascending=False)
+    d["margin_rank"] = ok.margin_avg_pct.rank(ascending=False)
+    d["hicp_cagr_pct"] = hicp_cagr(a, b)
+    d["first_year"], d["last_year"] = a, b
+    d.index.name = "nace"
+    return d
+
+derived = pd.concat([window_stats(a, b).assign(window=w) for w, (a, b) in WINDOWS.items()]).reset_index()
+num = ["turnover_cagr_pct", "margin_avg_pct", "turnover_last_meur", "productivity_last_keur", "growth_median", "margin_median", "hicp_cagr_pct"]
+derived[num] = derived[num].round(2)
+derived = derived[["nace", "window", "first_year", "last_year", "growth_from", "growth_to", "turnover_cagr_pct", "margin_avg_pct", "turnover_last_meur",
+                   "productivity_last_keur", "persons_last", "growth_median", "margin_median", "hicp_cagr_pct",
+                   "quadrant", "growth_rank", "margin_rank", "complete"]]
+derived.to_csv(OUT / "derived_industry_window.csv", index=False)
+derived.groupby("window")[["growth_median", "margin_median", "hicp_cagr_pct"]].first()
+```
+
+## Transitions
+
+One row per division: quadrant before, quadrant after. This table feeds the transition matrix page.
+
+```{python}
+b = derived[derived.window.str.startswith("Before")].set_index("nace")
+a = derived[derived.window.str.startswith("After")].set_index("nace")
+tr = pd.DataFrame({"quadrant_before": b.quadrant, "quadrant_after": a.quadrant,
+                   "growth_before": b.turnover_cagr_pct, "growth_after": a.turnover_cagr_pct,
+                   "margin_before": b.margin_avg_pct, "margin_after": a.margin_avg_pct}).reset_index()
+tr["in_backtest"] = (tr.quadrant_before != "Not enough data") & (tr.quadrant_after != "Not enough data")
+tr["stayed"] = np.where(tr.in_backtest, tr.quadrant_before == tr.quadrant_after, None)
+tr.to_csv(OUT / "transition_industry.csv", index=False)
+
+both = tr[tr.in_backtest].astype({"stayed": bool})
+print("Divisions in the back-test:", len(both), "of", len(tr))
+print(pd.crosstab(both.quadrant_before, both.quadrant_after, margins=True))
+print("Stayed in the same quadrant:", both.stayed.sum(), f"({both.stayed.mean():.0%})")
+print("Spearman, margin before vs after:", round(both.margin_before.corr(both.margin_after, method="spearman"), 2))
+print("Spearman, growth before vs after:", round(both.growth_before.corr(both.growth_after, method="spearman"), 2))
+```
+
+```{python}
+# The industries that were attractive before, and where they are now
+both[both.quadrant_before == "Attractive"].merge(dim[["nace", "industry"]]).sort_values("growth_before", ascending=False)
+```
+
+## Shuffle test
+
+How many divisions would stay in the same quadrant if the "after" positions were random? 10 000 shuffles of the after-quadrants across divisions.
+
+```{python}
+rng = np.random.default_rng(9)
+qa = both.quadrant_after.to_numpy(); qb = both.quadrant_before.to_numpy()
+sims = np.array([(rng.permutation(qa) == qb).sum() for _ in range(10_000)])
+obs = both.stayed.sum()
+print(f"Observed {obs}; random median {np.median(sims):.0f}, 95% range {np.percentile(sims, 2.5):.0f}-{np.percentile(sims, 97.5):.0f}; "
+      f"share of shuffles at least as high: {(sims >= obs).mean():.3f}")
+```
+
+## Summary table
+
+Headline numbers for the cards on the transition page, so they come from this notebook and are not typed by hand.
+
+```{python}
+att = both[both.quadrant_before == "Attractive"]
+summary = pd.DataFrame([
+    ("Divisions in the back-test", len(both), "count"),
+    ("Stayed in the same quadrant", obs, "count"),
+    ("Stayed, share", round(100 * obs / len(both), 1), "%"),
+    ("Stayed if random, median", float(np.median(sims)), "count"),
+    ("Stayed if random, 97.5th percentile", float(np.percentile(sims, 97.5)), "count"),
+    ("Attractive before", len(att), "count"),
+    ("Attractive before and after", int((att.quadrant_after == "Attractive").sum()), "count"),
+    ("Attractive before, margin still above median after", int(att.quadrant_after.isin(["Attractive", "Cash cow"]).sum()), "count"),
+    ("Rank correlation of margin, before vs after", round(both.margin_before.corr(both.margin_after, method="spearman"), 2), "Spearman"),
+    ("Rank correlation of growth, before vs after", round(both.growth_before.corr(both.growth_after, method="spearman"), 2), "Spearman"),
+], columns=["metric", "value", "unit"])
+summary["sort"] = range(len(summary))
+summary.to_csv(OUT / "backtest_summary.csv", index=False)
+summary
+```

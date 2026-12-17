@@ -59,4 +59,5 @@ Notebooks: [01-daylight](https://github.com/louk-an/data-projects/blob/main/case
 
 ::: {.case-nav}
 [[Previous case]{.label} [Debt in enforcement, Sweden and Finland 2010–2025]{.case-nav-title}](../07-debt/index.qmd){.prev}
+[[Next case]{.label} [Do attractive industries stay attractive?]{.case-nav-title}](../09-markets/index.qmd){.next}
 :::

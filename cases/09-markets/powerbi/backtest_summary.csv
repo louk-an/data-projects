@@ -1,0 +1,11 @@
+metric,value,unit,sort
+Divisions in the back-test,45.0,count,0
+Stayed in the same quadrant,24.0,count,1
+"Stayed, share",53.3,%,2
+"Stayed if random, median",11.0,count,3
+"Stayed if random, 97.5th percentile",17.0,count,4
+Attractive before,14.0,count,5
+Attractive before and after,8.0,count,6
+"Attractive before, margin still above median after",12.0,count,7
+"Rank correlation of margin, before vs after",0.91,Spearman,8
+"Rank correlation of growth, before vs after",0.38,Spearman,9

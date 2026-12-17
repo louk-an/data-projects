@@ -1,0 +1,667 @@
+nace,year,series,turnover_meur,value_added_meur,gos_meur,persons_employed,enterprises,margin_pct,productivity_keur,turnover_yoy_pct,flags
+B05,2015,SBS old (to 2020),,,,153291.0,,,,,enterprises:|C; gos_meur:|C; turnover_meur:|C; value_added_meur:|C
+B05,2016,SBS old (to 2020),,,,148809.0,,,,,value_added_meur:|C; gos_meur:|C; enterprises:|C; turnover_meur:|C
+B05,2017,SBS old (to 2020),10743.2,,,127461.0,206.0,,,,value_added_meur:|C; gos_meur:|C
+B05,2018,SBS old (to 2020),9033.5,6370.4,2375.0,126373.0,200.0,26.29,50.41,-15.91,enterprises:du
+B05,2019,SBS old (to 2020),7120.6,,,113936.0,163.0,,,-21.18,value_added_meur:|C; gos_meur:|C
+B05,2020,SBS old (to 2020),5756.4,3667.8,637.7,111829.0,146.0,11.08,32.8,-19.16,enterprises:e
+B05,2021,SBS new (from 2021),7363.78,4870.25,,110016.0,127.0,,44.27,,persons_employed:e; gos_meur:|C; enterprises:e; value_added_meur:e; turnover_meur:e
+B05,2022,SBS new (from 2021),11602.76,8244.12,,105000.0,120.0,,78.52,57.57,enterprises:e; persons_employed:e; gos_meur:|C
+B05,2023,SBS new (from 2021),12100.0,8372.77,,110000.0,125.0,,76.12,4.29,gos_meur:|C; turnover_meur:e; persons_employed:e
+B05,2024,SBS new (from 2021),9794.71,5274.76,,105105.0,109.0,,50.19,-19.05,gos_meur:|C
+B06,2015,SBS old (to 2020),89259.4,16718.9,13179.0,59898.0,323.0,14.76,279.12,,
+B06,2016,SBS old (to 2020),69390.1,10411.2,7144.0,48881.0,279.0,10.3,212.99,-22.26,
+B06,2017,SBS old (to 2020),35720.1,12371.2,10194.0,37517.0,281.0,28.54,329.75,-48.52,
+B06,2018,SBS old (to 2020),47192.2,18240.7,16072.0,24991.0,,34.06,729.89,32.12,enterprises:|C
+B06,2019,SBS old (to 2020),29950.6,7916.6,6118.9,,207.0,20.43,,-36.53,persons_employed:|C
+B06,2020,SBS old (to 2020),18570.6,2752.0,1182.0,18800.0,202.0,6.36,146.38,-38.0,gos_meur:e; persons_employed:e
+B06,2021,SBS new (from 2021),38896.77,8845.5,7402.96,17100.0,190.0,19.03,517.28,,enterprises:e
+B06,2022,SBS new (from 2021),101000.0,31473.06,29860.5,16559.0,186.0,29.56,1900.66,159.66,turnover_meur:e
+B06,2023,SBS new (from 2021),70763.59,9882.83,8168.29,17638.0,200.0,11.54,560.31,-29.94,enterprises:e
+B06,2024,SBS new (from 2021),60810.92,13181.6,11119.22,19102.0,176.0,18.28,690.06,-14.06,
+B07,2017,SBS old (to 2020),12109.8,,,,387.0,,,,persons_employed:|C; value_added_meur:|C; gos_meur:|C
+B07,2018,SBS old (to 2020),10901.0,5458.0,3596.0,44500.0,382.0,32.99,122.65,-9.98,
+B07,2019,SBS old (to 2020),11527.0,5734.6,3684.4,53008.0,340.0,31.96,108.18,5.74,
+B07,2020,SBS old (to 2020),12500.3,6364.7,4202.6,54220.0,,33.62,117.39,8.44,enterprises:|C
+B07,2021,SBS new (from 2021),16583.2,9744.71,7247.52,,370.0,43.7,,,gos_meur:e; value_added_meur:e; enterprises:e; persons_employed:|C; turnover_meur:e
+B07,2022,SBS new (from 2021),16600.0,8634.34,6191.13,,379.0,37.3,,0.1,persons_employed:|C; turnover_meur:e
+B07,2023,SBS new (from 2021),15948.69,7195.92,4547.56,,378.0,28.51,,-3.92,persons_employed:|C
+B07,2024,SBS new (from 2021),,,,,364.0,,,,value_added_meur:|C; gos_meur:|C; turnover_meur:|C; persons_employed:|C
+B08,2015,SBS old (to 2020),29054.1,9856.1,4384.0,170191.0,16207.0,15.09,57.91,,
+B08,2016,SBS old (to 2020),28110.0,9480.1,4133.0,166602.0,15442.0,14.7,56.9,-3.25,
+B08,2017,SBS old (to 2020),27741.0,9530.6,4197.0,161592.0,14873.0,15.13,58.98,-1.31,
+B08,2018,SBS old (to 2020),29868.6,10141.1,4789.0,161467.0,14618.0,16.03,62.81,7.67,
+B08,2019,SBS old (to 2020),30560.6,10557.5,4854.1,162707.0,14254.0,15.88,64.89,2.32,
+B08,2020,SBS old (to 2020),29641.5,10667.7,5082.2,159687.0,14300.0,17.15,66.8,-3.01,
+B08,2021,SBS new (from 2021),32860.13,11485.83,5738.38,161924.0,14302.0,17.46,70.93,,
+B08,2022,SBS new (from 2021),35585.66,12197.85,6118.71,160580.0,14100.0,17.19,75.96,8.29,enterprises:e
+B08,2023,SBS new (from 2021),35962.52,12527.47,6078.65,158960.0,13900.0,16.9,78.81,1.06,enterprises:e
+B08,2024,SBS new (from 2021),36813.36,13209.81,6527.47,159052.0,13900.0,17.73,83.05,2.37,enterprises:e
+B09,2015,SBS old (to 2020),11150.3,3929.2,1970.0,,1599.0,17.67,,,persons_employed:|C
+B09,2016,SBS old (to 2020),8047.3,3428.2,1732.0,,1694.0,21.52,,-27.83,persons_employed:|C
+B09,2017,SBS old (to 2020),6426.9,,,,1761.0,,,-20.14,value_added_meur:|C; persons_employed:|C; gos_meur:|C
+B09,2018,SBS old (to 2020),7121.7,3950.6,,40668.0,1914.0,,97.14,10.81,gos_meur:|C
+B09,2019,SBS old (to 2020),7235.5,,,,1968.0,,,1.6,value_added_meur:|C; gos_meur:|C; persons_employed:|C
+B09,2020,SBS old (to 2020),6632.4,3635.0,1825.8,40106.0,2035.0,27.53,90.63,-8.34,
+B09,2021,SBS new (from 2021),6085.72,2479.29,,33833.0,2100.0,,73.28,,gos_meur:|C; enterprises:e
+B09,2022,SBS new (from 2021),8295.33,3602.02,,34112.0,2251.0,,105.59,36.31,gos_meur:|C
+B09,2023,SBS new (from 2021),,3110.48,1067.81,,2300.0,,,,persons_employed:|C; turnover_meur:|C; enterprises:e
+B09,2024,SBS new (from 2021),8758.88,3522.06,1375.76,,2400.0,15.71,,,enterprises:e; persons_employed:|C
+C10,2015,SBS old (to 2020),851000.0,160000.0,62000.0,3700000.0,258351.0,7.29,43.24,,gos_meur:de; persons_employed:de; turnover_meur:de; value_added_meur:de
+C10,2016,SBS old (to 2020),859000.0,170000.0,64000.0,3855620.0,257600.0,7.45,44.09,0.94,gos_meur:de; turnover_meur:de; value_added_meur:du
+C10,2017,SBS old (to 2020),930000.0,170000.0,64000.0,3937471.0,251655.0,6.88,43.17,8.27,gos_meur:de; value_added_meur:du; turnover_meur:de
+C10,2018,SBS old (to 2020),940137.8,182684.0,65379.0,4100000.0,260257.0,6.95,44.56,1.09,persons_employed:de
+C10,2019,SBS old (to 2020),967032.3,190071.5,67883.6,4176080.0,263271.0,7.02,45.51,2.86,
+C10,2020,SBS old (to 2020),,190000.0,70000.0,4128123.0,260000.0,,46.03,,gos_meur:u; turnover_meur:|C; value_added_meur:e; enterprises:e
+C10,2021,SBS new (from 2021),1042468.19,205860.65,76924.01,4222121.0,269820.0,7.38,48.76,,
+C10,2022,SBS new (from 2021),1257923.05,219180.19,82259.67,4271457.0,273836.0,6.54,51.31,20.67,
+C10,2023,SBS new (from 2021),1322740.39,246433.86,99548.33,4297420.0,272977.0,7.53,57.34,5.15,
+C10,2024,SBS new (from 2021),1352370.11,267090.31,108510.52,4367211.0,273223.0,8.02,61.16,2.24,
+C11,2015,SBS old (to 2020),,,,400000.0,,,,,value_added_meur:|C; turnover_meur:|C; persons_employed:du; gos_meur:|C; enterprises:|C
+C11,2016,SBS old (to 2020),,,,380000.0,28000.0,,,,turnover_meur:|C; persons_employed:de; enterprises:de; gos_meur:|C; value_added_meur:|C
+C11,2017,SBS old (to 2020),,,,425256.0,29000.0,,,,turnover_meur:|C; gos_meur:|C; enterprises:de; value_added_meur:|C
+C11,2018,SBS old (to 2020),152455.1,38885.1,21224.0,420709.0,29000.0,13.92,92.43,,enterprises:de
+C11,2019,SBS old (to 2020),,40000.0,21282.0,440000.0,30000.0,,90.91,,enterprises:u; value_added_meur:u; gos_meur:u; persons_employed:e; turnover_meur:|C
+C11,2020,SBS old (to 2020),140000.0,,,429979.0,31000.0,,,,value_added_meur:|C; gos_meur:|C; turnover_meur:u; enterprises:e
+C11,2021,SBS new (from 2021),153672.52,42749.36,23486.13,438546.0,34311.0,15.28,97.48,,
+C11,2022,SBS new (from 2021),182913.95,46674.91,25775.99,450000.0,35202.0,14.09,103.72,19.03,persons_employed:e
+C11,2023,SBS new (from 2021),200000.0,50000.0,,475732.0,36000.0,,105.1,9.34,value_added_meur:e; gos_meur:|C; enterprises:e; turnover_meur:e
+C11,2024,SBS new (from 2021),190000.0,50000.0,,448409.0,35889.0,,111.51,-5.0,turnover_meur:e; value_added_meur:e; gos_meur:|C
+C12,2015,SBS old (to 2020),,,,,290.0,,,,persons_employed:|C; turnover_meur:|C; gos_meur:|C; value_added_meur:|C
+C12,2016,SBS old (to 2020),,,,36366.0,317.0,,,,turnover_meur:|C; gos_meur:|C; value_added_meur:|C
+C12,2017,SBS old (to 2020),,,,36034.0,315.0,,,,gos_meur:|C; turnover_meur:|C; value_added_meur:|C
+C12,2018,SBS old (to 2020),36087.4,7341.9,5084.0,42036.0,307.0,14.09,174.66,,
+C12,2019,SBS old (to 2020),36943.1,7461.1,4708.9,41203.0,305.0,12.75,181.08,2.37,
+C12,2020,SBS old (to 2020),39088.9,8841.0,6540.3,39861.0,319.0,16.73,221.8,5.81,
+C12,2021,SBS new (from 2021),24568.44,7833.69,5564.07,39102.0,300.0,22.65,200.34,,enterprises:e
+C12,2022,SBS new (from 2021),25603.5,8184.02,5752.91,38272.0,,22.47,213.84,4.21,enterprises:|C
+C12,2023,SBS new (from 2021),28184.77,9041.83,6554.57,41573.0,300.0,23.26,217.49,10.08,enterprises:e
+C12,2024,SBS new (from 2021),30195.38,9789.35,7073.25,42408.0,293.0,23.42,230.84,7.13,
+C13,2015,SBS old (to 2020),70000.0,20000.0,,552341.0,56700.0,,36.21,,value_added_meur:du; gos_meur:|C; turnover_meur:du; enterprises:de
+C13,2016,SBS old (to 2020),70000.0,,7000.0,554204.0,58000.0,10.0,,0.0,gos_meur:de; enterprises:de; value_added_meur:|C; turnover_meur:du
+C13,2017,SBS old (to 2020),70000.0,21000.0,,559848.0,56300.0,,37.51,0.0,value_added_meur:du; gos_meur:|C; turnover_meur:du; enterprises:de
+C13,2018,SBS old (to 2020),73548.9,21788.3,7113.0,568487.0,58878.0,9.67,38.33,5.07,
+C13,2019,SBS old (to 2020),,22000.0,7000.0,551452.0,60000.0,,39.89,,turnover_meur:|C; gos_meur:e; enterprises:e; value_added_meur:e
+C13,2020,SBS old (to 2020),67318.4,20654.8,6796.1,538560.0,60000.0,10.1,38.35,,enterprises:u
+C13,2021,SBS new (from 2021),80000.0,24000.0,9000.0,,63731.0,11.25,,,gos_meur:e; value_added_meur:e; turnover_meur:e; persons_employed:|C
+C13,2022,SBS new (from 2021),,,,540000.0,65520.0,,,,persons_employed:e; turnover_meur:|C; value_added_meur:|C; gos_meur:|C
+C13,2023,SBS new (from 2021),80000.0,,,530000.0,65971.0,,,,value_added_meur:|C; persons_employed:e; turnover_meur:e; gos_meur:|C
+C13,2024,SBS new (from 2021),79862.85,24486.29,7783.85,511671.0,66431.0,9.75,47.86,-0.17,
+C14,2015,SBS old (to 2020),65879.7,17974.9,5150.0,918163.0,116547.0,7.82,19.58,,
+C14,2016,SBS old (to 2020),65760.7,18405.0,5293.0,912264.0,119140.0,8.05,20.18,-0.18,
+C14,2017,SBS old (to 2020),67845.4,19658.0,5983.0,896000.0,118782.0,8.82,21.94,3.17,persons_employed:de
+C14,2018,SBS old (to 2020),68018.0,19957.9,5748.0,896620.0,125000.0,8.45,22.26,0.25,enterprises:de
+C14,2019,SBS old (to 2020),70842.8,21244.4,7021.7,860000.0,127393.0,9.91,24.7,4.15,persons_employed:e
+C14,2020,SBS old (to 2020),59964.7,17445.2,4747.6,800000.0,127062.0,7.92,21.81,-15.36,persons_employed:e
+C14,2021,SBS new (from 2021),,20000.0,7010.13,746688.0,130000.0,,26.78,,value_added_meur:e; turnover_meur:|C; enterprises:e
+C14,2022,SBS new (from 2021),76000.0,22000.0,7900.0,742000.0,134393.0,10.39,29.65,,gos_meur:e; value_added_meur:e; persons_employed:e; turnover_meur:e
+C14,2023,SBS new (from 2021),78720.96,23204.37,7958.43,730000.0,130000.0,10.11,31.79,3.58,enterprises:e; persons_employed:e
+C14,2024,SBS new (from 2021),73654.12,23236.01,8048.36,691490.0,133840.0,10.93,33.6,-6.44,
+C15,2015,SBS old (to 2020),51902.9,13745.7,5255.0,,36400.0,10.12,,,persons_employed:|C; enterprises:de
+C15,2016,SBS old (to 2020),51380.3,14052.3,5377.0,434826.0,36700.0,10.47,32.32,-1.01,enterprises:de
+C15,2017,SBS old (to 2020),52470.5,14665.5,5538.0,,37200.0,10.55,,2.12,persons_employed:|C; enterprises:de
+C15,2018,SBS old (to 2020),54408.4,15386.0,5604.0,439531.0,36776.0,10.3,35.01,3.69,
+C15,2019,SBS old (to 2020),55000.0,16000.0,6010.0,423000.0,36000.0,10.93,37.83,1.09,turnover_meur:e; persons_employed:e; value_added_meur:e; enterprises:e; gos_meur:e
+C15,2020,SBS old (to 2020),,,,385999.0,34000.0,,,,gos_meur:|C; turnover_meur:|C; enterprises:u; value_added_meur:|C
+C15,2021,SBS new (from 2021),52000.0,16000.0,6000.0,380000.0,34740.0,11.54,42.11,,turnover_meur:e; gos_meur:e; value_added_meur:e; persons_employed:e
+C15,2022,SBS new (from 2021),63158.44,19250.11,8410.0,395656.0,,13.32,48.65,21.46,gos_meur:e; enterprises:|C
+C15,2023,SBS new (from 2021),63666.98,20151.64,8610.13,400000.0,34082.0,13.52,50.38,0.81,persons_employed:e
+C15,2024,SBS new (from 2021),60000.0,20000.0,9000.0,,33323.0,15.0,,-5.76,turnover_meur:e; gos_meur:e; persons_employed:|C; value_added_meur:e
+C16,2015,SBS old (to 2020),117993.3,28963.5,9939.0,906436.0,162177.0,8.42,31.95,,
+C16,2016,SBS old (to 2020),117068.6,29677.1,10700.0,892304.0,159562.0,9.14,33.26,-0.78,gos_meur:de
+C16,2017,SBS old (to 2020),121273.1,31183.2,11316.0,899637.0,160190.0,9.33,34.66,3.59,
+C16,2018,SBS old (to 2020),130000.0,35000.0,14000.0,922005.0,160000.0,10.77,37.96,7.2,enterprises:du; turnover_meur:du; value_added_meur:du; gos_meur:du
+C16,2019,SBS old (to 2020),135470.5,36392.7,13772.9,926000.0,159909.0,10.17,39.3,4.21,persons_employed:e
+C16,2020,SBS old (to 2020),132015.3,36720.5,14447.6,912247.0,157089.0,10.94,40.25,-2.55,
+C16,2021,SBS new (from 2021),168000.0,50000.0,25000.0,930000.0,161312.0,14.88,53.76,,gos_meur:e; turnover_meur:e; persons_employed:e; value_added_meur:e
+C16,2022,SBS new (from 2021),200000.0,55000.0,28000.0,950000.0,161580.0,14.0,57.89,19.05,gos_meur:e; turnover_meur:e; value_added_meur:e; persons_employed:e
+C16,2023,SBS new (from 2021),169000.0,44000.0,17200.0,910000.0,162485.0,10.18,48.35,-15.5,value_added_meur:e; persons_employed:e; gos_meur:e; turnover_meur:e
+C16,2024,SBS new (from 2021),162000.0,43000.0,15600.0,890000.0,162614.0,9.63,48.31,-4.14,value_added_meur:e; turnover_meur:e; gos_meur:e; persons_employed:e
+C17,2015,SBS old (to 2020),170791.9,40124.4,16082.0,587171.0,17800.0,9.42,68.34,,enterprises:de
+C17,2016,SBS old (to 2020),173384.4,41212.5,16922.0,591993.0,18400.0,9.76,69.62,1.52,enterprises:de
+C17,2017,SBS old (to 2020),180911.7,43579.6,18060.0,607528.0,17700.0,9.98,71.73,4.34,enterprises:de
+C17,2018,SBS old (to 2020),190534.0,48073.3,20906.0,627709.0,18340.0,10.97,76.59,5.32,
+C17,2019,SBS old (to 2020),189000.0,48400.0,20100.0,635000.0,18248.0,10.63,76.22,-0.81,turnover_meur:e; value_added_meur:e; gos_meur:e; persons_employed:e
+C17,2020,SBS old (to 2020),178000.0,46200.0,18900.0,620000.0,18242.0,10.62,74.52,-5.82,gos_meur:e; value_added_meur:e; turnover_meur:e; persons_employed:e
+C17,2021,SBS new (from 2021),204000.0,48984.84,20511.66,630000.0,18328.0,10.05,77.75,,persons_employed:e; turnover_meur:e
+C17,2022,SBS new (from 2021),256000.0,60200.0,30200.0,630000.0,18523.0,11.8,95.56,25.49,persons_employed:e; gos_meur:e; value_added_meur:e; turnover_meur:e
+C17,2023,SBS new (from 2021),223000.0,52300.0,21300.0,627000.0,18589.0,9.55,83.41,-12.89,turnover_meur:e; gos_meur:e; persons_employed:e; value_added_meur:e
+C17,2024,SBS new (from 2021),221000.0,53000.0,21000.0,630000.0,18720.0,9.5,84.13,-0.9,gos_meur:e; value_added_meur:e; persons_employed:e; turnover_meur:e
+C18,2015,SBS old (to 2020),68032.6,,7000.0,610803.0,107269.0,10.29,,,value_added_meur:|C; gos_meur:de
+C18,2016,SBS old (to 2020),68788.0,25000.0,8000.0,,106939.0,11.63,,1.11,value_added_meur:de; persons_employed:|C; gos_meur:du
+C18,2017,SBS old (to 2020),68581.0,,,598876.0,103564.0,,,-0.3,value_added_meur:|C; gos_meur:|C
+C18,2018,SBS old (to 2020),70000.0,25000.0,8000.0,600000.0,100000.0,11.43,41.67,2.07,turnover_meur:du; gos_meur:du; enterprises:du; persons_employed:du; value_added_meur:du
+C18,2019,SBS old (to 2020),68675.5,24852.5,7282.6,600000.0,105261.0,10.6,41.42,-1.89,persons_employed:e
+C18,2020,SBS old (to 2020),59125.8,,,,100000.0,,,-13.91,value_added_meur:|C; persons_employed:|C; enterprises:u; gos_meur:|C
+C18,2021,SBS new (from 2021),62000.0,23400.0,7310.0,555000.0,102811.0,11.79,42.16,,persons_employed:e; gos_meur:e; turnover_meur:e; value_added_meur:e
+C18,2022,SBS new (from 2021),70000.0,,8000.0,,100000.0,11.43,,12.9,persons_employed:|C; gos_meur:e; enterprises:e; turnover_meur:e; value_added_meur:|C
+C18,2023,SBS new (from 2021),70000.0,25000.0,7930.0,540000.0,102648.0,11.33,46.3,0.0,turnover_meur:e; value_added_meur:e; persons_employed:e; gos_meur:e
+C18,2024,SBS new (from 2021),67000.0,25000.0,8330.0,520000.0,100000.0,12.43,48.08,-4.29,gos_meur:e; turnover_meur:e; value_added_meur:e; persons_employed:e; enterprises:e
+C19,2015,SBS old (to 2020),382800.4,21435.3,12826.0,,918.0,3.35,,,persons_employed:|C
+C19,2016,SBS old (to 2020),347160.0,27231.9,18298.0,,955.0,5.27,,-9.31,persons_employed:|C
+C19,2017,SBS old (to 2020),395809.3,29744.8,20605.0,,954.0,5.21,,14.01,persons_employed:|C
+C19,2018,SBS old (to 2020),459273.5,30314.5,19006.0,164113.0,868.0,4.14,184.72,16.03,
+C19,2019,SBS old (to 2020),461595.0,32750.9,21443.5,169834.0,860.0,4.65,192.84,0.51,
+C19,2020,SBS old (to 2020),306896.5,14041.5,2751.2,166271.0,876.0,0.9,84.45,-33.51,
+C19,2021,SBS new (from 2021),426414.54,38899.7,27236.14,160160.0,860.0,6.39,242.88,,
+C19,2022,SBS new (from 2021),717878.49,79229.93,65848.92,164116.0,835.0,9.17,482.77,68.35,
+C19,2023,SBS new (from 2021),581931.74,46800.82,33664.45,162249.0,789.0,5.78,288.45,-18.94,
+C19,2024,SBS new (from 2021),571849.39,35553.34,21964.89,168162.0,,3.84,211.42,-1.73,enterprises:|C
+C20,2015,SBS old (to 2020),,,,1000000.0,27000.0,,,,value_added_meur:|C; persons_employed:du; turnover_meur:|C; gos_meur:|C; enterprises:de
+C20,2016,SBS old (to 2020),500000.0,120000.0,,1100000.0,27000.0,,109.09,,turnover_meur:du; persons_employed:du; value_added_meur:du; gos_meur:|C; enterprises:de
+C20,2017,SBS old (to 2020),,130000.0,,1100000.0,27000.0,,118.18,,persons_employed:du; enterprises:de; value_added_meur:du; gos_meur:|C; turnover_meur:|C
+C20,2018,SBS old (to 2020),600000.0,,,1200000.0,27986.0,,,,gos_meur:|C; persons_employed:du; turnover_meur:du; value_added_meur:|C
+C20,2019,SBS old (to 2020),588753.6,147083.4,70422.5,,,11.96,,-1.87,enterprises:|C; persons_employed:|C
+C20,2020,SBS old (to 2020),528931.1,142673.2,67187.2,,29000.0,12.7,,-10.16,persons_employed:|C; enterprises:u
+C20,2021,SBS new (from 2021),,,,1221724.0,30536.0,,,,value_added_meur:|C; turnover_meur:|C; gos_meur:|C
+C20,2022,SBS new (from 2021),779173.86,165883.48,78753.78,1246109.0,31126.0,10.11,133.12,,
+C20,2023,SBS new (from 2021),654482.4,146000.0,59000.0,1246951.0,31391.0,9.01,117.09,-16.0,gos_meur:e; value_added_meur:e
+C20,2024,SBS new (from 2021),660809.46,150000.0,59300.0,1257272.0,31749.0,8.97,119.31,0.97,value_added_meur:e; gos_meur:e
+C21,2015,SBS old (to 2020),250325.2,83477.3,48688.0,,,19.45,,,enterprises:|C; persons_employed:|C
+C21,2016,SBS old (to 2020),256264.3,92692.3,57064.0,538779.0,4088.0,22.27,172.04,2.37,
+C21,2017,SBS old (to 2020),266847.5,97881.6,60684.0,548110.0,,22.74,178.58,4.13,enterprises:|C
+C21,2018,SBS old (to 2020),,112511.1,68533.0,605315.0,,,185.87,,turnover_meur:|C; enterprises:|C
+C21,2019,SBS old (to 2020),333767.9,123153.8,76450.0,629744.0,,22.91,195.56,,enterprises:|C
+C21,2020,SBS old (to 2020),,,,637569.0,4000.0,,,,turnover_meur:|C; enterprises:e; gos_meur:|C; value_added_meur:|C
+C21,2021,SBS new (from 2021),,,,634488.0,4064.0,,,,gos_meur:|C; value_added_meur:|C; turnover_meur:|C
+C21,2022,SBS new (from 2021),,,,650800.0,4047.0,,,,value_added_meur:|C; gos_meur:|C; turnover_meur:|C
+C21,2023,SBS new (from 2021),498042.74,197698.97,,680850.0,4000.0,,290.37,,gos_meur:|C; enterprises:e
+C21,2024,SBS new (from 2021),545557.87,222362.44,162823.0,703614.0,4000.0,29.85,316.03,9.54,enterprises:e
+C22,2015,SBS old (to 2020),,80000.0,27000.0,1501664.0,56107.0,,53.27,,gos_meur:du; value_added_meur:du; turnover_meur:|C
+C22,2016,SBS old (to 2020),280000.0,83000.0,,1543647.0,56149.0,,53.77,,gos_meur:|C; value_added_meur:de; turnover_meur:du
+C22,2017,SBS old (to 2020),300000.0,87000.0,,1599954.0,54662.0,,54.38,7.14,gos_meur:|C; turnover_meur:du; value_added_meur:de
+C22,2018,SBS old (to 2020),,92434.2,31518.0,1670954.0,,,55.32,,turnover_meur:|C; enterprises:|C
+C22,2019,SBS old (to 2020),320000.0,90000.0,,1700000.0,55260.0,,52.94,,turnover_meur:u; persons_employed:e; gos_meur:|C; value_added_meur:u
+C22,2020,SBS old (to 2020),290000.0,90000.0,31000.0,1615205.0,55447.0,10.69,55.72,-9.38,gos_meur:e; value_added_meur:e; turnover_meur:u
+C22,2021,SBS new (from 2021),350000.0,103000.0,40000.0,1700000.0,55778.0,11.43,60.59,,persons_employed:e; value_added_meur:e; gos_meur:e; turnover_meur:e
+C22,2022,SBS new (from 2021),400000.0,107000.0,40000.0,1650000.0,55658.0,10.0,64.85,14.29,turnover_meur:e; gos_meur:e; value_added_meur:e; persons_employed:e
+C22,2023,SBS new (from 2021),400000.0,115000.0,39000.0,1700000.0,55133.0,9.75,67.65,0.0,gos_meur:e; turnover_meur:e; persons_employed:e; value_added_meur:e
+C22,2024,SBS new (from 2021),,107000.0,36800.0,1590000.0,55124.0,,67.3,,persons_employed:e; value_added_meur:e; turnover_meur:|C; gos_meur:e
+C23,2015,SBS old (to 2020),188716.2,57253.7,19073.0,1121838.0,90262.0,10.11,51.04,,
+C23,2016,SBS old (to 2020),191824.4,60875.2,21642.0,1132452.0,90324.0,11.28,53.76,1.65,
+C23,2017,SBS old (to 2020),203854.2,64159.7,23265.0,1143294.0,86114.0,11.41,56.12,6.27,
+C23,2018,SBS old (to 2020),,70000.0,25000.0,1200000.0,90000.0,,58.33,,persons_employed:du; enterprises:du; turnover_meur:|C; value_added_meur:du; gos_meur:de
+C23,2019,SBS old (to 2020),223591.2,72662.3,27320.8,1198703.0,88677.0,12.22,60.62,,
+C23,2020,SBS old (to 2020),213213.7,70407.7,26948.3,1166890.0,88354.0,12.64,60.34,-4.64,
+C23,2021,SBS new (from 2021),246174.71,78532.04,31475.35,1198336.0,90928.0,12.79,65.53,,
+C23,2022,SBS new (from 2021),283312.2,86411.13,37361.94,1200158.0,92062.0,13.19,72.0,15.09,
+C23,2023,SBS new (from 2021),,90000.0,,1200000.0,90000.0,,75.0,,enterprises:e; persons_employed:e; gos_meur:|C; value_added_meur:e; turnover_meur:|C
+C23,2024,SBS new (from 2021),270000.0,90000.0,,1169571.0,93301.0,,76.95,,value_added_meur:e; turnover_meur:e; gos_meur:|C
+C24,2015,SBS old (to 2020),,57000.0,16000.0,,14709.0,,,,value_added_meur:de; turnover_meur:|C; gos_meur:de; persons_employed:|C
+C24,2016,SBS old (to 2020),300000.0,,,880000.0,14708.0,,,,value_added_meur:|C; gos_meur:|C; persons_employed:de; turnover_meur:du
+C24,2017,SBS old (to 2020),350000.0,,,900000.0,14171.0,,,16.67,gos_meur:|C; value_added_meur:|C; turnover_meur:de; persons_employed:du
+C24,2018,SBS old (to 2020),388193.4,72121.6,25668.0,936334.0,14000.0,6.61,77.03,10.91,enterprises:du
+C24,2019,SBS old (to 2020),370000.0,,,930000.0,14475.0,,,-4.69,persons_employed:e; gos_meur:|C; value_added_meur:|C; turnover_meur:e
+C24,2020,SBS old (to 2020),,56000.0,13000.0,890000.0,14000.0,,62.92,,persons_employed:e; gos_meur:e; value_added_meur:e; enterprises:u; turnover_meur:|C
+C24,2021,SBS new (from 2021),450000.0,84000.0,37000.0,890000.0,14573.0,8.22,94.38,,value_added_meur:e; turnover_meur:e; persons_employed:e; gos_meur:e
+C24,2022,SBS new (from 2021),540000.0,90000.0,44000.0,890000.0,14629.0,8.15,101.12,20.0,gos_meur:e; value_added_meur:e; turnover_meur:e; persons_employed:e
+C24,2023,SBS new (from 2021),470761.26,74047.91,24000.0,884000.0,,5.1,83.76,-12.82,enterprises:|C; persons_employed:e; gos_meur:e
+C24,2024,SBS new (from 2021),451504.73,71600.0,20300.09,879000.0,17208.0,4.5,81.46,-4.09,persons_employed:e; value_added_meur:e
+C25,2015,SBS old (to 2020),433176.3,150746.5,45753.0,3310799.0,357927.0,10.56,45.53,,
+C25,2016,SBS old (to 2020),444177.3,158022.4,50117.0,3386355.0,363776.0,11.28,46.66,2.54,
+C25,2017,SBS old (to 2020),474472.9,165503.9,52714.0,3438908.0,362932.0,11.11,48.13,6.82,
+C25,2018,SBS old (to 2020),510000.0,180000.0,,3600000.0,380000.0,,50.0,7.49,turnover_meur:de; persons_employed:de; enterprises:de; gos_meur:|C; value_added_meur:de
+C25,2019,SBS old (to 2020),500000.0,,,,384571.0,,,-1.96,turnover_meur:u; value_added_meur:|C; persons_employed:|C; gos_meur:|C
+C25,2020,SBS old (to 2020),,,,,392107.0,,,,persons_employed:|C; gos_meur:|C; turnover_meur:|C; value_added_meur:|C
+C25,2021,SBS new (from 2021),560705.75,198562.12,69218.69,3661896.0,402865.0,12.34,54.22,,
+C25,2022,SBS new (from 2021),653819.06,217261.08,79608.81,3686621.0,408602.0,12.18,58.93,16.61,
+C25,2023,SBS new (from 2021),,,,3699901.0,412708.0,,,,gos_meur:|C; value_added_meur:|C; turnover_meur:|C
+C25,2024,SBS new (from 2021),630726.58,222488.53,72760.24,3661572.0,412787.0,11.54,60.76,,
+C26,2015,SBS old (to 2020),,,,973790.0,,,,,enterprises:|C; gos_meur:|C; value_added_meur:|C; turnover_meur:|C
+C26,2017,SBS old (to 2020),,,,,34000.0,,,,gos_meur:|C; enterprises:du; value_added_meur:|C; persons_employed:|C; turnover_meur:|C
+C26,2018,SBS old (to 2020),,,,1000000.0,36417.0,,,,gos_meur:|C; value_added_meur:|C; persons_employed:du; turnover_meur:|C
+C26,2020,SBS old (to 2020),,,,1054285.0,37000.0,,,,enterprises:u; turnover_meur:|C; gos_meur:|C; value_added_meur:|C
+C26,2021,SBS new (from 2021),,,,1060000.0,36800.0,,,,persons_employed:e; enterprises:e; turnover_meur:|C; gos_meur:|C; value_added_meur:|C
+C26,2022,SBS new (from 2021),,,,1100000.0,,,,,value_added_meur:|C; persons_employed:e; enterprises:|C; gos_meur:|C; turnover_meur:|C
+C26,2023,SBS new (from 2021),,,,1100000.0,36400.0,,,,value_added_meur:|C; turnover_meur:|C; enterprises:e; gos_meur:|C; persons_employed:e
+C26,2024,SBS new (from 2021),,,,1100000.0,,,,,persons_employed:e; gos_meur:|C; enterprises:|C; value_added_meur:|C; turnover_meur:|C
+C27,2015,SBS old (to 2020),284000.0,81200.0,20600.0,1360000.0,43700.0,7.25,59.71,,value_added_meur:de; enterprises:de; turnover_meur:de; persons_employed:de; gos_meur:de
+C27,2016,SBS old (to 2020),290000.0,84000.0,22400.0,1370000.0,44000.0,7.72,61.31,2.11,turnover_meur:de; enterprises:de; value_added_meur:de; persons_employed:de; gos_meur:de
+C27,2017,SBS old (to 2020),314000.0,89900.0,25100.0,1410000.0,42000.0,7.99,63.76,8.28,persons_employed:de; enterprises:du; turnover_meur:de; value_added_meur:de; gos_meur:de
+C27,2018,SBS old (to 2020),,95911.9,26477.0,1474720.0,42350.0,,65.04,,turnover_meur:|C
+C27,2019,SBS old (to 2020),335000.0,96100.0,24900.0,1510000.0,42000.0,7.43,63.64,,value_added_meur:e; enterprises:e; gos_meur:e; turnover_meur:e; persons_employed:e
+C27,2020,SBS old (to 2020),321000.0,96200.0,26100.0,1470000.0,43000.0,8.13,65.44,-4.18,enterprises:e; value_added_meur:e; turnover_meur:e; gos_meur:e; persons_employed:e
+C27,2021,SBS new (from 2021),380562.65,107997.77,32150.27,1507915.0,42468.0,8.45,71.62,,
+C27,2022,SBS new (from 2021),,,36000.0,1540000.0,42000.0,,,,enterprises:e; persons_employed:e; gos_meur:e; turnover_meur:|C; value_added_meur:|C
+C27,2023,SBS new (from 2021),460000.0,,37000.0,1580000.0,40000.0,8.04,,,enterprises:e; gos_meur:e; turnover_meur:e; persons_employed:e; value_added_meur:|C
+C27,2024,SBS new (from 2021),420000.0,120000.0,30000.0,1510000.0,40000.0,7.14,79.47,-8.7,persons_employed:e; turnover_meur:e; gos_meur:e; value_added_meur:e; enterprises:e
+C28,2015,SBS old (to 2020),609780.8,186355.9,50604.0,2751373.0,82229.0,8.3,67.73,,
+C28,2016,SBS old (to 2020),624293.7,191398.5,52940.0,2759438.0,80000.0,8.48,69.36,2.38,enterprises:du
+C28,2017,SBS old (to 2020),677963.5,209045.8,61238.0,2858353.0,80000.0,9.03,73.14,8.6,enterprises:du
+C28,2018,SBS old (to 2020),700000.0,230000.0,70000.0,3000000.0,80000.0,10.0,76.67,3.25,gos_meur:du; value_added_meur:de; turnover_meur:du; enterprises:de; persons_employed:du
+C28,2019,SBS old (to 2020),740000.0,,,3100000.0,80000.0,,,5.71,turnover_meur:e; persons_employed:e; value_added_meur:|C; gos_meur:|C; enterprises:e
+C28,2020,SBS old (to 2020),700000.0,,,3000000.0,80000.0,,,-5.41,value_added_meur:|C; turnover_meur:u; persons_employed:e; enterprises:e; gos_meur:|C
+C28,2021,SBS new (from 2021),760000.0,250000.0,81000.0,2993430.0,79487.0,10.66,83.52,,value_added_meur:e; gos_meur:e; turnover_meur:e
+C28,2022,SBS new (from 2021),845831.66,262326.07,82413.83,3055753.0,79096.0,9.74,85.85,11.29,
+C28,2023,SBS new (from 2021),908133.15,280305.3,89935.97,3088659.0,77999.0,9.9,90.75,7.37,
+C28,2024,SBS new (from 2021),881788.03,286354.81,87190.73,3085098.0,77416.0,9.89,92.82,-2.9,
+C29,2015,SBS old (to 2020),940132.7,173641.0,59983.0,2288367.0,16600.0,6.38,75.88,,enterprises:de
+C29,2016,SBS old (to 2020),990147.6,189640.6,73126.0,2330345.0,16800.0,7.39,81.38,5.32,enterprises:de
+C29,2017,SBS old (to 2020),1055205.7,198039.8,73306.0,2443070.0,16732.0,6.95,81.06,6.57,
+C29,2018,SBS old (to 2020),1105571.2,205917.1,69095.0,2576192.0,17000.0,6.25,79.93,4.77,enterprises:de
+C29,2019,SBS old (to 2020),1124612.1,205000.0,65000.0,2559444.0,17322.0,5.78,80.1,1.72,gos_meur:e; value_added_meur:e
+C29,2020,SBS old (to 2020),986348.6,172770.7,42561.4,2487148.0,18000.0,4.32,69.47,-12.29,enterprises:e
+C29,2021,SBS new (from 2021),1070000.0,204000.0,65900.0,2453773.0,18345.0,6.16,83.14,,turnover_meur:e; gos_meur:e; value_added_meur:e
+C29,2022,SBS new (from 2021),1225949.74,223545.73,75801.09,2427784.0,18826.0,6.18,92.08,14.57,
+C29,2023,SBS new (from 2021),1403191.06,240812.42,88470.26,2450000.0,19000.0,6.3,98.29,14.46,enterprises:e; persons_employed:e
+C29,2024,SBS new (from 2021),1343191.04,247124.32,92000.0,2400000.0,19699.0,6.85,102.97,-4.28,gos_meur:e; persons_employed:e
+C30,2015,SBS old (to 2020),167426.4,46847.8,12805.0,608824.0,12518.0,7.65,76.95,,
+C30,2016,SBS old (to 2020),226000.0,51300.0,15500.0,621465.0,12500.0,6.86,82.55,34.98,gos_meur:de; turnover_meur:de; enterprises:de; value_added_meur:de
+C30,2017,SBS old (to 2020),235019.3,58697.8,18400.0,663719.0,12900.0,7.83,88.44,3.99,gos_meur:de; enterprises:de
+C30,2018,SBS old (to 2020),237191.6,58238.4,14647.0,698409.0,13487.0,6.18,83.39,0.92,
+C30,2019,SBS old (to 2020),261000.0,63800.0,19300.0,700000.0,13800.0,7.39,91.14,10.04,gos_meur:e; value_added_meur:e; enterprises:e; turnover_meur:e; persons_employed:e
+C30,2020,SBS old (to 2020),210000.0,52500.0,10305.8,714455.0,14000.0,4.91,73.48,-19.54,turnover_meur:e; gos_meur:e; enterprises:e; value_added_meur:e
+C30,2021,SBS new (from 2021),231000.0,58839.61,14918.62,710000.0,14554.0,6.46,82.87,,turnover_meur:e; persons_employed:e
+C30,2022,SBS new (from 2021),260859.28,70583.06,22099.7,,15000.0,8.47,,12.93,enterprises:e; persons_employed:|C
+C30,2023,SBS new (from 2021),294000.0,75800.0,23000.0,790000.0,15066.0,7.82,95.95,12.7,persons_employed:e; value_added_meur:e; gos_meur:e; turnover_meur:e
+C30,2024,SBS new (from 2021),316240.33,84000.0,26600.0,828018.0,15602.0,8.41,101.45,7.56,value_added_meur:e; gos_meur:e
+C31,2015,SBS old (to 2020),90000.0,,8000.0,900000.0,110000.0,8.89,,,persons_employed:de; value_added_meur:|C; enterprises:du; turnover_meur:de; gos_meur:du
+C31,2016,SBS old (to 2020),90000.0,29000.0,9000.0,900000.0,,10.0,32.22,0.0,value_added_meur:de; gos_meur:du; persons_employed:du; turnover_meur:du; enterprises:|C
+C31,2017,SBS old (to 2020),98516.4,29953.3,8890.0,928438.0,,9.02,32.26,9.46,enterprises:|C
+C31,2018,SBS old (to 2020),100000.0,31000.0,9000.0,950000.0,120000.0,9.0,32.63,1.51,gos_meur:du; persons_employed:de; enterprises:du; value_added_meur:de; turnover_meur:de
+C31,2019,SBS old (to 2020),100000.0,32000.0,9000.0,1000000.0,120000.0,9.0,32.0,0.0,value_added_meur:u; turnover_meur:u; enterprises:u; gos_meur:u; persons_employed:u
+C31,2020,SBS old (to 2020),,31000.0,10000.0,920000.0,120000.0,,33.7,,value_added_meur:e; turnover_meur:|C; persons_employed:e; gos_meur:u; enterprises:u
+C31,2021,SBS new (from 2021),110000.0,35000.0,11000.0,1000000.0,130000.0,10.0,35.0,,value_added_meur:e; gos_meur:e; persons_employed:e; turnover_meur:e; enterprises:e
+C31,2022,SBS new (from 2021),120000.0,,12000.0,,130000.0,10.0,,9.09,gos_meur:e; enterprises:e; value_added_meur:|C; turnover_meur:e; persons_employed:|C
+C31,2023,SBS new (from 2021),120000.0,37000.0,12000.0,900000.0,130000.0,10.0,41.11,0.0,persons_employed:e; turnover_meur:e; value_added_meur:e; enterprises:e; gos_meur:e
+C31,2024,SBS new (from 2021),120000.0,39000.0,,900000.0,131295.0,,43.33,0.0,gos_meur:|C; turnover_meur:e; persons_employed:e; value_added_meur:e
+C32,2015,SBS old (to 2020),110072.8,40551.1,16274.0,809182.0,140000.0,14.78,50.11,,enterprises:du
+C32,2016,SBS old (to 2020),114451.2,41874.3,17069.0,817907.0,140000.0,14.91,51.2,3.98,enterprises:du
+C32,2017,SBS old (to 2020),126625.4,47133.7,19321.0,851795.0,,15.26,55.33,10.64,enterprises:|C
+C32,2018,SBS old (to 2020),,50000.0,20000.0,900000.0,150000.0,,55.56,,persons_employed:de; value_added_meur:du; enterprises:de; gos_meur:de; turnover_meur:|C
+C32,2019,SBS old (to 2020),,50000.0,,900000.0,150000.0,,55.56,,gos_meur:|C; value_added_meur:u; enterprises:u; turnover_meur:|C; persons_employed:u
+C32,2020,SBS old (to 2020),,,,900000.0,160000.0,,,,value_added_meur:|C; persons_employed:e; gos_meur:|C; enterprises:u; turnover_meur:|C
+C32,2021,SBS new (from 2021),,,,900000.0,,,,,enterprises:|C; persons_employed:e; turnover_meur:|C; value_added_meur:|C; gos_meur:|C
+C32,2022,SBS new (from 2021),181540.27,68248.02,31132.69,961889.0,172400.0,17.15,70.95,,
+C32,2023,SBS new (from 2021),,,,1000000.0,180000.0,,,,value_added_meur:|C; enterprises:e; persons_employed:e; turnover_meur:|C; gos_meur:|C
+C32,2024,SBS new (from 2021),200000.0,,,1000000.0,185275.0,,,,gos_meur:|C; value_added_meur:|C; turnover_meur:e; persons_employed:e
+C33,2015,SBS old (to 2020),150000.0,,,1100000.0,180000.0,,,,persons_employed:du; turnover_meur:du; value_added_meur:|C; gos_meur:|C; enterprises:du
+C33,2016,SBS old (to 2020),150000.0,53000.0,,1150000.0,190000.0,,46.09,0.0,persons_employed:de; turnover_meur:du; gos_meur:|C; enterprises:du; value_added_meur:de
+C33,2017,SBS old (to 2020),150000.0,,14000.0,1160000.0,190000.0,9.33,,0.0,turnover_meur:du; enterprises:de; value_added_meur:|C; persons_employed:de; gos_meur:de
+C33,2018,SBS old (to 2020),160000.0,58000.0,15000.0,1173079.0,200000.0,9.38,49.44,6.67,gos_meur:de; turnover_meur:de; enterprises:du; value_added_meur:de
+C33,2019,SBS old (to 2020),170000.0,61000.0,17000.0,1200000.0,210000.0,10.0,50.83,6.25,value_added_meur:e; turnover_meur:u; enterprises:u; gos_meur:e; persons_employed:e
+C33,2020,SBS old (to 2020),160000.0,,,1200000.0,210000.0,,,-5.88,enterprises:u; turnover_meur:u; gos_meur:|C; persons_employed:e; value_added_meur:|C
+C33,2021,SBS new (from 2021),163270.14,60924.13,16450.84,1200000.0,215841.0,10.08,50.77,,persons_employed:e
+C33,2022,SBS new (from 2021),189654.94,67061.4,18744.38,1217188.0,222412.0,9.88,55.1,16.16,
+C33,2023,SBS new (from 2021),209608.54,74993.41,22692.53,1247722.0,229564.0,10.83,60.1,10.52,
+C33,2024,SBS new (from 2021),229343.57,82731.86,25610.85,1274225.0,234011.0,11.17,64.93,9.42,
+D35,2015,SBS old (to 2020),1310000.0,187000.0,127000.0,1090709.0,96893.0,9.69,171.45,,gos_meur:de; value_added_meur:de; turnover_meur:de
+D35,2016,SBS old (to 2020),1200000.0,192000.0,131000.0,1090000.0,105064.0,10.92,176.15,-8.4,gos_meur:de; value_added_meur:de; persons_employed:de; turnover_meur:de
+D35,2017,SBS old (to 2020),1340000.0,200000.0,135000.0,1160000.0,98557.0,10.07,172.41,11.67,turnover_meur:de; persons_employed:de; gos_meur:de; value_added_meur:de
+D35,2018,SBS old (to 2020),1448366.2,214123.1,145064.0,1299157.0,163889.0,10.02,164.82,8.09,
+D35,2019,SBS old (to 2020),1470000.0,229000.0,158554.0,1300000.0,173000.0,10.79,176.15,1.49,persons_employed:u; value_added_meur:e; gos_meur:e; enterprises:e; turnover_meur:e
+D35,2020,SBS old (to 2020),1310000.0,234584.5,162584.5,1310000.0,166164.0,12.41,179.07,-10.88,persons_employed:e; turnover_meur:e; gos_meur:e
+D35,2021,SBS new (from 2021),1906351.19,258143.98,181000.0,1340000.0,172903.0,9.49,192.64,,gos_meur:e; persons_employed:e
+D35,2022,SBS new (from 2021),3316363.67,285442.83,201000.0,1384624.0,187624.0,6.06,206.15,73.96,gos_meur:e
+D35,2023,SBS new (from 2021),2653205.51,393483.46,303000.0,1425651.0,203516.0,11.42,276.0,-20.0,gos_meur:e
+D35,2024,SBS new (from 2021),2100000.0,360000.0,260000.0,1500000.0,202663.0,12.38,240.0,-20.85,gos_meur:e; value_added_meur:e; turnover_meur:e; persons_employed:e
+E36,2015,SBS old (to 2020),51890.5,23940.5,12859.0,,15000.0,24.78,,,enterprises:de; persons_employed:|C
+E36,2016,SBS old (to 2020),,25936.9,14349.0,360579.0,15000.0,,71.93,,turnover_meur:|C; enterprises:de
+E36,2017,SBS old (to 2020),60000.0,27000.0,,370955.0,,,72.79,,enterprises:|C; value_added_meur:du; turnover_meur:du; gos_meur:|C
+E36,2018,SBS old (to 2020),52175.1,25903.1,14481.0,353306.0,15000.0,27.75,73.32,-13.04,enterprises:de
+E36,2019,SBS old (to 2020),,,,346091.0,,,,,enterprises:|C; gos_meur:|C; turnover_meur:|C; value_added_meur:|C
+E36,2020,SBS old (to 2020),,26328.3,14427.2,348161.0,15000.0,,75.62,,turnover_meur:|C; enterprises:u
+E36,2021,SBS new (from 2021),,26000.0,14000.0,338030.0,15000.0,,76.92,,turnover_meur:|C; value_added_meur:e; enterprises:e; gos_meur:e
+E36,2022,SBS new (from 2021),59178.47,25531.14,13000.0,337000.0,15000.0,21.97,75.76,,gos_meur:e; persons_employed:e; enterprises:e
+E36,2023,SBS new (from 2021),62186.96,27348.32,14236.21,330000.0,15000.0,22.89,82.87,5.08,persons_employed:e; enterprises:e
+E36,2024,SBS new (from 2021),62672.31,29632.36,16000.0,325000.0,15219.0,25.53,91.18,0.78,persons_employed:e; gos_meur:e
+E37,2015,SBS old (to 2020),24296.6,13758.1,8566.0,139541.0,10000.0,35.26,98.6,,enterprises:du
+E37,2016,SBS old (to 2020),25259.5,14321.0,8951.0,142369.0,11000.0,35.44,100.59,3.96,enterprises:de
+E37,2017,SBS old (to 2020),24278.5,13953.2,8731.0,137645.0,11000.0,35.96,101.37,-3.88,enterprises:du
+E37,2018,SBS old (to 2020),23622.7,13997.5,8771.0,139927.0,,37.13,100.03,-2.7,enterprises:|C
+E37,2019,SBS old (to 2020),24000.0,13900.0,,140000.0,,,99.29,1.6,value_added_meur:e; turnover_meur:u; enterprises:|C; gos_meur:|C; persons_employed:u
+E37,2020,SBS old (to 2020),24874.1,14171.3,,150000.0,11824.0,,94.48,3.64,gos_meur:|C; persons_employed:u
+E37,2021,SBS new (from 2021),23000.0,13000.0,6900.0,150000.0,12000.0,30.0,86.67,,turnover_meur:e; gos_meur:e; enterprises:e; persons_employed:e; value_added_meur:e
+E37,2022,SBS new (from 2021),25200.0,13472.07,7108.16,151000.0,12455.0,28.21,89.22,9.57,persons_employed:e; turnover_meur:e
+E37,2023,SBS new (from 2021),27100.0,14200.0,7000.0,153000.0,12693.0,25.83,92.81,7.54,turnover_meur:e; gos_meur:e; persons_employed:e; value_added_meur:e
+E37,2024,SBS new (from 2021),30000.0,16000.0,8000.0,170000.0,13019.0,26.67,94.12,10.7,turnover_meur:e; value_added_meur:e; persons_employed:e; gos_meur:e
+E38,2015,SBS old (to 2020),131860.2,42659.7,15803.0,824321.0,42000.0,11.98,51.75,,enterprises:du
+E38,2016,SBS old (to 2020),132000.0,44300.0,16900.0,843653.0,43138.0,12.8,52.51,0.11,value_added_meur:de; gos_meur:de; turnover_meur:de
+E38,2017,SBS old (to 2020),147514.3,47710.9,18282.0,886492.0,42000.0,12.39,53.82,11.75,enterprises:de
+E38,2018,SBS old (to 2020),165331.1,54294.2,19727.0,982988.0,45742.0,11.93,55.23,12.08,
+E38,2019,SBS old (to 2020),172000.0,58000.0,21000.0,1035371.0,46000.0,12.21,56.02,4.03,turnover_meur:e; gos_meur:e; enterprises:e; value_added_meur:e
+E38,2020,SBS old (to 2020),170000.0,60000.0,,1000000.0,47203.0,,60.0,-1.16,persons_employed:u; gos_meur:|C; turnover_meur:e; value_added_meur:e
+E38,2021,SBS new (from 2021),206000.0,66000.0,28000.0,1040000.0,48000.0,13.59,63.46,,turnover_meur:e; persons_employed:e; gos_meur:e; enterprises:e; value_added_meur:e
+E38,2022,SBS new (from 2021),220000.0,70000.0,30000.0,1100000.0,49421.0,13.64,63.64,6.8,persons_employed:e; value_added_meur:e; gos_meur:e; turnover_meur:e
+E38,2023,SBS new (from 2021),220000.0,70000.0,26000.0,1100000.0,49724.0,11.82,63.64,0.0,turnover_meur:e; value_added_meur:e; gos_meur:e; persons_employed:e
+E38,2024,SBS new (from 2021),235000.0,77000.0,29100.0,1130000.0,49000.0,12.38,68.14,6.82,persons_employed:e; gos_meur:e; turnover_meur:e; value_added_meur:e; enterprises:e
+E39,2015,SBS old (to 2020),4900.0,1600.0,350.0,,3475.0,7.14,,,value_added_meur:de; gos_meur:de; persons_employed:|C; turnover_meur:de
+E39,2016,SBS old (to 2020),4883.4,1592.9,,34000.0,3780.0,,46.85,-0.34,persons_employed:du; gos_meur:|C; enterprises:de
+E39,2017,SBS old (to 2020),5402.3,1654.3,390.0,,3739.0,7.22,,10.63,persons_employed:|C; gos_meur:de
+E39,2018,SBS old (to 2020),5500.0,1900.0,,35000.0,4080.0,,54.29,1.81,value_added_meur:du; turnover_meur:de; gos_meur:|C; persons_employed:de
+E39,2019,SBS old (to 2020),5994.5,1800.0,,36000.0,4300.0,,50.0,8.99,enterprises:e; gos_meur:|C; value_added_meur:u; persons_employed:u
+E39,2020,SBS old (to 2020),5662.6,2040.0,,36085.0,4220.0,,56.53,-5.54,enterprises:e; value_added_meur:e; gos_meur:|C
+E39,2021,SBS new (from 2021),6562.34,2140.0,745.93,35000.0,4330.0,11.37,61.14,,value_added_meur:e; enterprises:e; persons_employed:e
+E39,2022,SBS new (from 2021),7000.0,2220.0,712.67,36000.0,4400.0,10.18,61.67,6.67,value_added_meur:e; enterprises:e; turnover_meur:e; persons_employed:e
+E39,2023,SBS new (from 2021),8176.36,2660.0,950.75,38000.0,4450.0,11.63,70.0,16.81,persons_employed:e; value_added_meur:e; enterprises:e
+E39,2024,SBS new (from 2021),8556.14,2900.0,,39000.0,4450.0,,74.36,4.64,persons_employed:e; value_added_meur:e; enterprises:e; gos_meur:|C
+F41,2015,SBS old (to 2020),440347.1,98842.9,33057.0,2730463.0,786923.0,7.51,36.2,,
+F41,2016,SBS old (to 2020),470000.0,108000.0,38000.0,2807347.0,802339.0,8.09,38.47,6.73,turnover_meur:de; value_added_meur:de; gos_meur:du
+F41,2017,SBS old (to 2020),486888.1,117614.3,42602.0,2894222.0,799805.0,8.75,40.64,3.59,
+F41,2018,SBS old (to 2020),558562.0,135547.6,52067.0,3120348.0,821433.0,9.32,43.44,14.72,
+F41,2019,SBS old (to 2020),596171.0,147040.1,55899.6,3245457.0,843199.0,9.38,45.31,6.73,
+F41,2020,SBS old (to 2020),599178.5,143187.2,56884.8,3227438.0,862950.0,9.49,44.37,0.5,
+F41,2021,SBS new (from 2021),653973.14,158177.27,65308.26,3330705.0,922291.0,9.99,47.49,,
+F41,2022,SBS new (from 2021),755526.87,177927.8,75294.84,3458270.0,960074.0,9.97,51.45,15.53,
+F41,2023,SBS new (from 2021),783977.87,184212.26,78104.79,3461488.0,982156.0,9.96,53.22,3.77,
+F41,2024,SBS new (from 2021),775813.04,192362.04,81429.69,3427599.0,1018521.0,10.5,56.12,-1.04,
+F42,2015,SBS old (to 2020),220727.0,60317.3,15239.0,1332054.0,84080.0,6.9,45.28,,
+F42,2016,SBS old (to 2020),203727.5,58893.1,13900.0,1291914.0,84944.0,6.82,45.59,-7.7,gos_meur:de
+F42,2017,SBS old (to 2020),228927.6,68174.9,18026.0,1359188.0,85048.0,7.87,50.16,12.37,
+F42,2018,SBS old (to 2020),237393.4,72352.1,20605.0,1390037.0,85210.0,8.68,52.05,3.7,
+F42,2019,SBS old (to 2020),256564.1,78202.2,24207.8,1412021.0,89968.0,9.44,55.38,8.08,
+F42,2020,SBS old (to 2020),272423.2,83382.2,24403.4,1502216.0,93987.0,8.96,55.51,6.18,
+F42,2021,SBS new (from 2021),295192.68,92491.26,27264.61,1565687.0,100628.0,9.24,59.07,,
+F42,2022,SBS new (from 2021),326167.07,98002.5,30200.4,1567516.0,110356.0,9.26,62.52,10.49,
+F42,2023,SBS new (from 2021),356665.27,109591.56,37492.15,1604966.0,113154.0,10.51,68.28,9.35,
+F42,2024,SBS new (from 2021),390656.24,122242.32,41320.02,1678263.0,118863.0,10.58,72.84,9.53,
+F43,2015,SBS old (to 2020),665145.5,250567.4,73317.0,6911587.0,2247680.0,11.02,36.25,,
+F43,2016,SBS old (to 2020),681000.0,261000.0,80000.0,7195738.0,2310463.0,11.75,36.27,2.38,value_added_meur:de; gos_meur:du; turnover_meur:de
+F43,2017,SBS old (to 2020),714851.0,275843.9,85879.0,7281260.0,2308161.0,12.01,37.88,4.97,
+F43,2018,SBS old (to 2020),780933.0,298985.1,95727.0,7632140.0,2376567.0,12.26,39.17,9.24,
+F43,2019,SBS old (to 2020),850251.6,323726.9,101184.9,8029768.0,2480123.0,11.9,40.32,8.88,
+F43,2020,SBS old (to 2020),843570.7,320821.1,102622.6,8155000.0,2580058.0,12.17,39.34,-0.79,
+F43,2021,SBS new (from 2021),952175.91,364030.69,123506.85,8521515.0,2710866.0,12.97,42.72,,
+F43,2022,SBS new (from 2021),1070099.6,397353.25,138555.38,8850235.0,2840604.0,12.95,44.9,12.38,
+F43,2023,SBS new (from 2021),1159143.49,433779.25,161626.77,8870881.0,2919071.0,13.94,48.9,8.32,
+F43,2024,SBS new (from 2021),1146004.29,433010.36,149787.4,8812451.0,2928750.0,13.07,49.14,-1.13,
+G45,2015,SBS old (to 2020),982543.3,122029.9,41713.0,3222252.0,768725.0,4.25,37.87,,
+G45,2016,SBS old (to 2020),1075782.4,134185.9,49962.0,3342159.0,794039.0,4.64,40.15,9.49,
+G45,2017,SBS old (to 2020),1138314.5,138608.0,49948.0,3421427.0,796455.0,4.39,40.51,5.81,
+G45,2018,SBS old (to 2020),1157630.5,143999.8,52806.0,3489042.0,818660.0,4.56,41.27,1.7,
+G45,2019,SBS old (to 2020),1220027.4,156022.1,59334.0,3554260.0,830931.0,4.86,43.9,5.39,
+G45,2020,SBS old (to 2020),1115581.0,144874.9,51736.3,3516218.0,836811.0,4.64,41.2,-8.56,
+G45,2021,SBS new (from 2021),1253726.66,181523.66,81296.69,3569911.0,865693.0,6.48,50.85,,
+G45,2022,SBS new (from 2021),1364358.72,189818.7,83107.29,3586008.0,875486.0,6.09,52.93,8.82,
+G45,2023,SBS new (from 2021),1517712.39,204502.52,90900.94,3620476.0,889300.0,5.99,56.48,11.24,
+G45,2024,SBS new (from 2021),1575355.16,204246.74,81190.19,3729893.0,909376.0,5.15,54.76,3.8,
+G46,2015,SBS old (to 2020),4916340.5,543231.6,228667.0,9220244.0,1693304.0,4.65,58.92,,
+G46,2016,SBS old (to 2020),4966925.3,572761.8,250785.0,9297683.0,1714924.0,5.05,61.6,1.03,
+G46,2017,SBS old (to 2020),5053741.6,586346.2,255880.0,9345521.0,1674318.0,5.06,62.74,1.75,
+G46,2018,SBS old (to 2020),5018813.9,609516.3,267711.0,9558186.0,1665620.0,5.33,63.77,-0.69,
+G46,2019,SBS old (to 2020),5136932.2,636663.8,282286.3,9602125.0,1638504.0,5.5,66.3,2.35,
+G46,2020,SBS old (to 2020),4947174.5,625255.5,276104.8,9506063.0,1636662.0,5.58,65.77,-3.69,
+G46,2021,SBS new (from 2021),5662751.9,760456.56,387213.9,9590543.0,1644135.0,6.84,79.29,,
+G46,2022,SBS new (from 2021),6601782.02,818704.81,420124.46,9690918.0,1631126.0,6.36,84.48,16.58,
+G46,2023,SBS new (from 2021),6495636.05,778498.29,356661.84,9722199.0,1624310.0,5.49,80.07,-1.61,
+G46,2024,SBS new (from 2021),6314529.87,768763.7,331262.58,9723971.0,1584768.0,5.25,79.06,-2.79,
+G47,2015,SBS old (to 2020),2326613.1,397121.7,124278.0,15542324.0,3381802.0,5.34,25.55,,
+G47,2016,SBS old (to 2020),2385586.3,418067.9,136549.0,15951781.0,3434272.0,5.72,26.21,2.53,
+G47,2017,SBS old (to 2020),2502238.1,434045.6,137435.0,16002763.0,3295208.0,5.49,27.12,4.89,
+G47,2018,SBS old (to 2020),2570226.5,459458.6,149254.0,16170694.0,3287166.0,5.81,28.41,2.72,
+G47,2019,SBS old (to 2020),2671920.5,488824.8,165796.6,16272560.0,3249456.0,6.21,30.04,3.96,
+G47,2020,SBS old (to 2020),2682247.1,492902.5,173894.3,16181014.0,3212640.0,6.48,30.46,0.39,
+G47,2021,SBS new (from 2021),2913235.62,559263.01,219541.96,16345630.0,3351520.0,7.54,34.21,,
+G47,2022,SBS new (from 2021),3224075.3,583052.0,215824.17,16553634.0,3336885.0,6.69,35.22,10.67,
+G47,2023,SBS new (from 2021),3352932.45,593068.16,205613.43,16460825.0,3314590.0,6.13,36.03,4.0,
+G47,2024,SBS new (from 2021),3540891.3,625335.06,214383.97,16586024.0,3294621.0,6.05,37.7,5.61,
+H49,2015,SBS old (to 2020),485000.0,197000.0,69300.0,5081148.0,885312.0,14.29,38.77,,value_added_meur:de; gos_meur:de; turnover_meur:de
+H49,2016,SBS old (to 2020),504000.0,206000.0,69000.0,5380000.0,914012.0,13.69,38.29,3.92,turnover_meur:de; gos_meur:de; persons_employed:de; value_added_meur:de
+H49,2017,SBS old (to 2020),531000.0,216000.0,70000.0,5549386.0,925137.0,13.18,38.92,5.36,value_added_meur:de; gos_meur:du; turnover_meur:de
+H49,2018,SBS old (to 2020),558483.7,223404.3,71555.0,5741182.0,951418.0,12.81,38.91,5.18,
+H49,2019,SBS old (to 2020),584213.8,234464.9,76079.3,5845882.0,973299.0,13.02,40.11,4.61,
+H49,2020,SBS old (to 2020),529836.0,207372.7,54788.0,5682218.0,966375.0,10.34,36.5,-9.31,
+H49,2021,SBS new (from 2021),579909.55,226313.76,69023.38,5665572.0,1015161.0,11.9,39.95,,
+H49,2022,SBS new (from 2021),689532.15,257052.95,83404.98,5793197.0,1036943.0,12.1,44.37,18.9,
+H49,2023,SBS new (from 2021),679784.66,264668.9,87517.78,5742706.0,1063775.0,12.87,46.09,-1.41,
+H49,2024,SBS new (from 2021),720000.0,280000.0,89000.0,5850805.0,1094815.0,12.36,47.86,5.92,gos_meur:e; value_added_meur:e; turnover_meur:e
+H50,2015,SBS old (to 2020),110000.0,,,,20005.0,,,,gos_meur:|C; turnover_meur:du; persons_employed:|C; value_added_meur:|C
+H50,2016,SBS old (to 2020),103474.2,19062.2,10000.0,205928.0,20000.0,9.66,92.57,-5.93,gos_meur:de; enterprises:de
+H50,2017,SBS old (to 2020),118664.7,,14000.0,200000.0,19000.0,11.8,,14.68,value_added_meur:|C; gos_meur:de; enterprises:du; persons_employed:du
+H50,2018,SBS old (to 2020),126720.8,22000.0,,,,,,6.79,gos_meur:|C; value_added_meur:de; persons_employed:|C; enterprises:|C
+H50,2019,SBS old (to 2020),131708.7,,,,19000.0,,,3.94,enterprises:u; value_added_meur:|C; persons_employed:|C; gos_meur:|C
+H50,2020,SBS old (to 2020),,21607.1,,193000.0,,,111.95,,turnover_meur:|C; gos_meur:|C; persons_employed:e; enterprises:|C
+H50,2021,SBS new (from 2021),,,,182031.0,20000.0,,,,gos_meur:|C; turnover_meur:|C; enterprises:e; value_added_meur:|C
+H50,2022,SBS new (from 2021),,,,191474.0,20000.0,,,,gos_meur:|C; value_added_meur:|C; turnover_meur:|C; enterprises:e
+H50,2023,SBS new (from 2021),,,,208574.0,21300.0,,,,turnover_meur:|C; enterprises:e; gos_meur:|C; value_added_meur:|C
+H50,2024,SBS new (from 2021),,,,212371.0,22000.0,,,,gos_meur:|C; enterprises:e; value_added_meur:|C; turnover_meur:|C
+H51,2015,SBS old (to 2020),114773.3,24649.9,4467.0,,4091.0,3.89,,,persons_employed:|C
+H51,2016,SBS old (to 2020),116104.4,27004.7,6337.0,280165.0,4000.0,5.46,96.39,1.16,enterprises:du
+H51,2017,SBS old (to 2020),117746.1,30314.5,9613.0,282053.0,,8.16,107.48,1.41,enterprises:|C
+H51,2018,SBS old (to 2020),123214.5,29900.1,8521.0,296964.0,,6.92,100.69,4.64,enterprises:|C
+H51,2019,SBS old (to 2020),128520.2,28497.9,5788.3,313573.0,5000.0,4.5,90.88,4.31,enterprises:u
+H51,2020,SBS old (to 2020),59854.1,,,300009.0,,,,-53.43,value_added_meur:|C; enterprises:|C; gos_meur:|C
+H51,2021,SBS new (from 2021),79948.15,18039.79,,281248.0,5700.0,,64.14,,gos_meur:|C; enterprises:e
+H51,2022,SBS new (from 2021),142007.12,34601.86,13019.46,281092.0,6277.0,9.17,123.1,77.62,
+H51,2023,SBS new (from 2021),162957.27,39080.65,,301147.0,7000.0,,129.77,14.75,gos_meur:|C; enterprises:e
+H51,2024,SBS new (from 2021),183087.85,44300.0,,310000.0,7200.0,,142.9,12.35,persons_employed:e; value_added_meur:e; gos_meur:|C; enterprises:e
+H52,2015,SBS old (to 2020),451060.4,155803.1,67000.0,2400000.0,136181.0,14.85,64.92,,persons_employed:de; gos_meur:de
+H52,2016,SBS old (to 2020),464315.5,160000.0,67000.0,2440000.0,141302.0,14.43,65.57,2.94,value_added_meur:du; persons_employed:de; gos_meur:de
+H52,2017,SBS old (to 2020),478995.9,160210.9,67000.0,2490000.0,140341.0,13.99,64.34,3.16,gos_meur:de; persons_employed:de
+H52,2018,SBS old (to 2020),480000.0,162000.0,69000.0,2450000.0,139314.0,14.38,66.12,0.21,turnover_meur:de; value_added_meur:de; persons_employed:de; gos_meur:de
+H52,2019,SBS old (to 2020),480000.0,169000.0,73000.0,2460000.0,142585.0,15.21,68.7,0.0,persons_employed:e; gos_meur:e; turnover_meur:e; value_added_meur:e
+H52,2020,SBS old (to 2020),440000.0,144000.0,54000.0,2440000.0,144028.0,12.27,59.02,-8.33,value_added_meur:e; persons_employed:e; gos_meur:u; turnover_meur:e
+H52,2021,SBS new (from 2021),540000.0,170000.0,73000.0,2420000.0,153013.0,13.52,70.25,,turnover_meur:e; value_added_meur:e; gos_meur:e; persons_employed:e
+H52,2022,SBS new (from 2021),660000.0,190000.0,82000.0,2520000.0,158891.0,12.42,75.4,22.22,value_added_meur:e; turnover_meur:e; gos_meur:e; persons_employed:e
+H52,2023,SBS new (from 2021),610000.0,200000.0,85000.0,2500000.0,162796.0,13.93,80.0,-7.58,value_added_meur:e; gos_meur:e; turnover_meur:e; persons_employed:e
+H52,2024,SBS new (from 2021),630000.0,204000.0,89000.0,2470000.0,167007.0,14.13,82.59,3.28,value_added_meur:e; gos_meur:e; turnover_meur:e; persons_employed:e
+H53,2015,SBS old (to 2020),96677.5,48084.2,5935.0,1558506.0,54368.0,6.14,30.85,,
+H53,2016,SBS old (to 2020),100077.9,48615.3,7359.0,1579940.0,61796.0,7.35,30.77,3.52,
+H53,2017,SBS old (to 2020),103000.0,49242.9,7330.0,1594446.0,68307.0,7.12,30.88,2.92,turnover_meur:de
+H53,2018,SBS old (to 2020),,50033.9,6448.0,1592250.0,93325.0,,31.42,,turnover_meur:|C
+H53,2019,SBS old (to 2020),110000.0,52049.5,7131.7,1603766.0,110705.0,6.48,32.45,,turnover_meur:u
+H53,2020,SBS old (to 2020),123188.3,54600.4,9862.2,1629156.0,145104.0,8.01,33.51,11.99,
+H53,2021,SBS new (from 2021),137099.46,57516.59,11562.99,1630000.0,186813.0,8.43,35.29,,persons_employed:e
+H53,2022,SBS new (from 2021),149310.87,60185.73,10437.74,1600000.0,200000.0,6.99,37.62,8.91,persons_employed:e; enterprises:e
+H53,2023,SBS new (from 2021),,,,1600000.0,206964.0,,,,value_added_meur:|C; gos_meur:|C; persons_employed:e; turnover_meur:|C
+H53,2024,SBS new (from 2021),,,8000.0,1610000.0,224523.0,,,,turnover_meur:|C; value_added_meur:|C; gos_meur:e; persons_employed:e
+I55,2015,SBS old (to 2020),146341.1,67573.4,25336.0,2148731.0,305599.0,17.31,31.45,,
+I55,2016,SBS old (to 2020),155596.5,72750.0,28378.0,2265251.0,320459.0,18.24,32.12,6.32,
+I55,2017,SBS old (to 2020),166990.3,79021.7,31216.0,2379262.0,329331.0,18.69,33.21,7.32,
+I55,2018,SBS old (to 2020),181807.6,86280.8,34313.0,2501072.0,346778.0,18.87,34.5,8.87,
+I55,2019,SBS old (to 2020),189093.1,88679.8,34358.9,2566473.0,361903.0,18.17,34.55,4.01,
+I55,2020,SBS old (to 2020),97034.6,39198.7,4012.8,2045430.0,356306.0,4.14,19.16,-48.68,
+I55,2021,SBS new (from 2021),127299.6,63446.02,23031.54,2179041.0,379878.0,18.09,29.12,,
+I55,2022,SBS new (from 2021),212785.86,100023.84,41752.29,2537016.0,402631.0,19.62,39.43,67.15,
+I55,2023,SBS new (from 2021),245289.96,115524.94,49210.7,2692525.0,420390.0,20.06,42.91,15.28,
+I55,2024,SBS new (from 2021),264870.92,125424.42,53069.98,2841473.0,440340.0,20.04,44.14,7.98,
+I56,2015,SBS old (to 2020),318099.2,126055.0,34907.0,6840393.0,1479874.0,10.97,18.43,,
+I56,2016,SBS old (to 2020),336503.2,134837.1,37026.0,7500000.0,1528854.0,11.0,17.98,5.79,persons_employed:de
+I56,2017,SBS old (to 2020),357211.7,143283.8,38526.0,7806277.0,1521130.0,10.79,18.35,6.15,
+I56,2018,SBS old (to 2020),380876.7,154143.9,42151.0,8152907.0,1516546.0,11.07,18.91,6.62,
+I56,2019,SBS old (to 2020),404216.0,163688.8,43570.4,8411953.0,1526239.0,10.78,19.46,6.13,
+I56,2020,SBS old (to 2020),269611.8,107202.4,20146.9,7308367.0,1485751.0,7.47,14.67,-33.3,
+I56,2021,SBS new (from 2021),318280.92,140182.48,40973.67,7717623.0,1524875.0,12.87,18.16,,
+I56,2022,SBS new (from 2021),450779.09,180641.92,48665.46,8376341.0,1553582.0,10.8,21.57,41.63,
+I56,2023,SBS new (from 2021),511113.85,204883.76,57638.49,8622510.0,1568331.0,11.28,23.76,13.38,
+I56,2024,SBS new (from 2021),537855.18,219303.37,61063.15,8959293.0,1584295.0,11.35,24.48,5.23,
+J58,2015,SBS old (to 2020),,,,,90000.0,,,,enterprises:du; value_added_meur:|C; gos_meur:|C; persons_employed:|C; turnover_meur:|C
+J58,2016,SBS old (to 2020),,,,700000.0,90000.0,,,,persons_employed:de; value_added_meur:|C; turnover_meur:|C; enterprises:du; gos_meur:|C
+J58,2017,SBS old (to 2020),,,,,90000.0,,,,gos_meur:|C; value_added_meur:|C; turnover_meur:|C; enterprises:de; persons_employed:|C
+J58,2018,SBS old (to 2020),,,,800000.0,90000.0,,,,persons_employed:de; gos_meur:|C; turnover_meur:|C; value_added_meur:|C; enterprises:de
+J58,2019,SBS old (to 2020),,,,800000.0,90000.0,,,,enterprises:u; persons_employed:u; gos_meur:|C; turnover_meur:|C; value_added_meur:|C
+J58,2020,SBS old (to 2020),,,,800000.0,90000.0,,,,persons_employed:u; turnover_meur:|C; value_added_meur:|C; enterprises:u; gos_meur:|C
+J58,2021,SBS new (from 2021),,,,799485.0,98990.0,,,,turnover_meur:|C; value_added_meur:|C; gos_meur:|C
+J58,2022,SBS new (from 2021),,,,826866.0,105168.0,,,,gos_meur:|C; turnover_meur:|C; value_added_meur:|C
+J58,2023,SBS new (from 2021),,,,804995.0,108467.0,,,,turnover_meur:|C; gos_meur:|C; value_added_meur:|C
+J58,2024,SBS new (from 2021),,,,804429.0,113374.0,,,,value_added_meur:|C; turnover_meur:|C; gos_meur:|C
+J59,2015,SBS old (to 2020),51000.0,21400.0,11000.0,320000.0,117463.0,21.57,66.88,,gos_meur:de; persons_employed:de; value_added_meur:de; turnover_meur:de
+J59,2016,SBS old (to 2020),56000.0,22000.0,11000.0,350000.0,124476.0,19.64,62.86,9.8,value_added_meur:de; gos_meur:de; turnover_meur:de; persons_employed:de
+J59,2017,SBS old (to 2020),55871.1,21492.5,10635.0,364984.0,129976.0,19.03,58.89,-0.23,
+J59,2018,SBS old (to 2020),57000.0,22000.0,10900.0,375000.0,136238.0,19.12,58.67,2.02,value_added_meur:du; turnover_meur:de; gos_meur:de; persons_employed:de
+J59,2019,SBS old (to 2020),58308.0,22600.0,10600.0,390000.0,145669.0,18.18,57.95,2.29,gos_meur:u; value_added_meur:e; persons_employed:e
+J59,2020,SBS old (to 2020),,19000.0,8000.0,,150100.0,,,,gos_meur:u; value_added_meur:u; persons_employed:|C; turnover_meur:|C
+J59,2021,SBS new (from 2021),60000.0,,,400000.0,168099.0,,,,gos_meur:|C; turnover_meur:e; value_added_meur:|C; persons_employed:e
+J59,2022,SBS new (from 2021),71087.5,28129.61,12944.5,426000.0,181633.0,18.21,66.03,18.48,persons_employed:e
+J59,2023,SBS new (from 2021),,30000.0,13599.82,440000.0,190476.0,,68.18,,turnover_meur:|C; persons_employed:e; value_added_meur:e
+J59,2024,SBS new (from 2021),80000.0,,15000.0,445000.0,203911.0,18.75,,,value_added_meur:|C; turnover_meur:e; persons_employed:e; gos_meur:e
+J60,2015,SBS old (to 2020),49125.0,22706.8,10459.0,,9677.0,21.29,,,persons_employed:|C
+J60,2016,SBS old (to 2020),48685.8,21012.5,9899.0,199176.0,9575.0,20.33,105.5,-0.89,
+J60,2017,SBS old (to 2020),55455.2,21910.0,9844.0,214646.0,9000.0,17.75,102.08,13.9,enterprises:du
+J60,2018,SBS old (to 2020),63442.0,23895.8,9780.0,233276.0,9000.0,15.42,102.44,14.4,enterprises:du
+J60,2019,SBS old (to 2020),63588.8,24902.8,10513.0,,9000.0,16.53,,0.23,enterprises:u; persons_employed:|C
+J60,2020,SBS old (to 2020),59145.3,23777.5,9624.0,229371.0,,16.27,103.66,-6.99,enterprises:|C
+J60,2021,SBS new (from 2021),62772.32,17476.22,6878.17,170000.0,8788.0,10.96,102.8,,persons_employed:e
+J60,2022,SBS new (from 2021),58118.32,14535.16,5605.74,153000.0,8815.0,9.65,95.0,-7.41,persons_employed:e
+J60,2023,SBS new (from 2021),64133.83,14635.58,4950.61,160602.0,,7.72,91.13,10.35,enterprises:|C
+J60,2024,SBS new (from 2021),59000.43,15159.59,6000.0,143000.0,8620.0,10.17,106.01,-8.0,persons_employed:e; gos_meur:e
+J61,2015,SBS old (to 2020),308000.0,126000.0,80000.0,811538.0,38100.0,25.97,155.26,,value_added_meur:de; gos_meur:de; turnover_meur:de; enterprises:de
+J61,2016,SBS old (to 2020),316000.0,126000.0,81000.0,820000.0,40300.0,25.63,153.66,2.6,turnover_meur:de; enterprises:de; gos_meur:de; persons_employed:de; value_added_meur:de
+J61,2017,SBS old (to 2020),320000.0,131000.0,86000.0,813780.0,39482.0,26.88,160.98,1.27,turnover_meur:de; gos_meur:de; value_added_meur:de
+J61,2018,SBS old (to 2020),316321.7,134996.2,86876.0,888538.0,39000.0,27.46,151.93,-1.15,enterprises:de
+J61,2019,SBS old (to 2020),319000.0,137460.2,87295.0,900000.0,38061.0,27.37,152.73,0.85,turnover_meur:e; persons_employed:u
+J61,2020,SBS old (to 2020),319130.6,140000.0,93000.0,848215.0,37536.0,29.14,165.05,0.04,gos_meur:e; value_added_meur:e
+J61,2021,SBS new (from 2021),326416.31,141745.52,90500.96,847771.0,38136.0,27.73,167.2,,
+J61,2022,SBS new (from 2021),,,,809437.0,37788.0,,,,gos_meur:|C; value_added_meur:|C; turnover_meur:|C
+J61,2023,SBS new (from 2021),349181.53,143566.3,91609.27,800000.0,,26.24,179.46,,enterprises:|C; persons_employed:e
+J61,2024,SBS new (from 2021),356631.12,137657.21,86195.33,794370.0,37565.0,24.17,173.29,2.13,
+J62,2015,SBS old (to 2020),431100.6,186268.9,51852.0,2759176.0,545387.0,12.03,67.51,,
+J62,2016,SBS old (to 2020),450196.5,197462.6,54313.0,2900000.0,581382.0,12.06,68.09,4.43,persons_employed:de
+J62,2017,SBS old (to 2020),500000.0,210000.0,59000.0,,622615.0,11.8,,11.06,gos_meur:de; turnover_meur:de; persons_employed:|C; value_added_meur:du
+J62,2018,SBS old (to 2020),523763.2,227781.3,62647.0,3318286.0,654904.0,11.96,68.64,4.75,
+J62,2019,SBS old (to 2020),575876.2,247887.0,70709.7,3491208.0,697995.0,12.28,71.0,9.95,
+J62,2020,SBS old (to 2020),600000.0,,,3600000.0,728484.0,,,4.19,gos_meur:|C; turnover_meur:e; persons_employed:e; value_added_meur:|C
+J62,2021,SBS new (from 2021),680000.0,300000.0,94000.0,3900000.0,821036.0,13.82,76.92,,gos_meur:e; value_added_meur:e; turnover_meur:e; persons_employed:e
+J62,2022,SBS new (from 2021),780000.0,340000.0,92000.0,4300000.0,908193.0,11.79,79.07,14.71,persons_employed:e; gos_meur:e; value_added_meur:e; turnover_meur:e
+J62,2023,SBS new (from 2021),880000.0,360000.0,100000.0,4500000.0,964677.0,11.36,80.0,12.82,persons_employed:e; value_added_meur:e; turnover_meur:e; gos_meur:e
+J62,2024,SBS new (from 2021),940000.0,390000.0,122000.0,,1027378.0,12.98,,6.82,persons_employed:|C; value_added_meur:e; turnover_meur:e; gos_meur:e
+J63,2015,SBS old (to 2020),,,,,126000.0,,,,enterprises:de; turnover_meur:|C; persons_employed:|C; value_added_meur:|C; gos_meur:|C
+J63,2016,SBS old (to 2020),,30000.0,,500000.0,130000.0,,60.0,,value_added_meur:de; enterprises:du; turnover_meur:|C; persons_employed:du; gos_meur:|C
+J63,2017,SBS old (to 2020),,30000.0,,,130000.0,,,,value_added_meur:du; persons_employed:|C; turnover_meur:|C; gos_meur:|C; enterprises:de
+J63,2018,SBS old (to 2020),,,,,134000.0,,,,value_added_meur:|C; enterprises:de; turnover_meur:|C; persons_employed:|C; gos_meur:|C
+J63,2019,SBS old (to 2020),,40000.0,,,136000.0,,,,persons_employed:|C; enterprises:e; value_added_meur:u; gos_meur:|C; turnover_meur:|C
+J63,2020,SBS old (to 2020),,,,600000.0,140000.0,,,,persons_employed:u; gos_meur:|C; turnover_meur:|C; value_added_meur:|C; enterprises:u
+J63,2021,SBS new (from 2021),,,,600000.0,146366.0,,,,gos_meur:|C; persons_employed:e; value_added_meur:|C; turnover_meur:|C
+J63,2022,SBS new (from 2021),,50000.0,,650000.0,150664.0,,76.92,,persons_employed:e; gos_meur:|C; turnover_meur:|C; value_added_meur:e
+J63,2023,SBS new (from 2021),,,,660000.0,151350.0,,,,gos_meur:|C; value_added_meur:|C; persons_employed:e; turnover_meur:|C
+J63,2024,SBS new (from 2021),,,,660000.0,153727.0,,,,value_added_meur:|C; turnover_meur:|C; gos_meur:|C; persons_employed:e
+L68,2015,SBS old (to 2020),415217.0,222593.3,177019.0,2148090.0,1219437.0,42.63,103.62,,
+L68,2016,SBS old (to 2020),457592.7,242898.0,192241.0,2380033.0,1342989.0,42.01,102.06,10.21,
+L68,2017,SBS old (to 2020),467633.7,240000.0,190000.0,2406717.0,1319778.0,40.63,99.72,2.19,value_added_meur:du; gos_meur:du
+L68,2018,SBS old (to 2020),470799.4,248499.4,193664.0,2459806.0,1283074.0,41.14,101.02,0.68,
+L68,2019,SBS old (to 2020),479587.0,255031.2,197854.3,2528582.0,1321704.0,41.26,100.86,1.87,
+L68,2020,SBS old (to 2020),468136.5,246650.1,191260.8,2460934.0,1348281.0,40.86,100.23,-2.39,
+L68,2021,SBS new (from 2021),519324.62,266365.72,200859.79,2689908.0,1500878.0,38.68,99.02,,
+L68,2022,SBS new (from 2021),557669.5,275133.3,207846.63,2703901.0,1561900.0,37.27,101.75,7.38,
+L68,2023,SBS new (from 2021),560910.37,268652.33,198897.54,2730295.0,1589171.0,35.46,98.4,0.58,
+L68,2024,SBS new (from 2021),609300.23,301188.91,226170.14,2852037.0,1660772.0,37.12,105.6,8.63,
+M69,2015,SBS old (to 2020),,140000.0,71000.0,3000000.0,1144374.0,,46.67,,gos_meur:de; value_added_meur:du; persons_employed:de; turnover_meur:|C
+M69,2016,SBS old (to 2020),230000.0,150000.0,73000.0,3100000.0,1177341.0,31.74,48.39,,persons_employed:de; turnover_meur:de; gos_meur:de; value_added_meur:de
+M69,2017,SBS old (to 2020),240000.0,,75000.0,,1192449.0,31.25,,4.35,gos_meur:de; value_added_meur:|C; turnover_meur:de; persons_employed:|C
+M69,2018,SBS old (to 2020),250000.0,,80000.0,3200000.0,1216712.0,32.0,,4.17,value_added_meur:|C; turnover_meur:de; gos_meur:de; persons_employed:de
+M69,2019,SBS old (to 2020),260000.0,,,3200000.0,1211388.0,,,4.0,turnover_meur:e; value_added_meur:|C; gos_meur:|C; persons_employed:e
+M69,2020,SBS old (to 2020),260000.0,170000.0,80000.0,3100000.0,1223781.0,30.77,54.84,0.0,gos_meur:u; persons_employed:u; value_added_meur:u; turnover_meur:u
+M69,2021,SBS new (from 2021),300000.0,,90000.0,,1252844.0,30.0,,,persons_employed:|C; value_added_meur:|C; gos_meur:e; turnover_meur:e
+M69,2022,SBS new (from 2021),300000.0,200000.0,100000.0,3300000.0,1270968.0,33.33,60.61,0.0,gos_meur:e; turnover_meur:e; value_added_meur:e; persons_employed:e
+M69,2023,SBS new (from 2021),320000.0,210000.0,,,1280680.0,,,6.67,value_added_meur:e; persons_employed:|C; gos_meur:|C; turnover_meur:e
+M69,2024,SBS new (from 2021),,220000.0,100000.0,3400000.0,1308526.0,,64.71,,turnover_meur:|C; gos_meur:e; persons_employed:e; value_added_meur:e
+M70,2015,SBS old (to 2020),,,30000.0,2100000.0,813294.0,,,,turnover_meur:|C; value_added_meur:|C; persons_employed:de; gos_meur:de
+M70,2016,SBS old (to 2020),,,31000.0,,862962.0,,,,persons_employed:|C; gos_meur:du; turnover_meur:|C; value_added_meur:|C
+M70,2017,SBS old (to 2020),,140000.0,41000.0,2180000.0,875528.0,,64.22,,persons_employed:de; turnover_meur:|C; gos_meur:de; value_added_meur:du
+M70,2018,SBS old (to 2020),,130000.0,,2100000.0,908916.0,,61.9,,turnover_meur:|C; persons_employed:de; value_added_meur:du; gos_meur:|C
+M70,2019,SBS old (to 2020),,150000.0,50000.0,,969372.0,,,,gos_meur:u; value_added_meur:u; turnover_meur:|C; persons_employed:|C
+M70,2020,SBS old (to 2020),,140000.0,40000.0,2300000.0,997587.0,,60.87,,value_added_meur:u; gos_meur:u; persons_employed:e; turnover_meur:|C
+M70,2021,SBS new (from 2021),,160000.0,52000.0,2400000.0,1096443.0,,66.67,,persons_employed:e; gos_meur:e; turnover_meur:|C; value_added_meur:e
+M70,2022,SBS new (from 2021),500000.0,180000.0,55000.0,,1200828.0,11.0,,,value_added_meur:e; gos_meur:e; persons_employed:|C; turnover_meur:e
+M70,2023,SBS new (from 2021),,200000.0,,2600000.0,1256839.0,,76.92,,turnover_meur:|C; value_added_meur:e; gos_meur:|C; persons_employed:e
+M70,2024,SBS new (from 2021),,220000.0,70000.0,,1364053.0,,,,gos_meur:e; value_added_meur:e; turnover_meur:|C; persons_employed:|C
+M71,2015,SBS old (to 2020),273000.0,134000.0,,2664314.0,927877.0,,50.29,,turnover_meur:de; value_added_meur:de; gos_meur:|C
+M71,2016,SBS old (to 2020),285131.4,137051.5,44844.0,2770924.0,951583.0,15.73,49.46,4.44,
+M71,2017,SBS old (to 2020),294000.0,145000.0,48000.0,2851950.0,951641.0,16.33,50.84,3.11,turnover_meur:de; value_added_meur:de; gos_meur:de
+M71,2018,SBS old (to 2020),304962.3,152824.9,51132.0,2924354.0,973083.0,16.77,52.26,3.73,
+M71,2019,SBS old (to 2020),323356.9,160249.1,53110.1,2971219.0,972747.0,16.42,53.93,6.03,
+M71,2020,SBS old (to 2020),,,,2900000.0,1000000.0,,,,turnover_meur:|C; gos_meur:|C; persons_employed:e; enterprises:u; value_added_meur:|C
+M71,2021,SBS new (from 2021),350786.29,179486.98,66583.15,3075085.0,1050499.0,18.98,58.37,,
+M71,2022,SBS new (from 2021),384744.28,182746.47,63238.72,3136976.0,1084099.0,16.44,58.26,9.68,
+M71,2023,SBS new (from 2021),427347.96,209416.47,77881.78,3226545.0,1097651.0,18.22,64.9,11.07,
+M71,2024,SBS new (from 2021),435445.39,218593.93,76326.61,3294018.0,1121227.0,17.53,66.36,1.89,
+M72,2015,SBS old (to 2020),59000.0,28000.0,3700.0,490420.0,57643.0,6.27,57.09,,gos_meur:de; value_added_meur:de; turnover_meur:de
+M72,2016,SBS old (to 2020),60000.0,30000.0,4030.0,500000.0,60875.0,6.72,60.0,1.69,persons_employed:de; gos_meur:de; value_added_meur:de; turnover_meur:du
+M72,2017,SBS old (to 2020),66000.0,33000.0,,510000.0,60755.0,,64.71,10.0,turnover_meur:de; value_added_meur:de; persons_employed:de; gos_meur:|C
+M72,2018,SBS old (to 2020),61000.0,31700.0,4900.0,530000.0,63758.0,8.03,59.81,-7.58,gos_meur:de; value_added_meur:de; turnover_meur:de; persons_employed:de
+M72,2019,SBS old (to 2020),60000.0,32000.0,4000.0,550000.0,67759.0,6.67,58.18,-1.64,persons_employed:e; value_added_meur:u; turnover_meur:e; gos_meur:u
+M72,2020,SBS old (to 2020),59000.0,32000.0,3000.0,544000.0,69893.0,5.08,58.82,-1.67,gos_meur:e; value_added_meur:e; turnover_meur:e; persons_employed:e
+M72,2021,SBS new (from 2021),85300.0,41000.0,13400.0,500000.0,76691.0,15.71,82.0,,gos_meur:e; value_added_meur:e; turnover_meur:e; persons_employed:e
+M72,2022,SBS new (from 2021),98000.0,47600.0,15400.0,530000.0,80908.0,15.71,89.81,14.89,value_added_meur:e; turnover_meur:e; persons_employed:e; gos_meur:e
+M72,2023,SBS new (from 2021),,40000.0,,,80000.0,,,,value_added_meur:e; gos_meur:|C; turnover_meur:|C; persons_employed:|C; enterprises:e
+M72,2024,SBS new (from 2021),94000.0,42000.0,6400.0,558000.0,87685.0,6.81,75.27,,persons_employed:e; value_added_meur:e; turnover_meur:e; gos_meur:e
+M73,2015,SBS old (to 2020),132097.5,39790.3,13788.0,976622.0,283612.0,10.44,40.74,,
+M73,2016,SBS old (to 2020),144164.7,41022.9,14328.0,992614.0,293956.0,9.94,41.33,9.14,
+M73,2017,SBS old (to 2020),142295.0,42165.4,14406.0,997823.0,300645.0,10.12,42.26,-1.3,
+M73,2018,SBS old (to 2020),139612.0,41906.3,13109.0,998701.0,304628.0,9.39,41.96,-1.89,
+M73,2019,SBS old (to 2020),145666.8,44638.2,15072.2,1003293.0,315603.0,10.35,44.49,4.34,
+M73,2020,SBS old (to 2020),,40000.0,,900000.0,,,44.44,,enterprises:|C; persons_employed:u; gos_meur:|C; value_added_meur:u; turnover_meur:|C
+M73,2021,SBS new (from 2021),146124.15,49901.33,17603.17,971302.0,348325.0,12.05,51.38,,
+M73,2022,SBS new (from 2021),160656.13,51358.8,18186.02,1012882.0,360950.0,11.32,50.71,9.94,
+M73,2023,SBS new (from 2021),167748.24,53503.03,18463.38,1023460.0,371585.0,11.01,52.28,4.41,
+M73,2024,SBS new (from 2021),178299.88,57923.01,21404.76,1038439.0,395409.0,12.0,55.78,6.29,
+M74,2015,SBS old (to 2020),77000.0,33000.0,16800.0,943361.0,637365.0,21.82,34.98,,turnover_meur:de; gos_meur:de; value_added_meur:de
+M74,2016,SBS old (to 2020),80000.0,39000.0,22200.0,1000000.0,687127.0,27.75,39.0,3.9,turnover_meur:de; persons_employed:du; gos_meur:de; value_added_meur:de
+M74,2017,SBS old (to 2020),,36000.0,18200.0,1060000.0,720634.0,,33.96,,value_added_meur:de; gos_meur:de; turnover_meur:|C; persons_employed:de
+M74,2018,SBS old (to 2020),90000.0,39000.0,20700.0,1110000.0,762331.0,23.0,35.14,,value_added_meur:de; persons_employed:de; turnover_meur:de; gos_meur:de
+M74,2019,SBS old (to 2020),98000.0,38000.0,17000.0,1175010.0,806011.0,17.35,32.34,8.89,gos_meur:e; value_added_meur:e; turnover_meur:e
+M74,2020,SBS old (to 2020),90000.0,40000.0,20000.0,1100000.0,818273.0,22.22,36.36,-8.16,gos_meur:e; value_added_meur:e; persons_employed:u; turnover_meur:e
+M74,2021,SBS new (from 2021),101000.0,,25000.0,1200000.0,887146.0,24.75,,,gos_meur:e; persons_employed:e; value_added_meur:|C; turnover_meur:e
+M74,2022,SBS new (from 2021),120000.0,51000.0,28200.0,1300000.0,948481.0,23.5,39.23,18.81,persons_employed:e; turnover_meur:e; gos_meur:e; value_added_meur:e
+M74,2023,SBS new (from 2021),,53132.79,29000.0,1300000.0,1000000.0,,40.87,,persons_employed:e; gos_meur:e; enterprises:e; turnover_meur:|C
+M74,2024,SBS new (from 2021),120000.0,55000.0,30000.0,1320000.0,1013772.0,25.0,41.67,,value_added_meur:e; persons_employed:e; turnover_meur:e; gos_meur:e
+M75,2015,SBS old (to 2020),12900.0,6370.0,3380.0,184944.0,73870.0,26.2,34.44,,turnover_meur:de; gos_meur:de; value_added_meur:de
+M75,2016,SBS old (to 2020),13439.1,6605.9,3411.0,199844.0,76943.0,25.38,33.06,4.18,
+M75,2017,SBS old (to 2020),14100.0,6970.0,3530.0,203747.0,78258.0,25.04,34.21,4.92,turnover_meur:de; value_added_meur:de; gos_meur:de
+M75,2018,SBS old (to 2020),15496.4,7649.1,3815.0,216295.0,81357.0,24.62,35.36,9.9,
+M75,2019,SBS old (to 2020),16678.0,8367.6,4080.1,222284.0,81999.0,24.46,37.64,7.62,
+M75,2020,SBS old (to 2020),18928.8,9395.3,4703.0,228413.0,80000.0,24.85,41.13,13.5,enterprises:u
+M75,2021,SBS new (from 2021),20441.33,10804.21,5490.18,251325.0,87964.0,26.86,42.99,,
+M75,2022,SBS new (from 2021),21900.0,10900.0,5070.0,262755.0,90211.0,23.15,41.48,7.14,value_added_meur:e; gos_meur:e; turnover_meur:e
+M75,2023,SBS new (from 2021),,,6000.0,,90000.0,,,,turnover_meur:|C; gos_meur:e; enterprises:e; value_added_meur:|C; persons_employed:|C
+M75,2024,SBS new (from 2021),29092.88,13700.0,6470.0,279163.0,94454.0,22.24,49.08,,gos_meur:e; value_added_meur:e
+N77,2015,SBS old (to 2020),158644.3,80457.9,64487.0,535686.0,169717.0,40.65,150.2,,
+N77,2016,SBS old (to 2020),169470.6,85714.4,68453.0,567692.0,176674.0,40.39,150.99,6.82,
+N77,2017,SBS old (to 2020),195827.9,93849.7,74462.0,607290.0,178215.0,38.02,154.54,15.55,
+N77,2018,SBS old (to 2020),209109.1,100487.3,78524.0,659761.0,179873.0,37.55,152.31,6.78,
+N77,2019,SBS old (to 2020),227909.1,108096.0,84535.0,686896.0,185663.0,37.09,157.37,8.99,
+N77,2020,SBS old (to 2020),215606.4,110048.4,87540.2,653023.0,186075.0,40.6,168.52,-5.4,
+N77,2021,SBS new (from 2021),247881.0,124043.48,99183.42,687183.0,204076.0,40.01,180.51,,
+N77,2022,SBS new (from 2021),280744.19,134859.47,105990.03,732867.0,217357.0,37.75,184.02,13.26,
+N77,2023,SBS new (from 2021),298198.59,143729.69,112932.39,749397.0,225453.0,37.87,191.79,6.22,
+N77,2024,SBS new (from 2021),331914.21,155571.87,122426.28,781676.0,236599.0,36.88,199.02,11.31,
+N78,2015,SBS old (to 2020),138105.8,103128.8,5171.0,3972698.0,60475.0,3.74,25.96,,
+N78,2016,SBS old (to 2020),150000.0,108000.0,,4375815.0,66190.0,,24.68,8.61,value_added_meur:de; turnover_meur:de; gos_meur:|C
+N78,2017,SBS old (to 2020),165965.0,120273.6,5322.0,4700289.0,66456.0,3.21,25.59,10.64,
+N78,2018,SBS old (to 2020),175993.0,130854.9,9316.0,4689330.0,66653.0,5.29,27.9,6.04,
+N78,2019,SBS old (to 2020),180000.0,132481.8,11137.7,4514166.0,71019.0,6.19,29.35,2.28,turnover_meur:e
+N78,2020,SBS old (to 2020),156854.6,112140.5,7604.4,3784670.0,71390.0,4.85,29.63,-12.86,
+N78,2021,SBS new (from 2021),190000.0,143000.0,12900.0,4261359.0,77554.0,6.79,33.56,,value_added_meur:e; turnover_meur:e; gos_meur:e
+N78,2022,SBS new (from 2021),,160000.0,,4447245.0,82753.0,,35.98,,value_added_meur:e; gos_meur:|C; turnover_meur:|C
+N78,2023,SBS new (from 2021),226403.84,164837.96,,4255551.0,86579.0,,38.73,,gos_meur:|C
+N78,2024,SBS new (from 2021),228618.06,162685.14,10000.0,4178560.0,92451.0,4.37,38.93,0.98,gos_meur:e
+N79,2015,SBS old (to 2020),,,,400000.0,97124.0,,,,gos_meur:|C; persons_employed:du; value_added_meur:|C; turnover_meur:|C
+N79,2016,SBS old (to 2020),,,,430263.0,101456.0,,,,turnover_meur:|C; gos_meur:|C; value_added_meur:|C
+N79,2017,SBS old (to 2020),,,,450000.0,105025.0,,,,value_added_meur:|C; persons_employed:de; turnover_meur:|C; gos_meur:|C
+N79,2018,SBS old (to 2020),,,,471000.0,108424.0,,,,turnover_meur:|C; persons_employed:de; value_added_meur:|C; gos_meur:|C
+N79,2019,SBS old (to 2020),,,,470000.0,112426.0,,,,value_added_meur:|C; turnover_meur:|C; persons_employed:e; gos_meur:|C
+N79,2020,SBS old (to 2020),,,,386000.0,100948.0,,,,turnover_meur:|C; gos_meur:|C; persons_employed:e; value_added_meur:|C
+N79,2021,SBS new (from 2021),,,,,101168.0,,,,persons_employed:|C; value_added_meur:|C; turnover_meur:|C; gos_meur:|C
+N79,2022,SBS new (from 2021),,,,400000.0,109843.0,,,,turnover_meur:|C; gos_meur:|C; persons_employed:e; value_added_meur:|C
+N79,2023,SBS new (from 2021),,,,420000.0,116214.0,,,,gos_meur:|C; value_added_meur:|C; persons_employed:e; turnover_meur:|C
+N79,2024,SBS new (from 2021),,,,,123735.0,,,,value_added_meur:|C; gos_meur:|C; persons_employed:|C; turnover_meur:|C
+N80,2015,SBS old (to 2020),40000.0,27000.0,3200.0,1200000.0,47000.0,8.0,22.5,,value_added_meur:de; persons_employed:du; gos_meur:du; turnover_meur:de
+N80,2016,SBS old (to 2020),43964.0,29108.0,,1290000.0,48088.0,,22.56,9.91,persons_employed:de; gos_meur:|C
+N80,2017,SBS old (to 2020),44925.6,29828.8,,1280000.0,48051.0,,23.3,2.19,gos_meur:|C; persons_employed:de
+N80,2018,SBS old (to 2020),46000.0,31000.0,3800.0,1290000.0,48651.0,8.26,24.03,2.39,persons_employed:de; gos_meur:de; value_added_meur:de; turnover_meur:de
+N80,2019,SBS old (to 2020),48833.1,32000.0,4000.0,1300000.0,49686.0,8.19,24.62,6.16,value_added_meur:e; persons_employed:e; gos_meur:e
+N80,2020,SBS old (to 2020),50000.0,32000.0,4000.0,1270000.0,50215.0,8.0,25.2,2.39,turnover_meur:u; gos_meur:e; persons_employed:e; value_added_meur:e
+N80,2021,SBS new (from 2021),53000.0,35000.0,4330.0,1320000.0,52167.0,8.17,26.52,,turnover_meur:e; gos_meur:e; value_added_meur:e; persons_employed:e
+N80,2022,SBS new (from 2021),60000.0,37844.23,5000.0,1360000.0,54907.0,8.33,27.83,13.21,gos_meur:e; turnover_meur:e; persons_employed:e
+N80,2023,SBS new (from 2021),64000.0,41000.0,,1400000.0,58690.0,,29.29,6.67,gos_meur:|C; value_added_meur:e; persons_employed:e; turnover_meur:e
+N80,2024,SBS new (from 2021),70000.0,45000.0,6223.35,1400000.0,63180.0,8.89,32.14,9.38,persons_employed:e; turnover_meur:e; value_added_meur:e
+N81,2015,SBS old (to 2020),128261.3,79840.2,16941.0,3936929.0,422115.0,13.21,20.28,,
+N81,2016,SBS old (to 2020),137526.6,84973.4,17680.0,4194979.0,450546.0,12.86,20.26,7.22,
+N81,2017,SBS old (to 2020),146000.0,90000.0,19000.0,4318543.0,461074.0,13.01,20.84,6.16,turnover_meur:de; value_added_meur:de; gos_meur:de
+N81,2018,SBS old (to 2020),164898.8,101568.8,23187.0,4517207.0,486589.0,14.06,22.48,12.94,
+N81,2019,SBS old (to 2020),174965.7,107844.9,24780.1,4627454.0,511218.0,14.16,23.31,6.1,
+N81,2020,SBS old (to 2020),173861.7,104866.7,24485.0,4541978.0,535214.0,14.08,23.09,-0.63,
+N81,2021,SBS new (from 2021),183522.14,114827.79,26811.05,4723760.0,587845.0,14.61,24.31,,
+N81,2022,SBS new (from 2021),201667.67,122046.03,30490.52,4719807.0,627656.0,15.12,25.86,9.89,
+N81,2023,SBS new (from 2021),221104.51,132364.92,32000.0,4855248.0,664346.0,14.47,27.26,9.64,gos_meur:e
+N81,2024,SBS new (from 2021),234386.17,142745.67,35265.36,5050789.0,720553.0,15.05,28.26,6.01,
+N82,2015,SBS old (to 2020),,,,2058609.0,491116.0,,,,turnover_meur:|C; gos_meur:|C; value_added_meur:|C
+N82,2016,SBS old (to 2020),,,,2150000.0,527490.0,,,,persons_employed:de; value_added_meur:|C; gos_meur:|C; turnover_meur:|C
+N82,2017,SBS old (to 2020),190000.0,,,2234338.0,543175.0,,,,value_added_meur:|C; gos_meur:|C; turnover_meur:de
+N82,2018,SBS old (to 2020),200000.0,80000.0,,2243654.0,566110.0,,35.66,5.26,gos_meur:|C; value_added_meur:du; turnover_meur:du
+N82,2019,SBS old (to 2020),200000.0,80000.0,,2336951.0,598076.0,,34.23,0.0,gos_meur:|C; turnover_meur:u; value_added_meur:e
+N82,2020,SBS old (to 2020),,70000.0,20000.0,2175831.0,589109.0,,32.17,,turnover_meur:|C; value_added_meur:u; gos_meur:u
+N82,2021,SBS new (from 2021),200000.0,,30000.0,2200000.0,663155.0,15.0,,,turnover_meur:e; persons_employed:e; gos_meur:e; value_added_meur:|C
+N82,2022,SBS new (from 2021),230000.0,100000.0,41879.07,2347728.0,735891.0,18.21,42.59,15.0,turnover_meur:e; value_added_meur:e
+N82,2023,SBS new (from 2021),,,30000.0,2420626.0,785435.0,,,,turnover_meur:|C; gos_meur:e; value_added_meur:|C
+N82,2024,SBS new (from 2021),,,,2500000.0,837653.0,,,,gos_meur:|C; persons_employed:e; value_added_meur:|C; turnover_meur:|C
